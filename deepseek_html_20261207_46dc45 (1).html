@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sección Institucional | ASICDOM</title>
+  <meta name="description" content="Sección institucional de ASICDOM: identidad, planificación estratégica, biblioteca y repositorio institucional, tipos documentales y trazabilidad documental.">
+  <style>
+    :root {
+      --color-primario: #0b3d6b;
+      --color-secundario: #1f6fb2;
+      --color-acento: #c9a227;
+      --color-fondo: #f5f7fa;
+      --color-texto: #1f2933;
+      --color-texto-suave: #52606d;
+      --color-borde: #d9e2ec;
+      --color-blanco: #ffffff;
+      --sombra: 0 2px 8px rgba(11, 61, 107, 0.08);
+      --radio: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--color-secundario);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+      color: var(--color-blanco);
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    header.hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2.2rem;
+      letter-spacing: 0.5px;
+    }
+
+    header.hero p {
+      margin: 0;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+
+    .contenedor {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    section {
+      background: var(--color-blanco);
+      border: 1px solid var(--color-borde);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      padding: 1.75rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    section h2 {
+      color: var(--color-primario);
+      border-bottom: 3px solid var(--color-acento);
+      padding-bottom: 0.5rem;
+      margin-top: 0;
+      font-size: 1.5rem;
+    }
+
+    section h3 {
+      color: var(--color-secundario);
+      margin-top: 1.5rem;
+      font-size: 1.2rem;
+    }
+
+    .identidad-nombre {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--color-primario);
+      margin: 0.5rem 0 1rem;
+    }
+
+    .destacado {
+      background: #eef4fb;
+      border-left: 5px solid var(--color-secundario);
+      padding: 1rem 1.25rem;
+      border-radius: 0 var(--radio) var(--radio) 0;
+      margin: 1.25rem 0;
+    }
+
+    .destacado.importante {
+      background: #fff8e1;
+      border-left-color: var(--color-acento);
+    }
+
+    .cadena {
+      background: var(--color-primario);
+      color: var(--color-blanco);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radio);
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 0.3px;
+      overflow-x: auto;
+    }
+
+    ul.lista-ejes,
+    ul.lista-documentos,
+    ul.lista-tipos,
+    ul.lista-trazabilidad {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+
+    ul.lista-ejes li,
+    ul.lista-tipos li,
+    ul.lista-trazabilidad li {
+      background: var(--color-fondo);
+      border: 1px solid var(--color-borde);
+      border-radius: var(--radio);
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    ul.lista-ejes li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .numero {
+      background: var(--color-primario);
+      color: var(--color-blanco);
+      font-weight: 700;
+      min-width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .fases {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .fase {
+      background: var(--color-fondo);
+      border: 1px solid var(--color-borde);
+      border-top: 4px solid var(--color-secundario);
+      border-radius: var(--radio);
+      padding: 1rem;
+    }
+
+    .fase h4 {
+      margin: 0 0 0.35rem;
+      color: var(--color-primario);
+      font-size: 1rem;
+    }
+
+    .fase p {
+      margin: 0;
+      color: var(--color-texto-suave);
+      font-size: 0.92rem;
+    }
+
+    .documento {
+      border: 1px solid var(--color-borde);
+      border-radius: var(--radio);
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+      background: var(--color-blanco);
+    }
+
+    .documento h4 {
+      margin: 0 0 0.4rem;
+      color: var(--color-primario);
+      font-size: 1.05rem;
+    }
+
+    .documento .tipo {
+      display: inline-block;
+      background: #e6f0fa;
+      color: var(--color-secundario);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .documento p {
+      margin: 0.35rem 0;
+      color: var(--color-texto-suave);
+    }
+
+    .documento .etiqueta {
+      font-weight: 600;
+      color: var(--color-texto);
+    }
+
+    .trazabilidad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .trazabilidad-item {
+      border: 1px solid var(--color-borde);
+      border-left: 4px solid var(--color-secundario);
+      border-radius: var(--radio);
+      padding: 1rem;
+      background: var(--color-fondo);
+    }
+
+    .trazabilidad-item h4 {
+      margin: 0 0 0.4rem;
+      color: var(--color-primario);
+      font-size: 1rem;
+    }
+
+    .trazabilidad-item p {
+      margin: 0;
+      color: var(--color-texto-suave);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      background: var(--color-primario);
+      color: var(--color-blanco);
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--color-acento);
+    }
+
+    @media (max-width: 600px) {
+      header.hero h1 {
+        font-size: 1.6rem;
+      }
+      section {
+        padding: 1.25rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>Sección Institucional de ASICDOM</h1>
+    <p>Asociación de Ingeniería y Consultoría Dominicana, Inc.</p>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- 1. Identidad institucional -->
+    <section id="identidad">
+      <h2>1. Identidad institucional</h2>
+
+      <p class="identidad-nombre">Asociación de Ingeniería y Consultoría Dominicana, Inc.</p>
+
+      <p>
+        ASICDOM se orienta a articular y fortalecer el ecosistema de ingeniería, consultoría y
+        profesiones relacionadas mediante representación, registros, formación, conocimiento técnico,
+        estándares, buenas prácticas y cooperación.
+      </p>
+
+      <h3>Propósito institucional</h3>
+      <p>Crear oportunidades profesionales mediante la organización del conocimiento y del mercado de consultoría.</p>
+
+      <h3>Cadena de articulación</h3>
+      <div class="cadena">
+        Profesional → Registro → Formación → Evaluación de competencias → Consultoría →
+        Licitación → Proyecto → Empleo → Experiencia → Internacionalización.
+      </div>
+
+      <div class="destacado importante">
+        <strong>Importante:</strong> La misión y la visión son formulaciones definitivas aprobadas e
+        incorporadas en los Estatutos Sociales de ASICDOM. No deben presentarse como propuestas,
+        formulaciones pendientes de aprobación ni declaraciones provisionales.
+      </div>
+    </section>
+
+    <!-- 2. Planificación estratégica -->
+    <section id="planificacion">
+      <h2>2. Planificación estratégica</h2>
+
+      <h3>Visión 2012–2030</h3>
+      <p>Presentar las cuatro fases del Plan Estratégico Institucional:</p>
+
+      <div class="fases">
+        <div class="fase">
+          <h4>Fase 01: Fundamentación</h4>
+          <p>2012–2015</p>
+        </div>
+        <div class="fase">
+          <h4>Fase 02: Consolidación normativa</h4>
+          <p>2016–2020</p>
+        </div>
+        <div class="fase">
+          <h4>Fase 03: Digitalización e integración</h4>
+          <p>2021–2025</p>
+        </div>
+        <div class="fase">
+          <h4>Fase 04: Sostenibilidad y liderazgo internacional</h4>
+          <p>2026–2030</p>
+        </div>
+      </div>
+
+      <h3>Diez ejes estratégicos propuestos para 2027–2030</h3>
+      <ul class="lista-ejes">
+        <li><span class="numero">1</span> Representación, incidencia y defensa profesional.</li>
+        <li><span class="numero">2</span> Desarrollo profesional, empresarial y empleo especializado.</li>
+        <li><span class="numero">3</span> Plataforma ASICDOM de Consultoría y Licitaciones.</li>
+        <li><span class="numero">4</span> Conocimiento, formación, investigación e innovación.</li>
+        <li><span class="numero">5</span> Calidad, ética, evaluación y excelencia.</li>
+        <li><span class="numero">6</span> Infraestructura, ambiente, energía y cambio climático.</li>
+        <li><span class="numero">7</span> Información, datos y observatorios.</li>
+        <li><span class="numero">8</span> Internacionalización.</li>
+        <li><span class="numero">9</span> Comunicación y posicionamiento.</li>
+        <li><span class="numero">10</span> Gobernanza, transparencia y sostenibilidad institucional.</li>
+      </ul>
+
+      <div class="destacado">
+        El Plan Estratégico Institucional fue aprobado. No debe indicarse que está pendiente de
+        validación o aprobación.
+      </div>
+    </section>
+
+    <!-- 3. Biblioteca y repositorio institucional -->
+    <section id="biblioteca">
+      <h2>3. Biblioteca y repositorio institucional</h2>
+      <p>Introducir los documentos como documentación institucional oficial.</p>
+
+      <div class="documento">
+        <span class="tipo">Fuente 01</span>
+        <h4>Estatutos Sociales ASICDOM</h4>
+        <p><span class="etiqueta">Edición:</span> diciembre de 2012. Aprobados por la Asamblea General en 2012 y reconocidos por el Estado dominicano en 2013.</p>
+        <p><span class="etiqueta">Condición:</span> Documento constitutivo oficial.</p>
+      </div>
+
+      <div class="documento">
+        <span class="tipo">Fuente 02</span>
+        <h4>Plan Estratégico Institucional 2012–2030</h4>
+        <p>Marco institucional aprobado que establece la visión, misión, valores, fases de desarrollo y objetivos estratégicos de ASICDOM.</p>
+        <p><span class="etiqueta">Condición:</span> Documento de planificación aprobado.</p>
+      </div>
+
+      <div class="documento">
+        <span class="tipo">Fuente 03</span>
+        <h4>Matriz DAEC 2012–2030</h4>
+        <p>Matriz de arquitectura orgánica, acuerdos y producción documental; identifica 43 organismos y unidades y relaciona las fases de desarrollo con los productos institucionales previstos.</p>
+        <p><span class="etiqueta">Condición:</span> Matriz institucional de planificación y organización documental.</p>
+      </div>
+
+      <div class="documento">
+        <span class="tipo">Fuente 04</span>
+        <h4>Normativa y control documental</h4>
+        <p>Corpus institucional integrado por Estatutos, Normas, Reglamentos, Directivas, Resoluciones, procedimientos, manuales, formularios e informes.</p>
+        <p><span class="etiqueta">Condición:</span> Marco de organización y control documental.</p>
+      </div>
+
+      <div class="documento">
+        <span class="tipo">Fuente 05</span>
+        <h4>Catálogo de Servicios ASICDOM</h4>
+        <p>Catálogo institucional que reúne los servicios ofrecidos por ASICDOM en sus diferentes portales, incluyendo sus áreas de actividad, registros y procedimientos relacionados.</p>
+        <p><span class="etiqueta">Condición:</span> Catálogo de servicios institucionales.</p>
+      </div>
+    </section>
+
+    <!-- 4. Tipos documentales -->
+    <section id="tipos-documentales">
+      <h2>4. Tipos documentales del corpus ASICDOM</h2>
+      <p>Presentar ocho categorías:</p>
+
+      <ul class="lista-tipos">
+        <li><strong>1.</strong> Actas de Asamblea.</li>
+        <li><strong>2.</strong> Resoluciones.</li>
+        <li><strong>3.</strong> Normas ASICDOM.</li>
+        <li><strong>4.</strong> Reglamentos ASICDOM.</li>
+        <li><strong>5.</strong> Directivas ASICDOM.</li>
+        <li><strong>6.</strong> Procedimientos y manuales.</li>
+        <li><strong>7.</strong> Formularios y registros.</li>
+        <li><strong>8.</strong> Informes y matrices.</li>
+      </ul>
+
+      <p>
+        Cada categoría debe permitir consultar la identificación del documento, órgano emisor, código,
+        fecha y estado documental publicado, según corresponda.
+      </p>
+
+      <div class="destacado">
+        Los documentos publicados son disposiciones oficiales de ASICDOM. Han sido aprobados por los
+        órganos competentes y cuentan con los soportes de certificación y registro correspondientes.
+        Su publicación responde a su condición de documentación institucional oficial.
+      </div>
+    </section>
+
+    <!-- 5. Trazabilidad documental -->
+    <section id="trazabilidad">
+      <h2>5. Trazabilidad documental</h2>
+      <p>Conservar las siguientes categorías:</p>
+
+      <div class="trazabilidad-grid">
+        <div class="trazabilidad-item">
+          <h4>Publicado y aprobado</h4>
+          <p>Disposición oficial aprobada por el órgano institucional competente y respaldada por sus certificaciones y registros correspondientes.</p>
+        </div>
+        <div class="trazabilidad-item">
+          <h4>Registrado históricamente</h4>
+          <p>Documento cuya existencia consta en los inventarios o índices institucionales y cuyo original se conserva con su rúbrica original.</p>
+        </div>
+        <div class="trazabilidad-item">
+          <h4>En preparación</h4>
+          <p>Documento en proceso de elaboración o revisión, pendiente de completar su correspondiente proceso de aprobación.</p>
+        </div>
+        <div class="trazabilidad-item">
+          <h4>Proyectado</h4>
+          <p>Producto contemplado en la planificación institucional que todavía no se presenta como documento aprobado.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>ASICDOM — Asociación de Ingeniería y Consultoría Dominicana, Inc.</p>
+    <p>Sección institucional · Documentación oficial</p>
+  </footer>
+
+</body>
+</html>
