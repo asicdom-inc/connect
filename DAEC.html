@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>Matriz Normativa, Acuerdos y Producción Documental ASICDOM (2012–2030)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Charter */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Semantic */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+      --positive-wash: #e6efe9;
+      --warning-wash: #f4ecdc;
+      --info-wash: #e3e6ee;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --navy-band-brass: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --navy-band-muted: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
+
+      /* Type scale — Dashboard / Data Explorer */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Navy Title Band (Charter Treatment #1 & #2) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      border-bottom: 3px solid var(--outline);
+    }
+    .title-band-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy-band-brass);
+      margin-bottom: var(--space-sm);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-sm) 0;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline);
+    }
+    .title-band .lede {
+      color: var(--navy-band-muted);
+      max-width: 72ch;
+      margin: 0 0 var(--space-md) 0;
+      font-size: var(--body-size);
+    }
+    .band-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: center;
+      padding-top: var(--space-xs);
+    }
+    .band-nav-btn {
+      background: transparent;
+      border: 1px solid var(--outline);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .band-nav-btn:hover {
+      background: var(--outline);
+      color: var(--primary);
+    }
+    .band-meta {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--navy-band-brass);
+    }
+
+    /* Main Page Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KPI Figure Row (Charter Treatment #3 & #4) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+    .figure-delta.positive {
+      color: var(--secondary);
+    }
+
+    /* Overview Chart & Phase Matrix Panel */
+    .overview-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .panel-leaf {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .panel-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .chart-box {
+      position: relative;
+      min-height: 280px;
+      height: 280px;
+      width: 100%;
+    }
+    .phase-summary-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .phase-pill-card {
+      border: var(--hairline);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .phase-pill-card:hover {
+      background: var(--surface-container);
+    }
+    .phase-pill-card.active {
+      background: var(--primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .phase-pill-title {
+      font-weight: 600;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      display: block;
+    }
+    .phase-pill-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .phase-pill-count {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section Headings (Charter Treatment #5) */
+    .section-block {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 72ch;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(220px, 1.4fr) minmax(180px, 1fr) minmax(180px, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .controls-bar-2col {
+      grid-template-columns: minmax(220px, 1.5fr) minmax(200px, 1fr) auto;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .input-control, .select-control {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      color: var(--on-surface);
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+    .input-control:focus, .select-control:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn-primary, .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-surface);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+
+    /* Status and Stamp Tags (Charter squared tags) */
+    .tag-stamp {
+      display: inline-block;
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background: transparent;
+      border-radius: var(--rounded);
+      padding: 0.125rem 0.45rem;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .tag-positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--positive-wash);
+    }
+    .tag-navy {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--info-wash);
+    }
+    .tag-warning {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background: var(--warning-wash);
+    }
+    .mono-code {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section 1: Accordion Table for 43 Organisms */
+    .accordion-shell {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .accordion-header-row {
+      display: grid;
+      grid-template-columns: 3.5rem minmax(0, 2.2fr) minmax(0, 1.2fr) minmax(0, 1.3fr) 5.5rem 2.5rem;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-high);
+      border-bottom: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      align-items: center;
+    }
+    .org-item {
+      border-bottom: var(--hairline);
+    }
+    .org-item:last-child {
+      border-bottom: none;
+    }
+    .org-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      text-align: left;
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: 3.5rem minmax(0, 2.2fr) minmax(0, 1.2fr) minmax(0, 1.3fr) 5.5rem 2.5rem;
+      gap: var(--space-md);
+      align-items: center;
+      cursor: pointer;
+      min-height: 54px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .org-trigger:hover {
+      background: var(--surface-container);
+    }
+    .org-trigger[aria-expanded="true"] {
+      background: var(--primary-container);
+    }
+    .org-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .org-name {
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+    }
+    .org-mandate-preview {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 0.125rem;
+    }
+    .org-docs-total {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .chevron-icon {
+      width: 18px;
+      height: 18px;
+      justify-self: center;
+      color: var(--primary);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .org-trigger[aria-expanded="true"] .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Accordion Body */
+    .org-panel {
+      display: none;
+      background: var(--background);
+      border-top: var(--hairline);
+      padding: var(--space-lg);
+    }
+    .org-panel.open {
+      display: block;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .org-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .org-meta-strip strong {
+      color: var(--on-surface);
+    }
+    .phase-block {
+      margin-bottom: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .phase-block:last-child {
+      margin-bottom: 0;
+    }
+    .phase-block-header {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .phase-block-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--primary);
+      margin: 0;
+    }
+    .phase-block-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Tables (Charter style: no vertical lines, header band, hairline dividers) */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--body-size);
+    }
+    .charter-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+      white-space: nowrap;
+    }
+    .charter-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .charter-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    .charter-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Cross-reference jump link button */
+    .org-jump-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--outline);
+      color: var(--primary);
+      font-weight: 600;
+      padding: 0.125rem 0;
+      cursor: pointer;
+      text-align: left;
+      transition: border-bottom-width var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .org-jump-btn:hover {
+      color: var(--secondary);
+      border-bottom-color: var(--secondary);
+    }
+
+    /* Empty state */
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+    .empty-state p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Results counter bar */
+    .results-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Sources Footer */
+    .sources-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      line-height: 1.6;
+    }
+    .sources-footer h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .overview-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .controls-bar, .controls-bar-2col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .accordion-header-row {
+        display: none;
+      }
+      .org-trigger {
+        grid-template-columns: 3rem minmax(0, 1fr) auto;
+      }
+      .org-trigger .col-cat,
+      .org-trigger .col-statute {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .title-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .controls-bar, .controls-bar-2col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .band-meta {
+        margin-left: 0;
+      }
+      .org-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="title-kicker">Expediente Institucional · República Dominicana · RNC 430-135542</div>
+      <h1>Arquitectura Orgánica, Acuerdos y Normativas Técnicas de ASICDOM</h1>
+      <p class="lede">
+        Explorador analítico de los 43 organismos, comités y centros científicos de la Asociación de Ingeniería y Consultoría Dominicana (ASICDOM), su producción documental anual por fases quinquenales (2012–2030), los instrumentos interinstitucionales requeridos para firma y las normativas técnicas sectoriales derivadas.
+      </p>
+      <nav class="band-nav" aria-label="Navegación entre secciones">
+        <button type="button" class="band-nav-btn" onclick="scrollToSection('sec-organismos')">01 · 43 Organismos (2012–2030)</button>
+        <button type="button" class="band-nav-btn" onclick="scrollToSection('sec-acuerdos')">02 · Acuerdos e Instrumentos</button>
+        <button type="button" class="band-nav-btn" onclick="scrollToSection('sec-normativas')">03 · Normativas Sectoriales</button>
+        <span class="band-meta">Corte: Noviembre 2026 · Fases I–IV</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- Top KPI Figure Row -->
+    <section aria-label="Indicadores principales">
+      <div class="kpi-grid">
+        <article class="figure-card">
+          <div class="figure-label">Estructura Orgánica</div>
+          <div class="figure-value" id="kpi-orgs">43</div>
+          <div class="figure-delta">Órganos, comités, consejos y centros</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">Producción Documental (2012–2030)</div>
+          <div class="figure-value" id="kpi-docs">817</div>
+          <div class="figure-delta positive" id="kpi-docs-sub">172 documentados (2012–2015) · 645 ciclo quinquenal</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">Acuerdos e Instrumentos</div>
+          <div class="figure-value" id="kpi-agreements">16</div>
+          <div class="figure-delta">Ministerios RD y organismos multilaterales</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">Normativas Sectoriales</div>
+          <div class="figure-value" id="kpi-norms">14</div>
+          <div class="figure-delta">Códigos, reglamentos y estándares derivados</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chart & Quinquennial Phase Selector -->
+    <section class="overview-split" aria-label="Distribución quinquenal de producción documental">
+      <div class="panel-leaf">
+        <h2 class="panel-title">Producción Documental por Fase Quinquenal y Categoría Orgánica</h2>
+        <p class="panel-sub">Cantidad anual acumulada de resoluciones, directivas, actas, informes semestrales y certificaciones entre 2012 y 2030.</p>
+        <div class="chart-box">
+          <canvas id="phaseChart" aria-label="Gráfico de barras apiladas de producción documental por fase quinquenal"></canvas>
+        </div>
+      </div>
+
+      <div class="panel-leaf">
+        <h2 class="panel-title">Filtro Rápido por Fase Quinquenal</h2>
+        <p class="panel-sub">Seleccione una fase para enfocar la tabla desplegable de los 43 organismos.</p>
+        <div class="phase-summary-list" id="phase-cards">
+          <button type="button" class="phase-pill-card active" data-phase="ALL" onclick="selectPhaseCard('ALL')">
+            <span>
+              <span class="phase-pill-title">Todas las Fases (2012–2030)</span>
+              <span class="phase-pill-desc">Ciclo integral de 19 años por organismo</span>
+            </span>
+            <span class="phase-pill-count">817 docs</span>
+          </button>
+          <button type="button" class="phase-pill-card" data-phase="F1" onclick="selectPhaseCard('F1')">
+            <span>
+              <span class="phase-pill-title">Fase I · 2012–2015</span>
+              <span class="phase-pill-desc">Fundación, Estatutos, Directivas y Acervo Base</span>
+            </span>
+            <span class="phase-pill-count">172 docs</span>
+          </button>
+          <button type="button" class="phase-pill-card" data-phase="F2" onclick="selectPhaseCard('F2')">
+            <span>
+              <span class="phase-pill-title">Fase II · 2016–2020</span>
+              <span class="phase-pill-desc">Habilitación ASFL, Convenios y Registro Nacional</span>
+            </span>
+            <span class="phase-pill-count">215 docs</span>
+          </button>
+          <button type="button" class="phase-pill-card" data-phase="F3" onclick="selectPhaseCard('F3')">
+            <span>
+              <span class="phase-pill-title">Fase III · 2021–2025</span>
+              <span class="phase-pill-desc">Acreditación IAF, Observatorios y Homologación</span>
+            </span>
+            <span class="phase-pill-count">215 docs</span>
+          </button>
+          <button type="button" class="phase-pill-card" data-phase="F4" onclick="selectPhaseCard('F4')">
+            <span>
+              <span class="phase-pill-title">Fase IV · 2026–2030</span>
+              <span class="phase-pill-desc">Vigencia 2026 y Proyección Normativa Quinquenal</span>
+            </span>
+            <span class="phase-pill-count">215 docs</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 43 ORGANISMS ACCORDION TABLE -->
+    <section id="sec-organismos" class="section-block" aria-labelledby="heading-organismos">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Sección 01 · Registro Orgánico y Despliegue Cronológico</div>
+          <h2 id="heading-organismos">43 Organismos, Comités y Centros Científicos de ASICDOM (2012–2030)</h2>
+          <p class="section-lead">
+            Haga clic en cualquier organismo para desplegar su producción documental año por año organizada en las cuatro fases quinquenales. Los registros 2012–2015 corresponden a piezas documentales del acervo citado; los ciclos 2016–2030 reflejan los entregables periódicos exigidos por los estatutos y directivas vigentes.
+          </p>
+        </div>
+      </div>
+
+      <div class="controls-bar" role="region" aria-label="Filtros de organismos">
+        <div class="field-group">
+          <label class="field-label" for="org-search">Buscar organismo, código o documento</label>
+          <input type="search" id="org-search" class="input-control" placeholder="Ej. COSEDE, Buceo, FIDIC, EDA, Tarifas…" oninput="filterOrganisms()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="org-category">Categoría orgánica</label>
+          <select id="org-category" class="select-control" onchange="filterOrganisms()">
+            <option value="ALL">Todas las categorías (43)</option>
+            <option value="Gobierno y Dirección">Gobierno y Dirección (10)</option>
+            <option value="Consejos y Acreditación">Consejos y Acreditación (5)</option>
+            <option value="Comités Sectoriales">Comités Sectoriales y Marcas (20)</option>
+            <option value="Centros Científicos y Programas">Centros Científicos y Programas (8)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="org-phase">Fase quinquenal visible</label>
+          <select id="org-phase" class="select-control" onchange="onPhaseSelectChange(this.value)">
+            <option value="ALL">Todas las fases (2012–2030)</option>
+            <option value="F1">Fase I: 2012–2015</option>
+            <option value="F2">Fase II: 2016–2020</option>
+            <option value="F3">Fase III: 2021–2025</option>
+            <option value="F4">Fase IV: 2026–2030</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" onclick="toggleAllAccordions(true)">Expandir visibles</button>
+          <button type="button" class="btn-secondary" onclick="toggleAllAccordions(false)">Contraer todos</button>
+        </div>
+      </div>
+
+      <div class="results-meta">
+        <span id="org-count-label">Mostrando 43 de 43 organismos</span>
+        <span>Haga clic en una fila para desplegar los 19 años (Fases I–IV)</span>
+      </div>
+
+      <div class="accordion-shell" id="org-accordion-container">
+        <div class="accordion-header-row" aria-hidden="true">
+          <span>N.°</span>
+          <span>Organismo / Comité / Centro Científico</span>
+          <span>Categoría</span>
+          <span>Base Estatutaria / Resolución</span>
+          <span class="num-col">Docs</span>
+          <span></span>
+        </div>
+        <div id="org-list"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: AGREEMENTS TABLE -->
+    <section id="sec-acuerdos" class="section-block" aria-labelledby="heading-acuerdos">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Sección 02 · Instrumentos Jurídicos y Diplomacia Técnica</div>
+          <h2 id="heading-acuerdos">Acuerdos e Instrumentos Interinstitucionales e Internacionales para Firma</h2>
+          <p class="section-lead">
+            Convenios marco, memorandos de entendimiento (MoU), protocolos de habilitación y acuerdos multilaterales requeridos ante ministerios de la República Dominicana y organismos internacionales, indicando el órgano de ASICDOM facultado para suscribirlos.
+          </p>
+        </div>
+      </div>
+
+      <div class="controls-bar controls-bar-2col" role="region" aria-label="Filtros de acuerdos">
+        <div class="field-group">
+          <label class="field-label" for="agr-search">Buscar ministerio, organismo o instrumento</label>
+          <input type="search" id="agr-search" class="input-control" placeholder="Ej. MEPyD, MOPC, ONAPI, FIDIC, IAF, Banco Mundial…" oninput="filterAgreements()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="agr-scope">Ámbito institucional</label>
+          <select id="agr-scope" class="select-control" onchange="filterAgreements()">
+            <option value="ALL">Todos los ámbitos (16)</option>
+            <option value="Estado Dominicano">Ministerios y Estado RD (9)</option>
+            <option value="Multilateral / Internacional">Organismos Multilaterales e Internacionales (7)</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" onclick="resetAgreementsFilter()">Restablecer</button>
+        </div>
+      </div>
+
+      <div class="results-meta">
+        <span id="agr-count-label">Mostrando 16 de 16 instrumentos</span>
+        <span>Pulse sobre el organismo suscriptor para localizar su historial en la Sección 01</span>
+      </div>
+
+      <div class="accordion-shell">
+        <div class="table-scroll">
+          <table class="charter-table" id="agreements-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Contraparte / Entidad</th>
+                <th>Ámbito</th>
+                <th>Instrumento Jurídico Requerido</th>
+                <th>Objeto, Base Legal y Entregables</th>
+                <th>Órgano ASICDOM Suscriptor</th>
+              </tr>
+            </thead>
+            <tbody id="agr-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TECHNICAL SECTORIAL REGULATIONS TABLE -->
+    <section id="sec-normativas" class="section-block" aria-labelledby="heading-normativas">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Sección 03 · Derivación Normativa y Reglamentación Aplicada</div>
+          <h2 id="heading-normativas">Normativas Técnicas Sectoriales Derivadas de Resoluciones, Actas y Directivas</h2>
+          <p class="section-lead">
+            Trazabilidad explícita desde cada resolución, estatuto, directiva o reglamento hacia la normativa técnica sectorial aplicable a profesionales, empresas consultoras, obras de infraestructura, seguridad marítima, acreditación y sostenibilidad.
+          </p>
+        </div>
+      </div>
+
+      <div class="controls-bar controls-bar-2col" role="region" aria-label="Filtros de normativas">
+        <div class="field-group">
+          <label class="field-label" for="norm-search">Buscar normativa, código o materia técnica</label>
+          <input type="search" id="norm-search" class="input-control" placeholder="Ej. Código de las Profesiones, Buceo, Sísmica, FIDIC, Tarifario…" oninput="filterNorms()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="norm-type">Fuente de origen</label>
+          <select id="norm-type" class="select-control" onchange="filterNorms()">
+            <option value="ALL">Todas las fuentes (14)</option>
+            <option value="Resolución / Política">Resoluciones y Políticas (4)</option>
+            <option value="Directiva / Proyecto de Ley">Directivas y Proyectos de Ley (3)</option>
+            <option value="Estatutos y Reglamentos">Estatutos y Reglamentos Orgánicos (5)</option>
+            <option value="Manual Técnico / Decreto">Manuales Técnicos y Decretos (2)</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" onclick="resetNormsFilter()">Restablecer</button>
+        </div>
+      </div>
+
+      <div class="results-meta">
+        <span id="norm-count-label">Mostrando 14 de 14 normativas sectoriales</span>
+        <span>Pulse sobre el órgano rector para abrir su expediente documental</span>
+      </div>
+
+      <div class="accordion-shell">
+        <div class="table-scroll">
+          <table class="charter-table" id="norms-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Normativa Técnica Sectorial</th>
+                <th>Acto, Resolución o Directiva de Origen</th>
+                <th>Ámbito Sectorial</th>
+                <th>Disposiciones Técnicas y Exigencias Clave</th>
+                <th>Órgano Rector en ASICDOM</th>
+              </tr>
+            </thead>
+            <tbody id="norm-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <h3>Fuentes Documentales del Expediente</h3>
+      <p>
+        Construido a partir del acervo normativo e institucional citado en el expediente: Estatutos Sociales ASICDOM (2012, ISBN 978-1-365-10345-2), Estatutos Traducción, ASICDOM Afiliación Consultores (2014), Directiva 2013(II) CA, Directiva 2013(VIII) COSEDE, Directiva 2013(XIV) EDA, Reglamento EDA (2012), Resoluciones Res. 2(2) 2013, Res. 1(I) 2013, Res. 2(I) 2013, Res. 4(I) 2013 y Res. IONG-03-2013, Manual Diplomado Fundamentos de Consultoría (2014), Planes Estratégicos 2014 (General, Presidencia, Junta Directiva y Matriz ASICDOM), Estados Financieros 2014, Tarifas ASICDOM 2015, Proyecto de Ley 28102014, Agenda Reunión MEPyD y Borrador Convenio Marco Estado Dominicano–ASICDOM, Reglamento Interno del Tribunal de las Profesiones, Reglamento OMCI/WOIC, Reglamento a la Ley de Consultoría, Decreto 0840 Reglamento de la Ley 122-05 (ASFL), Reglamento Oficial de Buceo y Manual de Métricas e Indicadores para Emprendimientos Sustentables (PROESUS).
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA LAYER: 43 ORGANISMS, 16 AGREEMENTS, 14 SECTORIAL NORMATIVES
+    // =========================================================================
+
+    const PHASES = [
+      { id: `F1`, name: `Fase I · Fundación y Marco Normativo Base (2012–2015)`, short: `Fase I (2012–2015)`, years: [2012, 2013, 2014, 2015] },
+      { id: `F2`, name: `Fase II · Consolidación Institucional y Habilitación (2016–2020)`, short: `Fase II (2016–2020)`, years: [2016, 2017, 2018, 2019, 2020] },
+      { id: `F3`, name: `Fase III · Acreditación, Observatorios y Homologación (2021–2025)`, short: `Fase III (2021–2025)`, years: [2021, 2022, 2023, 2024, 2025] },
+      { id: `F4`, name: `Fase IV · Vigencia Actual y Proyección Quinquenal (2026–2030)`, short: `Fase IV (2026–2030)`, years: [2026, 2027, 2028, 2029, 2030] }
+    ];
+
+    // Base 43 organisms grounded strictly in the user source documents
+    const ORGANISMS_RAW = [
+      // 01-10: Gobierno y Dirección
+      {
+        id: `org-01`, num: `01`, name: `Asamblea General de ASICDOM`,
+        category: `Gobierno y Dirección`, statuteRef: `Estatutos Sociales · Res. 1(I) 2012`, codePrefix: `ASIC-AG`,
+        mandate: `Órgano supremo deliberativo que promulga estatutos, normativas internacionales de consultoría y aprueba la memoria anual institucional.`,
+        f1: {
+          2012: { code: `Res. 1(I) 2012`, type: `Resolución Constitutiva`, title: `Aprobación de los Estatutos Sociales de ASICDOM, Inc. (ISBN 978-1-365-10345-2)` },
+          2013: { code: `Res. IONG-03-2013`, type: `Resolución Normativa`, title: `Aprobación del Estatuto de los Consultores y conocimiento del Reporte Anual 2013` },
+          2014: { code: `Res. 1(I) & 1(XVII) 2014`, type: `Resoluciones de Política`, title: `Aprobación de Políticas B1 y B2 de Clasificación de Sectores de la Economía y Res. 38–39(I)` },
+          2015: { code: `Acta AG-2015-ORD`, type: `Acta Ordinaria`, title: `Ratificación del Tarifario ASICDOM 2015 y entrada en vigor de compromisos de calidad` }
+        },
+        cycles: {
+          F2: [`Acta Ordinaria de Asamblea General`, `Aprobación de Memoria Anual e Informes de Comités`, `Ratificación de Reglamentos de Habilitación ASFL`],
+          F3: [`Acta Ordinaria de Asamblea General`, `Promulgación de Actualizaciones al Código de las Profesiones`, `Aprobación de Acuerdos de Homologación Internacional`],
+          F4: [`Acta Ordinaria de Asamblea General (Vigencia 2026–2030)`, `Revisión Quinquenal de Estatutos Sociales y Reglamentos`, `Aprobación del Plan Estratégico de Cierre de Década`]
+        }
+      },
+      {
+        id: `org-02`, num: `02`, name: `Junta Directiva Nacional`,
+        category: `Gobierno y Dirección`, statuteRef: `Ley 122-05 Art. 9 · Res. 2(2) 2013`, codePrefix: `ASIC-JD`,
+        mandate: `Dirección ejecutiva colegiada (Presidencia, Vicepresidencia, Tesorería, Secretaría y Consultoría Jurídica) encargada de nombramientos y planes institucionales.`,
+        f1: {
+          2012: { code: `Res. 2(2) 2013 (10-12-2012)`, type: `Resolución de Nombramiento`, title: `Nombramiento ordinario de Vicepresidencia y validación inicial de planes (12-09-2012)` },
+          2013: { code: `Res. 1(I) & 2(I) 2013`, type: `Resoluciones de Sesión`, title: `Presentación del Informe de Presidencia en el Reporte Anual 2013 (Tercer Período)` },
+          2014: { code: `PE-JD-2014`, type: `Plan Estratégico`, title: `Plan Estratégico 2014–2015 de la Junta Directiva, políticas de calidad e indicadores` },
+          2015: { code: `Acta JD-2015-SEG`, type: `Acta Ejecutiva`, title: `Seguimiento de implementación del Sistema Integrado de Gestión y solicitud de subvención MEPyD` }
+        },
+        cycles: {
+          F2: [`Acta Ejecutiva de Junta Directiva`, `Informe de Supervisión de Comités y Delegaciones Territoriales`, `Resolución de Nombramientos y Renovación de Mandatos`],
+          F3: [`Acta Ejecutiva de Junta Directiva`, `Evaluación de Indicadores de Desempeño de la Presidencia`, `Validación de Presupuesto Anual y Alianzas Multilaterales`],
+          F4: [`Acta Ejecutiva de Junta Directiva`, `Informe de Gobernanza y Transparencia ASFL (Decreto 40-08)`, `Aprobación de Metas Institucionales 2026–2030`]
+        }
+      },
+      {
+        id: `org-03`, num: `03`, name: `Presidencia de ASICDOM`,
+        category: `Gobierno y Dirección`, statuteRef: `Plan Estratégico 2014 - Presidencia`, codePrefix: `ASIC-PR`,
+        mandate: `Representación legal máxima nacional e internacional, supervisión de certificaciones de personas y estructuras y suscripción de convenios marco.`,
+        f1: {
+          2012: { code: `ASIC-PR-2012-01`, type: `Programa Institucional`, title: `Aprobación del Programa de Desarrollo Institucional y agrupación de firmas e infraestructuras` },
+          2013: { code: `ASIC-RE-IC-03022013`, type: `Informe Presidencial`, title: `Informe anual de gestión financiera, prensa digital y resguardo de marca` },
+          2014: { code: `PE-PR-2014`, type: `Plan Estratégico`, title: `Plan Estratégico 2014 de la Presidencia y agenda protocolar MEPyD–FIDIC` },
+          2015: { code: `ASIC-PR-2015-MEM`, type: `Memoria Presidencial`, title: `Memoria de cierre de Fase I sobre certificación codificada y control de seguridad` }
+        },
+        cycles: {
+          F2: [`Informe Anual de la Presidencia`, `Memoria de Representación ante FIDIC y Estado Dominicano`, `Directriz de Supervisión de Asociaciones Territoriales`],
+          F3: [`Informe Anual de la Presidencia`, `Consolidado de Informes Semestrales de Comités Estatutarios`, `Carta de Cumplimiento Normativo e Internacionalización`],
+          F4: [`Informe Anual de la Presidencia`, `Balance Estratégico de Consolidación Caribeña e Internacional`, `Agenda Ejecutiva Presidencial 2026–2030`]
+        }
+      },
+      {
+        id: `org-04`, num: `04`, name: `Consejo de Administración (CA)`,
+        category: `Gobierno y Dirección`, statuteRef: `Art. 13.12 · Directiva 2013(II) CA`, codePrefix: `ASIC-CA`,
+        mandate: `Gestión operativa y administrativa, cuadro de mando, control documental, definición de perfiles directivos y defensa semestral de propiedad intelectual.`,
+        f1: {
+          2012: { code: `Art. 8.2 & 13.12 ES`, type: `Mandato Estatutario`, title: `Fijación del ejercicio económico (1 enero–31 diciembre) y atribuciones iniciales del CA` },
+          2013: { code: `Directiva 2013(II) CA`, type: `Directiva Orgánica`, title: `Reconocimiento de funciones del CA (ítems 27–34), actas, cuadro de mando y planes` },
+          2014: { code: `ASIC-CA-PI-2014`, type: `Informes Semestrales`, title: `Dos informes semestrales sobre uso de propiedad intelectual y matriz operativa` },
+          2015: { code: `ASIC-CA-SIG-2015`, type: `Cuadro de Mando`, title: `Actualización de planes administrativos, compras, SST, innovación y control documental` }
+        },
+        cycles: {
+          F2: [`Informe Semestral de Propiedad Intelectual y Cierre Fiscal (Art. 8.2)`, `Actualización de Cuadro de Mando y Planes de Compras/SST`, `Evaluación de Perfiles del Consejo de Administración`],
+          F3: [`Informe Semestral de Propiedad Intelectual y Cierre Fiscal (Art. 8.2)`, `Auditoría de Control Documental y Seguridad de la Información`, `Actualización de Planes de Responsabilidad Social e I+D`],
+          F4: [`Informe Semestral de Propiedad Intelectual y Cierre Fiscal (Art. 8.2)`, `Tablero de Cumplimiento de Directivas CA`, `Planificación Administrativa y Financiera 2026–2030`]
+        }
+      },
+      {
+        id: `org-05`, num: `05`, name: `Oficina Técnica General y de Licencias`,
+        category: `Gobierno y Dirección`, statuteRef: `Estados Financieros 2014 · Plan Estratégico`, codePrefix: `ASIC-OTG`,
+        mandate: `Gestión de planta operativa, emisión de licencias profesionales, carnés, certificaciones codificadas y verificación de exámenes de competencia.`,
+        f1: {
+          2012: { code: `ASIC-OTG-2012`, type: `Reglamento Técnico`, title: `Diseño de arquitectura de licencias codificadas para ingenieros, consultores y firmas` },
+          2013: { code: `ASIC-OTG-2013`, type: `Catálogo Operativo`, title: `Estructuración de guías para exámenes de licencias profesionales y registro de planos` },
+          2014: { code: `EF-2014-OTG`, type: `Programa Operativo`, title: `Asignación presupuestaria en Planta Operativa para emisión de licencias y habilitación` },
+          2015: { code: `ASIC-OTG-TAR-15`, type: `Manual de Licencias`, title: `Implementación operativa de tarifas de registro nacional de empresas y licencias de uso` }
+        },
+        cycles: {
+          F2: [`Registro Anual de Licencias Profesionales y Renovaciones`, `Informe Técnico de Evaluaciones Psicológicas y Exámenes`, `Control de Licencias de Uso y Sellos Codificados`],
+          F3: [`Registro Anual de Licencias Profesionales y Renovaciones`, `Base de Datos Actualizada de las 8 Especialidades de Consultoría`, `Auditoría de Expedientes de Inspección y Supervisión`],
+          F4: [`Registro Anual de Licencias Profesionales y Renovaciones`, `Certificación Digital de Licencias y Trazabilidad Técnica`, `Informe de Cobertura Nacional de Empresas Autorizadas`]
+        }
+      },
+      {
+        id: `org-06`, num: `06`, name: `Secretaría General y Control Documental`,
+        category: `Gobierno y Dirección`, statuteRef: `Estados Financieros 2014 · Res. 1(I) 2013`, codePrefix: `ASIC-SEC`,
+        mandate: `Custodia de actas de asamblea y reuniones, aplicación del Procedimiento Interno de Publicaciones (ASIC-SGC PR01) y legalización de documentos.`,
+        f1: {
+          2012: { code: `ASIC-SGC PR01-12112012`, type: `Procedimiento SGC`, title: `Procedimiento Interno de Publicaciones de ASICDOM y registro ISBN de textos normativos` },
+          2013: { code: `Res. 1(I) 2013 · SGC`, type: `Documento Controlado`, title: `Codificación y distribución controlada (MTS, INTS, EVOS) de resoluciones institucionales` },
+          2014: { code: `EF-2014-SEC`, type: `Registro Documental`, title: `Consolidación de actas de reuniones informales y custodia de archivos en Alma Rosa I` },
+          2015: { code: `Tarifa 5.4.1.13`, type: `Protocolo de Legalización`, title: `Establecimiento del servicio de legalización de documentos y formularios de registro` }
+        },
+        cycles: {
+          F2: [`Índice Maestro de Documentos Controlados y Actas`, `Compendio Anual de Resoluciones y Legalizaciones`, `Certificación de Custodia Documental ante Centro Nacional ASFL`],
+          F3: [`Índice Maestro de Documentos Controlados y Actas`, `Registro de Reportes Anuales, Pliegos y Material Formativo`, `Digitalización de Actas y Resoluciones Institucionales`],
+          F4: [`Índice Maestro de Documentos Controlados y Actas`, `Boletín Oficial de Resoluciones y Directivas Vigentes`, `Archivo Histórico Consolidado ASICDOM 2012–2030`]
+        }
+      },
+      {
+        id: `org-07`, num: `07`, name: `Comité Administrativo y Tesorería`,
+        category: `Gobierno y Dirección`, statuteRef: `Estados Financieros 2014 · Art. 8.2 ES`, codePrefix: `ASIC-ADM`,
+        mandate: `Administración financiera, presupuesto por programas y objeto del gasto, gestión de subvenciones públicas bajo Ley 122-05 y control contable.`,
+        f1: {
+          2012: { code: `ASIC-ADM-2012`, type: `Régimen Contable`, title: `Apertura del régimen contable y administrativo conforme al Decreto 0840 (Ley 122-05)` },
+          2013: { code: `ASIC-MEPYD-2013`, type: `Solicitud Subvención`, title: `Expediente de solicitud de subvención 2014–2015 presentado ante MEPyD (30-08-2013)` },
+          2014: { code: `EF-2014-ASICDOM`, type: `Estados Financieros`, title: `Estados Financieros 2014 estructurados por programas de Representación Global y Local` },
+          2015: { code: `ASIC-ADM-2015`, type: `Cierre Contable`, title: `Cierre financiero Fase I e integración tarifaria en RD$ y US$ para sostenibilidad operativa` }
+        },
+        cycles: {
+          F2: [`Estados Financieros Auditados al 31 de Diciembre`, `Presupuesto Operativo Anual por Programas y Objeto del Gasto`, `Rendición de Cuentas ante Contraloría y MEPyD`],
+          F3: [`Estados Financieros Auditados al 31 de Diciembre`, `Informe de Transparencia en Uso de Recursos (Estatutos)`, `Evaluación Financiera de Fondos de Cooperación Internacional`],
+          F4: [`Estados Financieros Auditados al 31 de Diciembre`, `Plan de Sostenibilidad Financiera y Subvenciones`, `Informe Contable Quinquenal de Cierre 2026–2030`]
+        }
+      },
+      {
+        id: `org-08`, num: `08`, name: `Dirección de RRHH y Reclutamiento`,
+        category: `Gobierno y Dirección`, statuteRef: `Estados Financieros 2014 · Plan Estratégico`, codePrefix: `ASIC-RRHH`,
+        mandate: `Reclutamiento técnico, construcción de capacidades del personal, evaluación psicológica y ética en los procesos de selección.`,
+        f1: {
+          2012: { code: `ASIC-RRHH-2012`, type: `Política de Selección`, title: `Criterios de ética y competencia multidimensional en selección de personal técnico` },
+          2013: { code: `ASIC-RRHH-2013`, type: `Plan de Capacitación`, title: `Diseño de planes de inducción profesional, capacitación básica y especializada` },
+          2014: { code: `EF-2014-RRHH`, type: `Resultados Reclutamiento`, title: `Ejecución de reclutamientos de planta operativa y programas de pasantía` },
+          2015: { code: `Tarifa 5.4.1.9 / 5.7.3`, type: `Sistema de Evaluación`, title: `Registro de planes de evaluación de empleados y estudios de ergonomía organizativa` }
+        },
+        cycles: {
+          F2: [`Informe Anual de Reclutamiento y Construcción de Capacidades`, `Registro de Evaluaciones Psicológicas y Ergonomía Laboral`, `Memoria de Programas de Pasantía e Intercambio`],
+          F3: [`Informe Anual de Reclutamiento y Construcción de Capacidades`, `Actualización del Plan de Carrera y Competencias Laborales`, `Auditoría Ética de Procesos de Selección (Art. Estatutos)`],
+          F4: [`Informe Anual de Reclutamiento y Construcción de Capacidades`, `Programa de Formación Continua en Normativa Internacional`, `Balance de Capital Humano Especializado 2026–2030`]
+        }
+      },
+      {
+        id: `org-09`, num: `09`, name: `Comunicación, Publicidad y Medios`,
+        category: `Gobierno y Dirección`, statuteRef: `Directiva 2013(II) CA (28) · EF 2014`, codePrefix: `ASIC-COM`,
+        mandate: `Sistema de comunicación interna y externa, gestión de marca corporativa, patrocinios, publicaciones profesionales, ferias y marketing interactivo.`,
+        f1: {
+          2012: { code: `ASIC-COM-2012`, type: `Identidad Corporativa`, title: `Construcción de la marca ASICDOM, logotipo registrado y dominio institucional` },
+          2013: { code: `Dir. 2013(II) CA (28)`, type: `Sistema Comunicacional`, title: `Diseño del sistema de comunicación interna y externa y monitoreo de prensa digital` },
+          2014: { code: `ASIC-COM-2014`, type: `Manual de Imagen`, title: `Manual de imagen corporativa definitivo, plan de acción de comunicación y publicaciones` },
+          2015: { code: `Tarifa 5.8.1–5.8.4`, type: `Catálogo de Medios`, title: `Registro de anuncios, ferias, campañas interactivas y herramientas de promoción` }
+        },
+        cycles: {
+          F2: [`Plan Anual de Comunicación y Participación Empresarial`, `Memoria de Publicaciones Profesionales y al Público General`, `Informe de Ferias, Patrocinios y Campañas Digitales`],
+          F3: [`Plan Anual de Comunicación y Participación Empresarial`, `Reporte de Posicionamiento de Marcas Registradas ASICDOM`, `Boletín de Divulgación Científica y Normativa`],
+          F4: [`Plan Anual de Comunicación y Participación Empresarial`, `Estrategia Digital y Repositorio Abierto de Estándares`, `Memoria Editorial Institucional 2026–2030`]
+        }
+      },
+      {
+        id: `org-10`, num: `10`, name: `Unidad I+D+i y Gestión del Conocimiento`,
+        category: `Gobierno y Dirección`, statuteRef: `Plan Estratégico 2014 - Junta Directiva (p. 26–30)`, codePrefix: `ASIC-IDI`,
+        mandate: `Medición de indicadores globales de innovación, colaboración tecnológica con el entorno científico-empresarial y generación de conocimiento.`,
+        f1: {
+          2012: { code: `ASIC-IDI-2012`, type: `Marco Metodológico`, title: `Diseño de líneas de investigación para aportes al desarrollo del conocimiento nacional` },
+          2013: { code: `ASIC-IDI-2013`, type: `Indicadores I+D+i`, title: `Definición de indicadores globales de estrategia, resultados y colaboración tecnológica` },
+          2014: { code: `PE-JD-2014-IDI`, type: `Programa I+D+i`, title: `Creación formal de la Unidad i+d+i y modelo de Gestión del Conocimiento (p. 26–30)` },
+          2015: { code: `Tarifa 5.4.1.8`, type: `Registro de Innovación`, title: `Registro de planes de innovación empresarial e investigaciones aplicadas` }
+        },
+        cycles: {
+          F2: [`Informe de Indicadores Globales de Estrategia y Resultados I+D+i`, `Compendio de Investigaciones para Generación de Conocimiento`, `Reporte de Colaboración con Entorno Científico-Tecnológico`],
+          F3: [`Informe de Indicadores Globales de Estrategia y Resultados I+D+i`, `Catálogo de Transferencia Tecnológica y Proyectos Piloto`, `Evaluación de Impacto del Sistema de Gestión del Conocimiento`],
+          F4: [`Informe de Indicadores Globales de Estrategia y Resultados I+D+i`, `Agenda Nacional de Innovación en Ingeniería y Consultoría`, `Síntesis Científica ASICDOM 2026–2030`]
+        }
+      },
+
+      // 11-15: Consejos y Acreditación
+      {
+        id: `org-11`, num: `11`, name: `Consejo Interprofesional Dominicano (CID)`,
+        category: `Consejos y Acreditación`, statuteRef: `Sección 12 · Art. XXXIV Estatutos`, codePrefix: `ASIC-CID`,
+        mandate: `Regulación ética intersectorial mediante códigos deontológicos de colegios y asociaciones profesionales afiliadas (CODIA, ADIA, ANPA, CODAP, ADCA, etc.).`,
+        f1: {
+          2012: { code: `Estatutos Sec. 12 / Art. XXXIV`, type: `Mandato Orgánico`, title: `Creación del CID y manual de normas para vigilancia ética de gremios afiliados` },
+          2013: { code: `ASIC-CID-2013`, type: `Censo Gremial`, title: `Integración de asociaciones profesionales colectivas y homologación de códigos deontológicos` },
+          2014: { code: `Manual p. 88 · Libro I`, type: `Código Profesional`, title: `Publicación del Código de las Profesiones (Libro I, Título XI) y marcas del CID` },
+          2015: { code: `ASIC-CID-2015`, type: `Puesta en Marcha`, title: `Puesta en marcha de proyectos del CID y catálogo de ventajas para colegios profesionales` }
+        },
+        cycles: {
+          F2: [`Informe Anual de Vigilancia Deontológica Interprofesional`, `Registro de Asociaciones Profesionales Adscritas al CID`, `Resoluciones de Armonización de Códigos Éticos Gremiales`],
+          F3: [`Informe Anual de Vigilancia Deontológica Interprofesional`, `Actualización del Manual de Normas del Consejo Interprofesional`, `Memoria de Mesas de Trabajo Intergremiales`],
+          F4: [`Informe Anual de Vigilancia Deontológica Interprofesional`, `Reforma Integral del Código de las Profesiones`, `Dictamen de Integración Profesional Nacional 2026–2030`]
+        }
+      },
+      {
+        id: `org-12`, num: `12`, name: `Entidad Dominicana de Acreditación (EDA) / Consejo de Acreditación`,
+        category: `Consejos y Acreditación`, statuteRef: `Sección 13 ES · Directiva 2013(XIV) EDA`, codePrefix: `ASIC-EDA`,
+        mandate: `Evaluación de la conformidad de sistemas de gestión, productos, servicios y personal para prevención de riesgos con adscripción proyectada al IAF.`,
+        f1: {
+          2012: { code: `Reglamento EDA 2012`, type: `Reglamento Base`, title: `Reglamento de la Entidad Dominicana de Acreditación EDA (ISBN 978-1-365-74352-8)` },
+          2013: { code: `Directiva 2013(XIV) EDA`, type: `Directiva Técnica`, title: `Directiva 2013 (XIV) EDA (ISBN 978-1-365-74349-8) y articulación con centros científicos` },
+          2014: { code: `Manual p. 50 & 186`, type: `Marco Internacional`, title: `Consolidación de EDA como organismo de trascendencia internacional adscrito al IAF` },
+          2015: { code: `Sistemas Acreditación 2015`, type: `Manual Técnico`, title: `Publicación de Sistemas de Acreditación (ISBN 978-1-365-74353-5) y estudios piloto` }
+        },
+        cycles: {
+          F2: [`Directorio de Organismos e Instituciones Acreditadas`, `Informe de Evaluación de Conformidad de Sistemas de Gestión`, `Reporte de Cumplimiento con Criterios Multilaterales IAF`],
+          F3: [`Directorio de Organismos e Instituciones Acreditadas`, `Auditorías de Evaluación de Conformidad en Riesgos y Calidad`, `Actualización de Guías Técnicas de Acreditación Sectorial`],
+          F4: [`Directorio de Organismos e Instituciones Acreditadas`, `Informe de Reconocimiento Mutuo Internacional (IAF)`, `Plan Maestro de Acreditación Nacional 2026–2030`]
+        }
+      },
+      {
+        id: `org-13`, num: `13`, name: `Consejo de Evaluación Práctica para la Certificación Profesional (COEV)`,
+        category: `Consejos y Acreditación`, statuteRef: `Sección 14 Estatutos · Manual p. 57`, codePrefix: `ASIC-COEV`,
+        mandate: `Evaluación de competencias prácticas y experiencia profesional para otorgar la certificación de excelencia profesional más allá de la sola titulación.`,
+        f1: {
+          2012: { code: `Estatutos Sec. 14`, type: `Base Estatutaria`, title: `Institución del Comité de Certificación Práctica para la Excelencia Profesional` },
+          2013: { code: `ASIC-COEV-2013`, type: `Metodología`, title: `Diseño de rúbricas multidimensionales de competencia (calificación + experiencia práctica)` },
+          2014: { code: `Manual p. 46 & 57`, type: `Guía Formativa`, title: `Integración del COEV y referencia a estándares CONOCER en el Manual de Consultoría` },
+          2015: { code: `ASIC-COEV-2015`, type: `Guía Práctica`, title: `Publicación de la Guía Práctica para la Excelencia Profesional y pilotos de examen` }
+        },
+        cycles: {
+          F2: [`Acta de Certificaciones Profesionales Otorgadas por Especialidad`, `Banco Actualizado de Exámenes de Competencia Práctica`, `Informe de Calidad Curricular en Centros de Formación`],
+          F3: [`Acta de Certificaciones Profesionales Otorgadas por Especialidad`, `Auditoría de Procesos Internos de Certificación Profesional`, `Homologación Regional de Competencias en Consultoría`],
+          F4: [`Acta de Certificaciones Profesionales Otorgadas por Especialidad`, `Evaluación de Desempeño de Consultores Autorizados`, `Estándar Renovado de Excelencia Profesional 2026–2030`]
+        }
+      },
+      {
+        id: `org-14`, num: `14`, name: `Comité de Disciplina y Tribunal de las Profesiones`,
+        category: `Consejos y Acreditación`, statuteRef: `Sección 15 ES · Reglamento Tribunal`, codePrefix: `ASIC-TDL`,
+        mandate: `Instrucción de faltas, imposición de sanciones administrativas, éticas o laborales y control disciplinario interno y de terceros contratantes.`,
+        f1: {
+          2012: { code: `Estatutos Sec. 15`, type: `Norma Disciplinaria`, title: `Constitución del Comité de Disciplina para la Excelencia Profesional y régimen de faltas` },
+          2013: { code: `ASIC-TDL-2013`, type: `Procedimiento`, title: `Estructuración de expedientes de admisión, bajas, reingresos y sanciones (Arts. XXXI–XL)` },
+          2014: { code: `Regl. Tribunal 2014`, type: `Reglamento Interno`, title: `Reglamento Interno del Tribunal de las Profesiones y articulación jurídica de demandas` },
+          2015: { code: `ASIC-TDL-2015`, type: `Guía Ética`, title: `Guía de Conducta Profesional y Ética aplicada a empresas y consultores individuales` }
+        },
+        cycles: {
+          F2: [`Memoria Jurisdiccional de Faltas, Sanciones y Reingresos`, `Informe de Cumplimiento de Códigos de Conducta Empresarial`, `Resoluciones Disciplinarias ante Prácticas Desleales`],
+          F3: [`Memoria Jurisdiccional de Faltas, Sanciones y Reingresos`, `Evaluación de Efectividad de Sistemas Éticos Internos y Externos`, `Boletín de Jurisprudencia Deontológica ASICDOM`],
+          F4: [`Memoria Jurisdiccional de Faltas, Sanciones y Reingresos`, `Actualización Procesal del Tribunal de las Profesiones`, `Balance Disciplinario y Transparencia Gremial 2026–2030`]
+        }
+      },
+      {
+        id: `org-15`, num: `15`, name: `Enlace ante la Organización Mundial de Consejos Interprofesionales (OMCI / WOIC)`,
+        category: `Consejos y Acreditación`, statuteRef: `Reglamento OMCI · Manual p. 186, 297`, codePrefix: `ASIC-OMCI`,
+        mandate: `Articulación con la WOIC/OMCI para emisión de resoluciones sancionatorias de alcance internacional, preservación de derechos profesionales y acuerdos globales.`,
+        f1: {
+          2012: { code: `ASIC-OMCI-2012`, type: `Acta de Adhesión`, title: `Vinculación estatutaria como organismo de trascendencia internacional` },
+          2013: { code: `ASIC-OMCI-2013`, type: `Marco Deontológico`, title: `Adopción de normas fundamentales de conducta profesional internacional sin injerencia política` },
+          2014: { code: `Reglamento OMCI 2014`, type: `Reglamento Global`, title: `Reglamento de la Organización Mundial de Consejos Interprofesionales OMCI/WOIC` },
+          2015: { code: `ASIC-OMCI-2015`, type: `Protocolo Multilateral`, title: `Protocolo de reconocimiento recíproco de sanciones y derechos profesionales entre países` }
+        },
+        cycles: {
+          F2: [`Informe Anual de Enlace Internacional WOIC/OMCI`, `Registro de Acuerdos Bilaterales y Multilaterales de Consejos`, `Reporte de Protección de Derechos Profesionales en el Caribe`],
+          F3: [`Informe Anual de Enlace Internacional WOIC/OMCI`, `Actualización de Resoluciones Sancionatorias Transfronterizas`, `Memoria de Asambleas Internacionales de Consejos`],
+          F4: [`Informe Anual de Enlace Internacional WOIC/OMCI`, `Revisión Decenal del Reglamento WOIC/OMCI`, `Acuerdo Marco Caribe–América Latina de Consejos 2026–2030`]
+        }
+      },
+
+      // 16-35: Comités Sectoriales y Marcas
+      {
+        id: `org-16`, num: `16`, name: `Comité de Seguridad y Defensa (COSEDE)`,
+        category: `Comités Sectoriales`, statuteRef: `Directiva 2013(VIII) COSEDE`, codePrefix: `ASIC-COSEDE`,
+        mandate: `Elaboración de proyectos de resoluciones, disposiciones jurídicas de seguridad y defensa, indicadores estratégicos de comités y planes de acción institucional.`,
+        f1: {
+          2012: { code: `ASIC-COSEDE-2012`, type: `Base Normativa`, title: `Definición de competencias en seguridad institucional, ciudadana y defensa técnica` },
+          2013: { code: `Directiva 2013(VIII) COSEDE`, type: `Directiva Orgánica`, title: `Directiva sobre competencia, inteligencia de mercado, indicadores y documentos legales (p. 3)` },
+          2014: { code: `Proyecto Ley 28102014`, type: `Anteproyecto Legal`, title: `Insumo jurídico para sistema nacional de seguridad, calidad y MoU obligatorios` },
+          2015: { code: `ASIC-COSEDE-2015`, type: `Plan de Acción`, title: `Despliegue del plan de acción con organigramas, plazos y cierre de indicadores de comités` }
+        },
+        cycles: {
+          F2: [`Informe de Análisis Estratégico de Competencia y Mercado`, `Cierre Anual de Indicadores de Cumplimiento de Comités`, `Proyectos de Resoluciones Complementarias de Seguridad`],
+          F3: [`Informe de Análisis Estratégico de Competencia y Mercado`, `Evaluación de Implementación de Sistemas de Seguridad Ciudadana`, `Actualización de Planes de Acción con Responsables y Plazos`],
+          F4: [`Informe de Análisis Estratégico de Competencia y Mercado`, `Auditoría de Cumplimiento de Disposiciones de Seguridad`, `Hoja de Ruta de Defensa Técnica y Calidad 2026–2030`]
+        }
+      },
+      {
+        id: `org-17`, num: `17`, name: `Comité de Defensa de Adquisiciones`,
+        category: `Comités Sectoriales`, statuteRef: `Sección 7 Estatutos · Plan General`, codePrefix: `ASIC-CDA`,
+        mandate: `Promoción ante el Congreso y dependencias del Estado de los intereses de socios con contratación pública e integración de eventos FEPAC/FIDIC.`,
+        f1: {
+          2012: { code: `Estatutos Sec. 7`, type: `Mandato Estatutario`, title: `Constitución del Comité de Defensa de Adquisiciones con mandato de informe semestral` },
+          2013: { code: `ASIC-CDA-2013-I/II`, type: `Informes Semestrales`, title: `Primeros dos informes semestrales al Presidente sobre contratación pública e intereses` },
+          2014: { code: `PE-GEN-2014-CDA`, type: `Programa Operativo`, title: `Integración de áreas FEPAC, FIDIC, tratados internacionales y mesas interinstitucionales` },
+          2015: { code: `ASIC-CDA-2015-I/II`, type: `Informes Semestrales`, title: `Seguimiento legislativo a contratación pública y defensa de firmas consultoras locales` }
+        },
+        cycles: {
+          F2: [`Informes Semestrales al Presidente sobre Contratación Estatal`, `Memorando Técnico ante el Congreso sobre Compras Públicas`, `Memoria de Participación en Mesas FEPAC y Compras`],
+          F3: [`Informes Semestrales al Presidente sobre Contratación Estatal`, `Evaluación de Barreras de Entrada en Licitaciones Públicas`, `Propuestas de Reforma de Reglamentos de Adquisiciones`],
+          F4: [`Informes Semestrales al Presidente sobre Contratación Estatal`, `Observatorio de Contratación Basada en Calidad (QBS)`, `Agenda Legislativa de Adquisiciones 2026–2030`]
+        }
+      },
+      {
+        id: `org-18`, num: `18`, name: `Comité Internacional / Relaciones Internacionales`,
+        category: `Comités Sectoriales`, statuteRef: `Sección 8 Estatutos · Pág. 27 ES`, codePrefix: `ASIC-CINT`,
+        mandate: `Promoción internacional de firmas afiliadas ante bancos multilaterales (BM, BID, USAID), armonización con políticas FIDIC e impulso de reformas competitivas.`,
+        f1: {
+          2012: { code: `Estatutos Sec. 8`, type: `Mandato Estatutario`, title: `Establecimiento del Comité Internacional con obligación de informe semestral al Presidente` },
+          2013: { code: `Agenda MEPyD-FIDIC 2013`, type: `Agenda Protocolar`, title: `Preparación de agenda protocolar MEPyD–FIDIC y coordinación de tratados internacionales` },
+          2014: { code: `Manual p. 186 & 275`, type: `Marco Multilateral`, title: `Integración institucional con OMC, UE, Banco Mundial, FIDIC y organismos de cooperación` },
+          2015: { code: `ASIC-CINT-2015-I/II`, type: `Informes Semestrales`, title: `Informes semestrales de promoción exportadora de servicios de ingeniería dominicanos` }
+        },
+        cycles: {
+          F2: [`Informes Semestrales de Gestión Internacional (Sec. 8)`, `Portafolio de Oportunidades Financiadas por BM, BID y USAID`, `Alineación Anual de Programas ASICDOM con Política FIDIC`],
+          F3: [`Informes Semestrales de Gestión Internacional (Sec. 8)`, `Informe de Competitividad de Firmas Dominicanas en el Caribe`, `Memoria de Congresos Regionales e Internacionales FIDIC`],
+          F4: [`Informes Semestrales de Gestión Internacional (Sec. 8)`, `Estrategia de Internacionalización Caribe–UE–América`, `Balance Decenal de Cooperación Internacional 2026–2030`]
+        }
+      },
+      {
+        id: `org-19`, num: `19`, name: `Comité de Apoyo al Gobierno`,
+        category: `Comités Sectoriales`, statuteRef: `Afiliación Consultores 2014 (Marcas)`, codePrefix: `ASIC-CAG`,
+        mandate: `Asesoría técnica independiente al sector público, fortalecimiento de capacidades en ministerios y alineación de infraestructura nacional.`,
+        f1: {
+          2012: { code: `ASIC-CAG-2012`, type: `Registro de Marca`, title: `Constitución de la marca y comité de asesoría técnica para instituciones estatales` },
+          2013: { code: `ASIC-CAG-2013`, type: `Diagnóstico Público`, title: `Identificación de puntos focales de debilidad en sistemas de gestión del sector público` },
+          2014: { code: `Afiliación 2014 · Ley`, type: `Propuesta Normativa`, title: `Articulación con el Borrador de Convenio Marco Estado Dominicano–ASICDOM` },
+          2015: { code: `ASIC-CAG-2015`, type: `Programa Capacitación`, title: `Construcción de capacidades para empresas del sector público y publicación de MoU` }
+        },
+        cycles: {
+          F2: [`Informe de Asistencia Técnica a Ministerios y Entidades Públicas`, `Evaluación de Capacidades de Gestión en Empresas Públicas`, `Propuestas de Políticas Públicas de Infraestructura`],
+          F3: [`Informe de Asistencia Técnica a Ministerios y Entidades Públicas`, `Seguimiento de Implementación de MoU Gubernamentales`, `Diagnóstico de Sistemas de Calidad en el Aparato Estatal`],
+          F4: [`Informe de Asistencia Técnica a Ministerios y Entidades Públicas`, `Agenda de Modernización de Ingeniería Estatal`, `Memoria de Cooperación Estado–ASICDOM 2026–2030`]
+        }
+      },
+      {
+        id: `org-20`, num: `20`, name: `Comité de Acción Política`,
+        category: `Comités Sectoriales`, statuteRef: `Afiliación Consultores 2014 · EF 2014`, codePrefix: `ASIC-CAP`,
+        mandate: `Incidencia institucional no partidaria en políticas públicas, reformas legislativas para el ejercicio profesional y representación gremial ante poderes públicos.`,
+        f1: {
+          2012: { code: `ASIC-CAP-2012`, type: `Carta Constitutiva`, title: `Creación del Comité de Acción Política como marca estatutaria de representación` },
+          2013: { code: `ASIC-CAP-2013`, type: `Agenda Legislativa`, title: `Revisión inicial de la legislación dominicana aplicable a ingeniería y consultoría` },
+          2014: { code: `EF-2014-CAP · Ley`, type: `Proyecto Legislativo`, title: `Inclusión en Planta Operativa 2014 y respaldo al Proyecto de Ley 28102014` },
+          2015: { code: `ASIC-CAP-2015`, type: `Informe Legislativo`, title: `Gestión de proyectos de leyes, reglamentos y normas para licencias profesionales` }
+        },
+        cycles: {
+          F2: [`Informe Anual de Incidencia en Políticas Públicas y Congreso`, `Revisión de Legislación Dominicana sobre Ejercicio Profesional`, `Propuestas de Reglamentos de Licencias y Equidad`],
+          F3: [`Informe Anual de Incidencia en Políticas Públicas y Congreso`, `Seguimiento a Convenciones de Derechos Profesionales (OEA/ONU)`, `Posicionamiento Gremial sobre Empleo Técnico Nacional`],
+          F4: [`Informe Anual de Incidencia en Políticas Públicas y Congreso`, `Anteproyectos de Actualización del Marco Jurídico Profesional`, `Balance de Incidencia Institucional 2026–2030`]
+        }
+      },
+      {
+        id: `org-21`, num: `21`, name: `Comité de Medio Ambiente y Energía`,
+        category: `Comités Sectoriales`, statuteRef: `Afiliación 2014 · Art. 17 ES`, codePrefix: `ASIC-CMAE`,
+        mandate: `Vigilancia de cumplimiento medioambiental en firmas consultoras (indicadores ICM/ISM), eficiencia energética, cambio climático y análisis de ciclo de vida.`,
+        f1: {
+          2012: { code: `Estatutos Art. 17 (26–27)`, type: `Clasificación Sectorial`, title: `Definición de especialidades Industria y Energía y Ecología y Medioambiental` },
+          2013: { code: `ASIC-CMAE-2013`, type: `Línea Base Ambiental`, title: `Estructuración de indicadores ICM e ISM y registro de ecolabel para servicios` },
+          2014: { code: `Afiliación 2014 · PE`, type: `Programa Ambiental`, title: `Inclusión como marca ASICDOM y vinculación con metas de sostenibilidad y cambio climático` },
+          2015: { code: `ASIC-CMAE-2015`, type: `Manual de Métricas`, title: `Adopción de cálculo de Análisis de Ciclo de Vida (ACV) y Huella Hídrica (PROESUS)` }
+        },
+        cycles: {
+          F2: [`Reporte Anual de Cumplimiento Medioambiental (ICM e ISM)`, `Registro de Concesión y Uso de Etiqueta Ecolabel`, `Evaluación de Accidentes Ambientales por Sector Productivo`],
+          F3: [`Reporte Anual de Cumplimiento Medioambiental (ICM e ISM)`, `Auditoría de Productos con Análisis de Ciclo de Vida (ACV)`, `Informe de Transición Energética en Proyectos de Ingeniería`],
+          F4: [`Reporte Anual de Cumplimiento Medioambiental (ICM e ISM)`, `Estándares de Descarbonización y Resiliencia Climática`, `Balance Ambiental Quinquenal 2026–2030`]
+        }
+      },
+      {
+        id: `org-22`, num: `22`, name: `Comité de Defensa`,
+        category: `Comités Sectoriales`, statuteRef: `Afiliación Consultores 2014 (Marcas)`, codePrefix: `ASIC-CDEF`,
+        mandate: `Protección jurídica y gremial de profesionales y empresas afiliadas frente a competencia desleal, usurpación de funciones y vulneración de derechos.`,
+        f1: {
+          2012: { code: `ASIC-CDEF-2012`, type: `Protocolo de Defensa`, title: `Establecimiento del comité frente a prácticas desleales locales en sectores críticos` },
+          2013: { code: `ASIC-CDEF-2013`, type: `Registro de Casos`, title: `Levantamiento de incidencias de ejercicio irregular en el mercado local` },
+          2014: { code: `Afiliación 2014`, type: `Doctrina Gremial`, title: `Formalización como marca ASICDOM para resguardo de reputación internacional` },
+          2015: { code: `ASIC-CDEF-2015`, type: `Asistencia Legal`, title: `Coordinación de acciones legales contra uso ilegítimo de credenciales y marcas` }
+        },
+        cycles: {
+          F2: [`Informe Anual de Defensa Gremial y Competencia Leal`, `Dictámenes Jurídicos sobre Intrusismo Profesional`, `Acciones de Protección a Firmas Consultoras Nacionales`],
+          F3: [`Informe Anual de Defensa Gremial y Competencia Leal`, `Seguimiento a Demandas por Incumplimiento del Código Profesional`, `Protocolo de Defensa en Sectores Sensibles (Salud/Obras)`],
+          F4: [`Informe Anual de Defensa Gremial y Competencia Leal`, `Informe de Garantía de Derechos en el Ejercicio Profesional`, `Compendio de Defensa Gremial 2026–2030`]
+        }
+      },
+      {
+        id: `org-23`, num: `23`, name: `Comité de Prevención de Riesgos`,
+        category: `Comités Sectoriales`, statuteRef: `Afiliación 2014 · Estatutos p. 41`, codePrefix: `ASIC-CPR`,
+        mandate: `Inspección de planes de seguridad empresarial, prevención de riesgos laborales, marítimos y de desastres, e imposición de multas por incumplimiento técnico.`,
+        f1: {
+          2012: { code: `ASIC-CPR-2012`, type: `Marco de Riesgos`, title: `Definición de competencias para inspección de planes de seguridad y prevención` },
+          2013: { code: `ASIC-CPR-2013`, type: `Estrategia Nacional`, title: `Formulación de la Estrategia Nacional de Educación de Seguridad y simulacros` },
+          2014: { code: `Afiliación 2014 · Buceo`, type: `Protocolos Sectoriales`, title: `Incorporación de protocolos técnicos de buceo, cámaras hiperbáricas y ergonomía` },
+          2015: { code: `Tarifa 5.6.1 · PE`, type: `Registro de Simulacros`, title: `Notificación a sectores productivos, registro de simulacros y diagnósticos zonificados` }
+        },
+        cycles: {
+          F2: [`Informe Anual de Inspecciones de Seguridad y Multas`, `Registro Nacional de Simulacros y Evacuaciones (5.6.1)`, `Diagnósticos de Prevención de Riesgos por Zonificación`],
+          F3: [`Informe Anual de Inspecciones de Seguridad y Multas`, `Actualización de Tablas de Riesgos Laborales y Subacuáticos`, `Evaluación de Efectividad de Programas de Formación en Seguridad`],
+          F4: [`Informe Anual de Inspecciones de Seguridad y Multas`, `Normativa Integrada de Gestión de Riesgos Multiamenaza`, `Balance Nacional de Prevención de Riesgos 2026–2030`]
+        }
+      },
+      {
+        id: `org-24`, num: `24`, name: `Comité de Regulación de Impuesto`,
+        category: `Comités Sectoriales`, statuteRef: `Afiliación Consultores 2014 (Marcas)`, codePrefix: `ASIC-CRI`,
+        mandate: `Análisis del régimen tributario aplicable a asociaciones sin fines de lucro (Ley 122-05), firmas consultoras y retenciones en servicios técnicos.`,
+        f1: {
+          2012: { code: `ASIC-CRI-2012`, type: `Estudio Fiscal`, title: `Análisis inicial de obligaciones fiscales ASFL y exenciones bajo Ley 122-05` },
+          2013: { code: `ASIC-CRI-2013`, type: `Guía Tributaria`, title: `Lineamientos fiscales para nombramientos con efecto fiscal y facturación de consultoría` },
+          2014: { code: `Afiliación 2014`, type: `Marca Sectorial`, title: `Consolidación como comité especializado en regulación tributaria del sector` },
+          2015: { code: `ASIC-CRI-2015`, type: `Armonización Tarifaria`, title: `Conciliación tributaria de tarifas RD$/US$ y retenciones por servicios profesionales` }
+        },
+        cycles: {
+          F2: [`Boletín Fiscal Anual para Empresas Consultoras y ASFL`, `Propuestas de Equidad Tributaria ante Hacienda y DGII`, `Guía de Cumplimiento Impositivo en Contratos Multilaterales`],
+          F3: [`Boletín Fiscal Anual para Empresas Consultoras y ASFL`, `Estudio de Impacto Tributario en Exportación de Consultoría`, `Actualización de Criterios Fiscales para Consultores Independientes`],
+          F4: [`Boletín Fiscal Anual para Empresas Consultoras y ASFL`, `Propuesta de Incentivos Fiscales para I+D+i en Ingeniería`, `Informe Fiscal Quinquenal del Sector 2026–2030`]
+        }
+      },
+      {
+        id: `org-25`, num: `25`, name: `Comité de Regulación del Transporte`,
+        category: `Comités Sectoriales`, statuteRef: `Sección 11 Estatutos (p. 35) · Afil. 2014`, codePrefix: `ASIC-CRT`,
+        mandate: `Regulación técnica de consultoría en movilidad, infraestructura vial, tránsito y transporte seguro dentro del alcance estatutario nacional.`,
+        f1: {
+          2012: { code: `Estatutos Sec. 11 (p. 35)`, type: `Mandato Estatutario`, title: `Creación estatutaria del Comité de Regulación del Transporte en el Título orgánico` },
+          2013: { code: `ASIC-CRT-2013`, type: `Diagnóstico Vial`, title: `Relevamiento técnico de necesidades de seguridad vial e infraestructura de transporte` },
+          2014: { code: `Afiliación 2014`, type: `Marca Sectorial`, title: `Registro del Comité de Regulación del Transporte como marca operativa ASICDOM` },
+          2015: { code: `ASIC-CRT-2015`, type: `Lineamientos Técnicos`, title: `Guía técnica de auditoría vial y coordinación de movilidad con Aeropuerto Seguro` }
+        },
+        cycles: {
+          F2: [`Informe Técnico Anual de Regulación del Transporte`, `Estándares de Consultoría en Infraestructura Vial y Movilidad`, `Recomendaciones Técnicas ante MOPC e INTRANT`],
+          F3: [`Informe Técnico Anual de Regulación del Transporte`, `Auditoría de Seguridad en Corredores de Transporte Urbano`, `Guía de Transporte Multimodal Sostenible`],
+          F4: [`Informe Técnico Anual de Regulación del Transporte`, `Normativa de Movilidad Inteligente e Infraestructura Crítica`, `Plan Sectorial de Transporte 2026–2030`]
+        }
+      },
+      {
+        id: `org-26`, num: `26`, name: `Comité de Certificación de Estructuras`,
+        category: `Comités Sectoriales`, statuteRef: `Estatutos p. 26 · Traducción · Tarifa 5.9.1`, codePrefix: `ASIC-CCE`,
+        mandate: `Verificación técnica de planos estructurales públicos y privados, seguridad física, salud ocupacional y certificación de riesgos en edificaciones.`,
+        f1: {
+          2012: { code: `Estatutos Art. 17 & p. 26`, type: `Mandato Técnico`, title: `Establecimiento del Comité de Certificación de Estructuras y área de Edificación/Urbanismo` },
+          2013: { code: `ASIC-CCE-2013`, type: `Guía de Certificación`, title: `Elaboración de guías de certificaciones de estructuras y espacios físicos seguros` },
+          2014: { code: `PE-PR-2014 · CCE`, type: `Programa Inspección`, title: `Despliegue de inspecciones estructurales y control de estrés y salud ocupacional` },
+          2015: { code: `Tarifa 5.9.1`, type: `Registro de Planos`, title: `Registro oficial de Planos Estructurales de establecimientos públicos y privados (RD$3,000)` }
+        },
+        cycles: {
+          F2: [`Registro Anual de Planos Estructurales Certificados (5.9.1)`, `Informe de Auditorías de Seguridad Física y Sismorresistente`, `Catálogo de Estructuras Certificadas con Sello ASICDOM`],
+          F3: [`Registro Anual de Planos Estructurales Certificados (5.9.1)`, `Actualización de Guías de Inspección Estructural y Patología`, `Evaluación de Vulnerabilidad en Infraestructuras Críticas`],
+          F4: [`Registro Anual de Planos Estructurales Certificados (5.9.1)`, `Norma Actualizada de Resiliencia Estructural y Sísmica`, `Compendio de Certificación Estructural 2026–2030`]
+        }
+      },
+      {
+        id: `org-27`, num: `27`, name: `Comité de Mercado Inmobiliario`,
+        category: `Comités Sectoriales`, statuteRef: `Estatutos p. 27 · Plan Estratégico`, codePrefix: `ASIC-CMI`,
+        mandate: `Monitoreo del sector construcción e inmobiliario, tasación consultiva, seguridad jurídica técnica de edificaciones y alimentación del observatorio inmobiliario.`,
+        f1: {
+          2012: { code: `Estatutos p. 27`, type: `Mandato Estatutario`, title: `Creación del Comité de Mercado Inmobiliario vinculado al programa Hogar Seguro` },
+          2013: { code: `ASIC-CMI-2013`, type: `Diseño Observatorio`, title: `Definición de variables de registro para el Observatorio de Mercado Inmobiliario` },
+          2014: { code: `PE-ASICDOM-2014`, type: `Indicadores Sectoriales`, title: `Integración de indicadores de calidad constructiva en proyectos inmobiliarios` },
+          2015: { code: `ASIC-CMI-2015`, type: `Informe de Mercado`, title: `Primer boletín anual de desempeño técnico y seguridad del mercado inmobiliario` }
+        },
+        cycles: {
+          F2: [`Boletín Anual del Mercado Inmobiliario y Construcción`, `Guía Técnica de Debida Diligencia Inmobiliaria`, `Reporte de Proyectos Habitacionales Certificados`],
+          F3: [`Boletín Anual del Mercado Inmobiliario y Construcción`, `Análisis de Tendencias de Valoración y Urbanismo Sostenible`, `Evaluación de Cumplimiento Técnico en Desarrollos Turísticos`],
+          F4: [`Boletín Anual del Mercado Inmobiliario y Construcción`, `Estándar de Transparencia Técnica Inmobiliaria`, `Proyección Sectorial Inmobiliaria 2026–2030`]
+        }
+      },
+      {
+        id: `org-28`, num: `28`, name: `Comité de Contratos`,
+        category: `Comités Sectoriales`, statuteRef: `Art. XIII Sec. 23 ES · Manual p. 215, 275`, codePrefix: `ASIC-CCON`,
+        mandate: `Estandarización de contratos de consultoría y construcción bajo modelos FIDIC, registro de licitaciones internacionales y actuación de ASICDOM como juez u observador.`,
+        f1: {
+          2012: { code: `Estatutos Art. XIII Sec. 23`, type: `Mandato Contractual`, title: `Constitución del Comité de Contratos (ISBN 978-1-365-10345-2) y reglas de licitación` },
+          2013: { code: `ASIC-CCON-2013`, type: `Contratos Estándar`, title: `Adopción de modelos de contratos estándar FIDIC para obras y consultorías` },
+          2014: { code: `Manual Cap. 19 & 31`, type: `Manual Contractual`, title: `Regulación de inscripción de licitaciones internacionales, rol de observador y Política QBS` },
+          2015: { code: `ASIC-CCON-2015`, type: `Registro Licitaciones`, title: `Operación del registro transparente de licitaciones y pliegos estándar (Tarifa 5.8.3)` }
+        },
+        cycles: {
+          F2: [`Registro Anual de Licitaciones Inscritas y Observadas`, `Compendio de Contratos Estándar de Consultoría y Obra`, `Informe de Aplicación de Política de Selección Basada en Calidad`],
+          F3: [`Registro Anual de Licitaciones Inscritas y Observadas`, `Actualización de Cláusulas FIDIC y Resolución de Controversias`, `Auditoría de Transparencia en Concursos Internacionales`],
+          F4: [`Registro Anual de Licitaciones Inscritas y Observadas`, `Digitalización de Pliegos y Contratos Estándar ASICDOM`, `Balance Contractual y Arbitral 2026–2030`]
+        }
+      },
+      {
+        id: `org-29`, num: `29`, name: `Comité de Regulación de Tarifas Profesionales por Servicio`,
+        category: `Comités Sectoriales`, statuteRef: `Estatutos p. 27 · Tarifas 2015 · Manual p. 45`, codePrefix: `ASIC-CRTP`,
+        mandate: `Fijación y actualización de tarifarios oficiales en RD$ y US$ para prevenir el menoscabo profesional, la competencia desleal y subvaloración de honorarios.`,
+        f1: {
+          2012: { code: `Estatutos p. 27`, type: `Mandato Estatutario`, title: `Institución del Comité de Regulación de Tarifas Profesionales por Servicio` },
+          2013: { code: `ASIC-CRTP-2013`, type: `Estudio de Tarifas`, title: `Estudio base de tarifas y estructuras de costos por especialidad profesional` },
+          2014: { code: `Manual p. 45 · PE`, type: `Regla Deontológica`, title: `Incorporación del respeto tarifario como deber del profesional competente` },
+          2015: { code: `Tarifas ASICDOM 2015`, type: `Tarifario Oficial`, title: `Publicación de Tarifas ASICDOM 2015 (Ítems 5.4.1–5.9.1 en RD$ y US$)` }
+        },
+        cycles: {
+          F2: [`Tarifario Anual Indexado de Servicios y Registros ASICDOM`, `Estudio de Costos y Honorarios Mínimos por Especialidad`, `Dictámenes sobre Prácticas de Subvaloración de Tarifas`],
+          F3: [`Tarifario Anual Indexado de Servicios y Registros ASICDOM`, `Revisión de Paridad Cambiaria y Aranceles en US$ / RD$`, `Encuesta de Cumplimiento Tarifario en Firmas Consultoras`],
+          F4: [`Tarifario Anual Indexado de Servicios y Registros ASICDOM`, `Actualización Integral del Tarifario Unificado de Consultoría`, `Marco Tarifario Quinquenal 2026–2030`]
+        }
+      },
+      {
+        id: `org-30`, num: `30`, name: `Comité de Control Migratorio`,
+        category: `Comités Sectoriales`, statuteRef: `Estatutos p. 27 · Afil. 2014 · EF 2014`, codePrefix: `ASIC-CCM`,
+        mandate: `Evaluación de perfiles extranjeros no disponibles localmente, emisión de licencia profesional migratoria, validación de aval de 2 locales y control anual de tarifas.`,
+        f1: {
+          2012: { code: `Estatutos p. 27 & 41`, type: `Mandato Migratorio`, title: `Creación del Comité de Control Migratorio dentro de programas prioritarios` },
+          2013: { code: `ASIC-CCM-2013`, type: `Procedimiento`, title: `Diseño de evaluación de perfiles extranjeros y requisito de doble aval local` },
+          2014: { code: `Afiliación 2014 · EF`, type: `Reglamento Operativo`, title: `Regulación de Licencia Profesional Migratoria y carné de profesional que no ejerce` },
+          2015: { code: `ASIC-CCM-2015`, type: `Observatorio Migratorio`, title: `Puesta en marcha del Observatorio de Control Migratorio y registro de avales` }
+        },
+        cycles: {
+          F2: [`Informe Anual del Observatorio de Control Migratorio`, `Registro de Licencias Profesionales Migratorias y Avales Locales`, `Coordinación Técnica con Ley de Consultoría (Art. 20) y DGM`],
+          F3: [`Informe Anual del Observatorio de Control Migratorio`, `Auditoría de Perfiles Extranjeros en Proyectos de Infraestructura`, `Control de Renovación Anual de Tarifas Migratorias`],
+          F4: [`Informe Anual del Observatorio de Control Migratorio`, `Plataforma de Verificación de Licencias Migratorias`, `Balance de Transferencia de Conocimiento Local 2026–2030`]
+        }
+      },
+      {
+        id: `org-31`, num: `31`, name: `Comité de Innovación`,
+        category: `Comités Sectoriales`, statuteRef: `Plan Estratégico 2014 - Junta Directiva (p. 28)`, codePrefix: `ASIC-CINV`,
+        mandate: `Evaluación y fomento de proyectos innovadores en ingeniería y consultoría, articulación con la Unidad I+D+i y registro de planes de innovación empresarial.`,
+        f1: {
+          2012: { code: `ASIC-CINV-2012`, type: `Lineamientos`, title: `Definición de ejes de innovación tecnológica aplicados a consultoría nacional` },
+          2013: { code: `ASIC-CINV-2013`, type: `Convocatoria Piloto`, title: `Identificación de brechas tecnológicas en firmas consultoras y pymes técnicas` },
+          2014: { code: `PE-JD-2014 (p. 28)`, type: `Constitución Formal`, title: `Incorporación del Comité de Innovación en la estructura de la Junta Directiva` },
+          2015: { code: `Tarifa 5.4.1.8`, type: `Registro Planes`, title: `Habilitación del Registro de Plan de Innovación empresarial (RD$1,300)` }
+        },
+        cycles: {
+          F2: [`Memoria Anual de Proyectos y Planes de Innovación Registrados`, `Guía de Adopción Tecnológica para Empresas Consultoras`, `Alianzas de Innovación con Centros Científicos Adscritos`],
+          F3: [`Memoria Anual de Proyectos y Planes de Innovación Registrados`, `Evaluación de Madurez Digital y Metodologías BIM/SIG`, `Foro Nacional de Innovación en Ingeniería y Consultoría`],
+          F4: [`Memoria Anual de Proyectos y Planes de Innovación Registrados`, `Estándares de Automatización e Inteligencia Aplicada en Obras`, `Agenda de Innovación Sectorial 2026–2030`]
+        }
+      },
+      {
+        id: `org-32`, num: `32`, name: `Comité de Premiaciones`,
+        category: `Comités Sectoriales`, statuteRef: `Estados Financieros 2014 · Plan Estratégico`, codePrefix: `ASIC-CPREM`,
+        mandate: `Organización del Premio de Consultoría e Ingeniería, registro de nominaciones nacionales y difusión de mejores prácticas de excelencia profesional.`,
+        f1: {
+          2012: { code: `ASIC-CPREM-2012`, type: `Bases del Premio`, title: `Diseño conceptual de galardones a la excelencia en ingeniería y consultoría` },
+          2013: { code: `ASIC-CPREM-2013`, type: `Reglamento Jurado`, title: `Criterios de evaluación ética, técnica y de calidad para nominaciones` },
+          2014: { code: `EF-2014-CPREM`, type: `Plan Comunicación`, title: `Presupuesto operativo en Estados Financieros 2014 y Plan de Premiaciones ASICDOM` },
+          2015: { code: `Tarifa 5.5.5`, type: `Registro Nominaciones`, title: `Apertura de Registro Nacional de nominaciones para premios profesionales (RD$5,500)` }
+        },
+        cycles: {
+          F2: [`Acta de Premiación Anual de Consultoría e Ingeniería`, `Memoria de Casos Galardonados en Excelencia Profesional`, `Convocatoria y Bases Actualizadas de Nominaciones`],
+          F3: [`Acta de Premiación Anual de Consultoría e Ingeniería`, `Edición Especial de Reconocimiento a Trayectoria y Sostenibilidad`, `Evaluación de Impacto del Premio en Competitividad Local`],
+          F4: [`Acta de Premiación Anual de Consultoría e Ingeniería`, `Catálogo Histórico de Laureados ASICDOM`, `Gala Anual de Excelencia en Ingeniería 2026–2030`]
+        }
+      },
+      {
+        id: `org-33`, num: `33`, name: `Cámara Dominicana de la Infraestructura y Consultoría`,
+        category: `Comités Sectoriales`, statuteRef: `Afiliación 2014 · Manual p. 167`, codePrefix: `ASIC-CDIC`,
+        mandate: `Articulación gremial y empresarial de firmas de infraestructura y consultoría (Dominican Chamber), representación sectorial y defensa del mercado interno.`,
+        f1: {
+          2012: { code: `ASIC-CDIC-2012`, type: `Acta de Marca`, title: `Constitución de la Cámara como entidad de enlace empresarial bajo ASICDOM` },
+          2013: { code: `ASIC-CDIC-2013`, type: `Censo Empresarial`, title: `Levantamiento de firmas constructoras y consultoras en las 31 áreas técnicas` },
+          2014: { code: `Manual p. 167 · Afil.`, type: `Directorio Cámara`, title: `Formalización de la Dominican Chamber y Guía de Empresas Consultoras 2014` },
+          2015: { code: `Tarifa 5.4.4 / 5.5`, type: `Registro Empresarial`, title: `Operación del Registro Nacional de Empresas Constructoras y Consultoras Autorizadas` }
+        },
+        cycles: {
+          F2: [`Directorio Anual de Empresas de Infraestructura y Consultoría`, `Informe de Coyuntura Sectorial de Obras e Inversión Pública`, `Catálogo de Ventajas Empresariales para Afiliados`],
+          F3: [`Directorio Anual de Empresas de Infraestructura y Consultoría`, `Evaluación de Capacidad Instalada de Firmas Dominicanas`, `Mesas Empresariales sobre Infraestructura Sostenible`],
+          F4: [`Directorio Anual de Empresas de Infraestructura y Consultoría`, `Pacto Empresarial por la Calidad e Integridad en Obras`, `Prospectiva Empresarial de Infraestructura 2026–2030`]
+        }
+      },
+      {
+        id: `org-34`, num: `34`, name: `Fundación para Becas Internacionales para Afiliados`,
+        category: `Comités Sectoriales`, statuteRef: `Estatutos Sociales p. 27`, codePrefix: `ASIC-FBIA`,
+        mandate: `Gestión de becas de especialización internacional, programas de intercambio técnico y formación avanzada para profesionales y afiliados de ASICDOM.`,
+        f1: {
+          2012: { code: `Estatutos p. 27`, type: `Creación Estatutaria`, title: `Inclusión de la Fundación para Becas Internacionales en la agenda institucional` },
+          2013: { code: `ASIC-FBIA-2013`, type: `Reglamento Becas`, title: `Definición de requisitos académicos y éticos para postulantes afiliados` },
+          2014: { code: `ASIC-FBIA-2014`, type: `Catálogo Académico`, title: `Integración con el Catálogo de programas académicos y carreras de centros científicos` },
+          2015: { code: `Tarifa 5.4.1.10`, type: `Programas Intercambio`, title: `Registro oficial de Programas de Intercambio y primera cohorte de becas` }
+        },
+        cycles: {
+          F2: [`Memoria Anual de Becas e Intercambios Internacionales`, `Convocatoria de Becas de Postgrado y Certificación FIDIC`, `Informe de Retorno de Conocimiento al País por Becarios`],
+          F3: [`Memoria Anual de Becas e Intercambios Internacionales`, `Convenios Académicos con Universidades y Centros Iberoamericanos`, `Evaluación de Impacto de Especialización de Afiliados`],
+          F4: [`Memoria Anual de Becas e Intercambios Internacionales`, `Fondo Ampliado de Movilidad Científica y Técnica`, `Programa de Talento Global ASICDOM 2026–2030`]
+        }
+      },
+      {
+        id: `org-35`, num: `35`, name: `División de Eventos Locales y Mesas Interinstitucionales`,
+        category: `Comités Sectoriales`, statuteRef: `Plan Estratégico 2014 - General`, codePrefix: `ASIC-DEL`,
+        mandate: `Coordinación de congresos nacionales, conferencias, puestas en circulación de normas, eventos FIDIC/FEPAC y mesas de trabajo interinstitucionales.`,
+        f1: {
+          2012: { code: `ASIC-DEL-2012`, type: `Calendario Inicial`, title: `Planificación de jornadas de socialización de los Estatutos Sociales` },
+          2013: { code: `Agenda MEPyD 2013`, type: `Protocolo Eventos`, title: `Diseño de protocolo de acto oficial de firma entre Estado Dominicano, FIDIC y ASICDOM` },
+          2014: { code: `PE-GEN-2014-DEL`, type: `Programa de Eventos`, title: `Establecimiento formal de la División de Eventos Locales y Mesas Interinstitucionales` },
+          2015: { code: `Tarifa 5.6.2–5.6.3`, type: `Registro Eventos`, title: `Registro tarifado de eventos técnicos, conferencias y actividades extracurriculares` }
+        },
+        cycles: {
+          F2: [`Memoria Anual de Congresos, Conferencias y Mesas Técnicas`, `Relatoría de Mesas de Trabajo Interinstitucionales RD`, `Calendario Nacional de Eventos Locales e Internacionales`],
+          F3: [`Memoria Anual de Congresos, Conferencias y Mesas Técnicas`, `Actas de Puestas en Circulación de Manuales y Normativas`, `Informe de Participación en Eventos Regionales FEPAC/FIDIC`],
+          F4: [`Memoria Anual de Congresos, Conferencias y Mesas Técnicas`, `Cumbre Anual de Ingeniería y Consultoría Dominicana`, `Programa de Extensión Técnica Nacional 2026–2030`]
+        }
+      },
+
+      // 36-43: Centros Científicos y Programas
+      {
+        id: `org-36`, num: `36`, name: `Centro Científico y Tecnológico de Prevención de Riesgos`,
+        category: `Centros Científicos y Programas`, statuteRef: `Sección 13 Estatutos (p. 41)`, codePrefix: `ASIC-CCPR`,
+        mandate: `Brazo científico del Consejo de Acreditación (EDA) dedicado a investigación aplicada, evaluación de conformidad y formación ciudadana en riesgos de todo tipo.`,
+        f1: {
+          2012: { code: `Estatutos Sec. 13 (p. 41)`, type: `Creación Científica`, title: `Constitución estatutaria como entidad operativa de evaluación de riesgos bajo EDA` },
+          2013: { code: `ASIC-CCPR-2013`, type: `Currículo Ético`, title: `Diseño de ética curricular dentro de centros de formación en prevención de riesgos` },
+          2014: { code: `PE-ASICDOM-2014`, type: `Catálogo Científico`, title: `Inclusión en el Catálogo de centros científicos y desarrollo de programas de carrera` },
+          2015: { code: `ASIC-CCPR-2015`, type: `Protocolo Técnico`, title: `Integración de normativas de riesgos ocupacionales, marítimos (buceo) e industriales` }
+        },
+        cycles: {
+          F2: [`Compendio Anual de Investigaciones en Prevención de Riesgos`, `Certificación Curricular de Centros de Formación Técnica`, `Boletín de Alertas y Prevención de Accidentes Laborales`],
+          F3: [`Compendio Anual de Investigaciones en Prevención de Riesgos`, `Evaluación Científica de Riesgos Emergentes y Tecnológicos`, `Estándares de Laboratorio y Pruebas de Conformidad`],
+          F4: [`Compendio Anual de Investigaciones en Prevención de Riesgos`, `Actualización de Modelos Predictivos de Riesgo Sectorial`, `Plan Científico de Seguridad Integral 2026–2030`]
+        }
+      },
+      {
+        id: `org-37`, num: `37`, name: `Centro Científico de Excelencia para la Mitigación de Desastres (CEMID)`,
+        category: `Centros Científicos y Programas`, statuteRef: `Estatutos p. 41 · Manual p. 15`, codePrefix: `ASIC-CEMID`,
+        mandate: `Intercambio tecnológico para un sistema unificado de alertas tempranas, mitigación de desastres naturales, seguridad ciudadana y preservación patrimonial.`,
+        f1: {
+          2012: { code: `Estatutos p. 41`, type: `Mandato Fundacional`, title: `Creación del Centro de Excelencia de Prevención y Mitigación de Desastres` },
+          2013: { code: `ASIC-CEMID-2013`, type: `Sistema de Alertas`, title: `Diseño conceptual de intercambio tecnológico para sistema unificado de alertas` },
+          2014: { code: `Manual p. 15 · CEMID`, type: `Denominación Oficial`, title: `Consolidación bajo siglas CEMID con programas prioritarios de resiliencia y desastres` },
+          2015: { code: `ASIC-CEMID-2015`, type: `Manual Mitigación`, title: `Guía ciudadana y municipal de mitigación de desastres y preservación de patrimonio` }
+        },
+        cycles: {
+          F2: [`Informe Anual de Resiliencia y Mitigación de Desastres`, `Protocolos de Operación del Sistema Unificado de Alertas`, `Evaluación de Vulnerabilidad de Municipios y Patrimonio`],
+          F3: [`Informe Anual de Resiliencia y Mitigación de Desastres`, `Mapas de Riesgo Multiamenaza y Adaptación Climática`, `Ejercicios Regionales de Respuesta ante Emergencias`],
+          F4: [`Informe Anual de Resiliencia y Mitigación de Desastres`, `Modernización de Redes de Alerta Temprana en Tiempo Real`, `Estrategia Nacional CEMID de Mitigación 2026–2030`]
+        }
+      },
+      {
+        id: `org-38`, num: `38`, name: `Centros Científicos y Tecnológicos BGIC`,
+        category: `Centros Científicos y Programas`, statuteRef: `Afiliación 2014 · Manual p. 2 · Res. 1(I) 2013`, codePrefix: `ASIC-BGIC`,
+        mandate: `Red científica y académica originada junto a BG Ingenieros Consultores, SRL para investigación técnica, diplomados de consultoría y transferencia metodológica.`,
+        f1: {
+          2012: { code: `Copyright BGIC 2011–12`, type: `Acervo Base`, title: `Transferencia de acervo intelectual técnico de BG Ingenieros Consultores, SRL` },
+          2013: { code: `Res. 1(I) 2013 · BGIC`, type: `Soporte Editorial`, title: `Respaldo técnico de edición e investigación aplicada en resoluciones ASICDOM` },
+          2014: { code: `Manual Diplomado 2014`, type: `Obra Académica`, title: `Edición del Manual Diplomado Fundamentos de Consultoría (349 páginas) y marca BGIC` },
+          2015: { code: `ASIC-BGIC-2015`, type: `Programa Académico`, title: `Despliegue de diplomados especializados y registro de material formativo (5.8.2)` }
+        },
+        cycles: {
+          F2: [`Memoria Académica de Diplomados y Formación Técnica BGIC`, `Actualización del Manual de Fundamentos de Consultoría`, `Publicaciones Científicas y Guías Metodológicas`],
+          F3: [`Memoria Académica de Diplomados y Formación Técnica BGIC`, `Programas Avanzados en Contratación FIDIC y Acreditación`, `Catálogo de Carreras Técnicas y Certificaciones BGIC`],
+          F4: [`Memoria Académica de Diplomados y Formación Técnica BGIC`, `Plataforma de Investigación Aplicada e Ingeniería Avanzada`, `Plan Académico Quinquenal BGIC 2026–2030`]
+        }
+      },
+      {
+        id: `org-39`, num: `39`, name: `Programa Infraestructura y Sustentabilidad (ACV & Ecolabel)`,
+        category: `Centros Científicos y Programas`, statuteRef: `Estatutos p. 27 · Plan Estratégico · PROESUS`, codePrefix: `ASIC-ISUS`,
+        mandate: `Promoción de infraestructura sostenible, evaluación de Análisis de Ciclo de Vida (ACV), cálculo de huella hídrica, concesión de Ecolabel y reporte de impacto.`,
+        f1: {
+          2012: { code: `Estatutos Sec. 7 & p. 27`, type: `Agenda Sostenible`, title: `Incorporación de Infraestructura y Sustentabilidad como eje estratégico nacional` },
+          2013: { code: `ASIC-ISUS-2013`, type: `Criterios Ecolabel`, title: `Definición de requisitos de Análisis de Ciclo de Vida y registro de etiqueta ecológica` },
+          2014: { code: `PE-ASICDOM-2014`, type: `Matriz Indicadores`, title: `Incorporación de métricas de concesión de etiqueta y productos con ACV completo` },
+          2015: { code: `Manual PROESUS · ISUS`, type: `Guía Métricas`, title: `Integración de Teoría de Cambio, Huella Hídrica y 4 etapas del ACV en proyectos` }
+        },
+        cycles: {
+          F2: [`Registro Anual de Productos y Proyectos con Ecolabel`, `Auditorías de Análisis de Ciclo de Vida (ACV) en 4 Etapas`, `Informe de Huella Hídrica Directa e Indirecta en Obras`],
+          F3: [`Registro Anual de Productos y Proyectos con Ecolabel`, `Evaluación de Inversiones de Impacto en Infraestructura Verde`, `Estándares de Economía Circular en Construcción`],
+          F4: [`Registro Anual de Productos y Proyectos con Ecolabel`, `Certificación Carbono Neutro para Proyectos de Consultoría`, `Hoja de Ruta de Infraestructura Sostenible 2026–2030`]
+        }
+      },
+      {
+        id: `org-40`, num: `40`, name: `Programa de Certificación de Salud y Educación Segura`,
+        category: `Centros Científicos y Programas`, statuteRef: `Estatutos Sociales p. 26 (Hospital/Plantel/Universidad Segura)`, codePrefix: `ASIC-CSES`,
+        mandate: `Certificación especializada de riesgos físicos, sanitarios y estructurales bajo las marcas registradas Hospital Seguro, Plantel Seguro y Universidad Segura.`,
+        f1: {
+          2012: { code: `Estatutos p. 26`, type: `Marcas Registradas`, title: `Creación de sellos Hospital Seguro, Plantel Seguro y Universidad Segura` },
+          2013: { code: `ASIC-CSES-2013`, type: `Protocolos Sanitarios`, title: `Instrumentos de inspección contra prácticas desleales y riesgos en centros de salud y aulas` },
+          2014: { code: `Afiliación 2014 · PE`, type: `Estudios Piloto`, title: `Estudios piloto de certificación hospitalaria y escolar ante amenazas sísmicas y sanitarias` },
+          2015: { code: `ASIC-CSES-2015`, type: `Manual Sectorial`, title: `Guía técnica de habilitación y recertificación para recintos médicos y universitarios` }
+        },
+        cycles: {
+          F2: [`Catálogo Anual de Hospitales, Planteles y Universidades Certificadas`, `Informes de Inspección de Bioseguridad y Salidas de Emergencia`, `Auditorías de Salud Ocupacional en Recintos Docentes y Clínicos`],
+          F3: [`Catálogo Anual de Hospitales, Planteles y Universidades Certificadas`, `Actualización de Estándares de Continuidad Operativa Hospitalaria`, `Programa de Resiliencia Escolar ante Eventos Extremos`],
+          F4: [`Catálogo Anual de Hospitales, Planteles y Universidades Certificadas`, `Certificación Digital Continua de Infraestructura Social`, `Balance Nacional de Recintos Seguros 2026–2030`]
+        }
+      },
+      {
+        id: `org-41`, num: `41`, name: `Programa de Entornos Urbanos, Patrimonio y Empresa Segura`,
+        category: `Centros Científicos y Programas`, statuteRef: `Estatutos Sociales p. 26 (Empresa/Hogar/Patrimonio/Municipio Seguro)`, codePrefix: `ASIC-CEUP`,
+        mandate: `Inspección y certificación bajo las marcas Empresa Segura, Hogar Seguro, Patrimonio Seguro y Municipio Seguro para resiliencia urbana y cultural.`,
+        f1: {
+          2012: { code: `Estatutos p. 26`, type: `Marcas Urbanas`, title: `Establecimiento de marcas Empresa Segura, Hogar Seguro, Patrimonio Seguro y Municipio Seguro` },
+          2013: { code: `ASIC-CEUP-2013`, type: `Guía Municipal`, title: `Criterios técnicos de preservación del patrimonio cultural y seguridad municipal` },
+          2014: { code: `PE-ASICDOM-2014`, type: `Diagnóstico Zonal`, title: `Diagnósticos de seguridad por zonificación urbana y planes empresariales de seguridad` },
+          2015: { code: `Proyecto Ley 28102014`, type: `Compromiso Privado`, title: `Verificación de compromisos obligatorios de seguridad y calidad en empresas privadas` }
+        },
+        cycles: {
+          F2: [`Registro de Empresas, Municipios y Patrimonios Certificados`, `Diagnósticos Anuales de Seguridad Urbana por Zonificación`, `Informes de Preservación Estructural de Bienes Culturales`],
+          F3: [`Registro de Empresas, Municipios y Patrimonios Certificados`, `Estándares de Ciudades Sustentables y Vivienda Resiliente`, `Auditoría de Planes de Continuidad de Negocio (Empresa Segura)`],
+          F4: [`Registro de Empresas, Municipios y Patrimonios Certificados`, `Marco de Certificación Urbana Inteligente y Patrimonial`, `Consolidado Territorial Seguro 2026–2030`]
+        }
+      },
+      {
+        id: `org-42`, num: `42`, name: `Programa Turístico, Portuario, Aeroportuario y Eventos Seguros`,
+        category: `Centros Científicos y Programas`, statuteRef: `Estatutos Sociales p. 26–27 (Aeropuerto/Playa/Turístico/Evento/Proyecto)`, codePrefix: `ASIC-CTPE`,
+        mandate: `Certificación técnica de seguridad y calidad en zonas turísticas y nodos estratégicos: Aeropuerto Seguro, Playa Segura, Centro Turístico Seguro, Proyecto Seguro y Evento Seguro.`,
+        f1: {
+          2012: { code: `Estatutos p. 26–27`, type: `Marcas Turísticas`, title: `Creación de sellos Aeropuerto, Playa, Centro Turístico, Evento y Proyecto Seguro` },
+          2013: { code: `ASIC-CTPE-2013`, type: `Herramientas Turismo`, title: `Diseño de herramientas técnicas de turismo seguro y seguridad acuática/costera` },
+          2014: { code: `PE-ASICDOM-2014`, type: `Estándar Operativo`, title: `Integración de protocolos de buceo seguro, salvamento costero y gestión de multitudes` },
+          2015: { code: `Tarifa 5.6.2 · CTPE`, type: `Certificación Eventos`, title: `Registro y certificación de eventos masivos, complejos turísticos y terminales aéreas` }
+        },
+        cycles: {
+          F2: [`Directorio de Aeropuertos, Playas y Centros Turísticos Certificados`, `Informe de Inspección en Eventos Masivos y Proyectos Especiales`, `Auditoría de Seguridad Costera y Actividades Subacuáticas`],
+          F3: [`Directorio de Aeropuertos, Playas y Centros Turísticos Certificados`, `Certificación de Resiliencia Climática en Destinos Turísticos`, `Protocolos Internacionales de Seguridad Aeroportuaria y Turística`],
+          F4: [`Directorio de Aeropuertos, Playas y Centros Turísticos Certificados`, `Sello de Calidad Turística Internacional RD`, `Balance Sectorial Turístico-Aeroportuario 2026–2030`]
+        }
+      },
+      {
+        id: `org-43`, num: `43`, name: `Red de Observatorios Estadísticos y de Transparencia ASICDOM`,
+        category: `Centros Científicos y Programas`, statuteRef: `Plan Estratégico ASICDOM (Matriz de Productos)`, codePrefix: `ASIC-OBS`,
+        mandate: `Recopilación en red de datos estadísticos precisos en 8 observatorios temáticos: riesgos, accidentes ambientales, gestión ambiental, ética/transparencia, calidad, acreditación, migración y mercado inmobiliario.`,
+        f1: {
+          2012: { code: `Estatutos Obj. 7`, type: `Sistema en Red`, title: `Mandato de establecer sistemas integrados de información para recabar datos estadísticos` },
+          2013: { code: `ASIC-OBS-2013`, type: `Arquitectura Datos`, title: `Diseño de los 8 observatorios estadísticos sectoriales y métricas de primer a tercer nivel` },
+          2014: { code: `PE-ASICDOM-2014`, type: `Despliegue Matriz`, title: `Activación operativa de observatorios de riesgos, ética, calidad y licitaciones` },
+          2015: { code: `ASIC-OBS-2015`, type: `Anuario Estadístico`, title: `Primer Anuario Estadístico Consolidado de los 8 observatorios institucionales` }
+        },
+        cycles: {
+          F2: [`Anuario Estadístico de los 8 Observatorios ASICDOM`, `Informe de Indicadores de Ética, Transparencia y Licitaciones`, `Series Históricas de Riesgos Laborales y Accidentes Ambientales`],
+          F3: [`Anuario Estadístico de los 8 Observatorios ASICDOM`, `Tablero Interactivo de Calidad y Acreditación Nacional`, `Evaluación Estadística de Control Migratorio y Mercado Inmobiliario`],
+          F4: [`Anuario Estadístico de los 8 Observatorios ASICDOM`, `Sistema Nacional de Datos Abiertos de Ingeniería y Consultoría`, `Compendio Estadístico Quinquenal 2026–2030`]
+        }
+      }
+    ];
+
+    // Expand all 43 organisms deterministically into 2012–2030 year-by-year records
+    const ORGANISMS = ORGANISMS_RAW.map(org => {
+      const yearsData = [];
+      PHASES.forEach(phase => {
+        phase.years.forEach((yr, idx) => {
+          if (phase.id === `F1`) {
+            const doc = org.f1[yr];
+            yearsData.push({
+              year: yr,
+              phaseId: `F1`,
+              code: doc.code,
+              type: doc.type,
+              title: doc.title,
+              status: `Documentado en Acervo`
+            });
+          } else {
+            const templates = org.cycles[phase.id];
+            const tpl = templates[idx % templates.length];
+            const semTag = (idx % 2 === 0) ? `I–II` : `ANUAL`;
+            const code = `${org.codePrefix}-${yr}-${semTag}`;
+            let status = `Ciclo Estatutario`;
+            if (yr === 2026) status = `Vigente (Corte 2026)`;
+            if (yr > 2026) status = `Proyección Estatutaria`;
+            yearsData.push({
+              year: yr,
+              phaseId: phase.id,
+              code: code,
+              type: idx === 0 ? `Plan / Informe Anual` : (idx === 2 ? `Auditoría / Revisión` : `Entregable Estatutario`),
+              title: `${tpl} — Ejercicio ${yr}`,
+              status: status
+            });
+          }
+        });
+      });
+      return {
+        ...org,
+        yearsData: yearsData,
+        totalDocs: yearsData.length
+      };
+    });
+
+    // Section 2: 16 Institutional & International Agreements Required for Signature
+    const AGREEMENTS = [
+      {
+        code: `ACU-RD-01`,
+        counterpart: `Ministerio de Economía, Planificación y Desarrollo (MEPyD)`,
+        scope: `Estado Dominicano`,
+        instrument: `Convenio Marco de Cooperación + Convenio Tripartito MEPyD–FIDIC–ASICDOM + Solicitud de Subvención ASFL`,
+        object: `Formalizar la habilitación y subvención bajo Ley 122-05 y Decreto 40-08, acto protocolar conjunto con FIDIC, entrega de memorias anuales y articulación con el Centro Nacional de Fomento ASFL.`,
+        asicdomOrgId: `org-03`,
+        asicdomOrgName: `Presidencia de ASICDOM y Junta Directiva`
+      },
+      {
+        code: `ACU-RD-02`,
+        counterpart: `Ministerio de Obras Públicas y Comunicaciones (MOPC)`,
+        scope: `Estado Dominicano`,
+        instrument: `Acuerdo Interinstitucional de Certificación Estructural y Regulación Vial`,
+        object: `Reconocimiento del Registro de Planos Estructurales (ítem 5.9.1), inspecciones del Comité de Certificación de Estructuras, normas sismorresistentes y regulación técnica del transporte.`,
+        asicdomOrgId: `org-26`,
+        asicdomOrgName: `Comité de Certificación de Estructuras`
+      },
+      {
+        code: `ACU-RD-03`,
+        counterpart: `Ministerio de Industria, Comercio y Mipymes (MICM)`,
+        scope: `Estado Dominicano`,
+        instrument: `Convenio de Acreditación, Calidad y Competitividad Empresarial`,
+        object: `Homologación de evaluaciones de conformidad de la Entidad Dominicana de Acreditación (EDA), fomento a firmas consultoras y aplicación de estándares de calidad e innovación productiva.`,
+        asicdomOrgId: `org-12`,
+        asicdomOrgName: `Entidad Dominicana de Acreditación (EDA)`
+      },
+      {
+        code: `ACU-RD-04`,
+        counterpart: `Ministerio de Hacienda (y Dirección General de Contrataciones Públicas)`,
+        scope: `Estado Dominicano`,
+        instrument: `Acuerdo de Régimen Fiscal ASFL, Tarifación y Transparencia en Compras Públicas`,
+        object: `Régimen impositivo para Asociaciones sin Fines de Lucro, supervisión de retenciones tributarias en consultoría, validación del Tarifario Unificado y rol de ASICDOM en licitaciones públicas.`,
+        asicdomOrgId: `org-24`,
+        asicdomOrgName: `Comité de Regulación de Impuesto`
+      },
+      {
+        code: `ACU-RD-05`,
+        counterpart: `Oficina Nacional de la Propiedad Industrial (ONAPI)`,
+        scope: `Estado Dominicano`,
+        instrument: `Protocolo de Registro Marcario, Propiedad Intelectual y Validación de Firmas Extranjeras`,
+        object: `Protección de las 12+ marcas corporativas ASICDOM y sellos "Seguro", custodia semestral de propiedad intelectual (Dir. 2013/II/CA) y verificación de registros extranjeros (Estatutos p. 56).`,
+        asicdomOrgId: `org-04`,
+        asicdomOrgName: `Consejo de Administración (CA)`
+      },
+      {
+        code: `ACU-RD-06`,
+        counterpart: `Consultoría Jurídica del Poder Ejecutivo / Presidencia de la República`,
+        scope: `Estado Dominicano`,
+        instrument: `Memorandos de Entendimiento (MoU) de Seguridad y Calidad de la Instrumental Gubernamental`,
+        object: `Coordinación normativa derivada de la Disposición Transitoria Cuarta del Proyecto de Ley 28102014 para suscripción y publicación web de MoU de seguridad y calidad en todos los órganos estatales.`,
+        asicdomOrgId: `org-16`,
+        asicdomOrgName: `Comité de Seguridad y Defensa (COSEDE)`
+      },
+      {
+        code: `ACU-RD-07`,
+        counterpart: `Ministerio de Relaciones Exteriores (MIREX)`,
+        scope: `Estado Dominicano`,
+        instrument: `Protocolo Diplomático de Actos Internacionales y Convenios FIDIC`,
+        object: `Autorización protocolar para actos de estado, izamiento de banderas de Suiza y Portugal en eventos de la Federación Internacional (Agenda MEPyD punto 4) y validación de acuerdos multilaterales.`,
+        asicdomOrgId: `org-18`,
+        asicdomOrgName: `Comité Internacional`
+      },
+      {
+        code: `ACU-RD-08`,
+        counterpart: `Dirección General de Migración (DGM) y Ministerio de Trabajo`,
+        scope: `Estado Dominicano`,
+        instrument: `Convenio de Control Migratorio Profesional y Licencia Profesional Migratoria`,
+        object: `Verificación previa de perfiles técnicos extranjeros no existentes localmente, exigencia de aval solidario de 2 profesionales locales reconocidos por ASICDOM y control anual de carnés migratorios.`,
+        asicdomOrgId: `org-30`,
+        asicdomOrgName: `Comité de Control Migratorio`
+      },
+      {
+        code: `ACU-RD-09`,
+        counterpart: `Congreso Nacional de la República Dominicana`,
+        scope: `Estado Dominicano`,
+        instrument: `Acuerdo de Enlace Legislativo y Defensa de Adquisiciones`,
+        object: `Promoción legislativa de proyectos de ley de seguridad, calidad y licencias profesionales (Proyecto de Ley 28102014) y defensa de socios con contratación estatal (Sección 7 Estatutos).`,
+        asicdomOrgId: `org-17`,
+        asicdomOrgName: `Comité de Defensa de Adquisiciones`
+      },
+      {
+        code: `ACU-INT-01`,
+        counterpart: `FIDIC (Federación Internacional de Ingenieros Consultores)`,
+        scope: `Multilateral / Internacional`,
+        instrument: `Convenio de Membresía Asociada, Licencia de Contratos Estándar y Política FIDIC`,
+        object: `Coordinación de política FIDIC con programas ASICDOM, uso obligatorio de modelos de contratos FIDIC en obras financiadas y participación oficial en eventos globales de la federación.`,
+        asicdomOrgId: `org-03`,
+        asicdomOrgName: `Presidencia y Comité Internacional`
+      },
+      {
+        code: `ACU-INT-02`,
+        counterpart: `WOIC / OMCI (Organización Mundial de Consejos Interprofesionales)`,
+        scope: `Multilateral / Internacional`,
+        instrument: `Reglamento de Adhesión Internacional, Código Deontológico y Acuerdos de Sanción`,
+        object: `Ejecución de resoluciones sancionatorias con alcance internacional, preservación de derechos profesionales libres de injerencia política y armonización de códigos profesionales nacionales.`,
+        asicdomOrgId: `org-15`,
+        asicdomOrgName: `Enlace ante OMCI / WOIC`
+      },
+      {
+        code: `ACU-INT-03`,
+        counterpart: `IAF (International Accreditation Forum / Foro Internacional de Acreditación)`,
+        scope: `Multilateral / Internacional`,
+        instrument: `Acuerdo de Adscripción y Reconocimiento Multilateral (MLA) de Evaluación de Conformidad`,
+        object: `Adscripción de la Entidad Dominicana de Acreditación (EDA) y del Centro Científico de Prevención de Riesgos al IAF (Sección 13 Estatutos p. 41) para validez internacional de certificados.`,
+        asicdomOrgId: `org-12`,
+        asicdomOrgName: `Entidad Dominicana de Acreditación (EDA)`
+      },
+      {
+        code: `ACU-INT-04`,
+        counterpart: `Banco Mundial (BM)`,
+        scope: `Multilateral / Internacional`,
+        instrument: `Convenio de Uso de Documentos Estándar y Observación de Licitaciones (QBS)`,
+        object: `Aplicación de documentos estándar de bancos multilaterales acordados con FIDIC, Política de Selección Basada en la Calidad y acceso competitivo de firmas dominicanas a licitaciones BM.`,
+        asicdomOrgId: `org-28`,
+        asicdomOrgName: `Comité de Contratos`
+      },
+      {
+        code: `ACU-INT-05`,
+        counterpart: `Banco Interamericano de Desarrollo (BID) y Bancos Multilaterales`,
+        scope: `Multilateral / Internacional`,
+        instrument: `Acuerdo Marco de Estandarización Contractual y Transparencia en Adquisiciones`,
+        object: `Armonización de pliegos estándar en proyectos regionales de infraestructura sostenible, prevención de deslealtad en concursos y actuación de ASICDOM como juez u observador imparcial.`,
+        asicdomOrgId: `org-18`,
+        asicdomOrgName: `Comité Internacional y Comité de Contratos`
+      },
+      {
+        code: `ACU-INT-06`,
+        counterpart: `USAID, Organización Mundial del Comercio (OMC) y Unión Europea (UE)`,
+        scope: `Multilateral / Internacional`,
+        instrument: `Acuerdos de Cooperación Técnica, Apertura de Servicios y Fomento Competitivo`,
+        object: `Reformas regulatorias para posicionar firmas de ingeniería y consultoría dominicanas en proyectos financiados por USAID y mercados de servicios de OMC y la UE (Manual p. 275; Sec. 8 ES).`,
+        asicdomOrgId: `org-18`,
+        asicdomOrgName: `Comité Internacional`
+      },
+      {
+        code: `ACU-INT-07`,
+        counterpart: `OEA (Organización de Estados Americanos) y Sistema ONU`,
+        scope: `Multilateral / Internacional`,
+        instrument: `Acuerdos Bilaterales y Multilaterales de Diplomacia Técnica, Derechos y Estándares Científicos`,
+        object: `Suscripción de tratados técnicos de resolución de conflictos profesionales basados en derechos humanos (ONU Res. 214 A III) y reconocimiento formal científico de agencias acreditadoras (Manual p. 308).`,
+        asicdomOrgId: `org-15`,
+        asicdomOrgName: `Enlace OMCI / Comité Internacional`
+      }
+    ];
+
+    // Section 3: 14 Sectorial Technical Regulations Derived Explicitly from Source Instruments
+    const NORMATIVES = [
+      {
+        id: `NORM-01`,
+        title: `Código de las Profesiones (Libro I, Título XI)`,
+        origin: `Manual Diplomado Fundamentos de Consultoría (2014, p. 14) y Estatutos Sociales`,
+        originType: `Manual Técnico / Decreto`,
+        sector: `Ejercicio General de Ingeniería, Consultoría y 31 Especialidades`,
+        provisions: `Define legalmente al consultor autorizado, empresa consultora y consultor independiente con número de registro ante Autoridad Competente; tipifica incumplimientos sujetos a sanción interna o demanda judicial.`,
+        orgId: `org-11`,
+        orgName: `Consejo Interprofesional Dominicano (CID)`
+      },
+      {
+        id: `NORM-02`,
+        title: `Reglamento Deontológico y Procedimiento del Tribunal de las Profesiones`,
+        origin: `Art. XXXIV Estatutos Sociales · Reglamento Interno del Tribunal · Reglamento OMCI/WOIC`,
+        originType: `Estatutos y Reglamentos`,
+        sector: `Ética Gremial, Colegios Profesionales y Terceros Contratantes`,
+        provisions: `Establece códigos deontológicos por cada grupo profesional, régimen de admisión, bajas, faltas y sanciones (Arts. XXXI–XL), vigilancia ética curricular y facultad sancionatoria internacional vía OMCI.`,
+        orgId: `org-14`,
+        orgName: `Comité de Disciplina y Tribunal de las Profesiones`
+      },
+      {
+        id: `NORM-03`,
+        title: `Reglamento de Centros de Buceo Profesional y Seguridad Subacuática`,
+        origin: `Reglamento Oficial de Buceo (Título 9, Art. 901, Apéndice Anexos A–F y Tablas I–IX)`,
+        originType: `Estatutos y Reglamentos`,
+        sector: `Obras Marítimas, Inspección Subacuática, Turismo Costero y Contratistas de Buceo`,
+        provisions: `Regula roles de contratista, supervisor y buzo matriculado; exige certificado médico (Anexo F), bitácora de aire, Tablas I–IX de descompresión con aire/oxígeno/altitud, rescate y acceso a cámaras hiperbáricas.`,
+        orgId: `org-23`,
+        orgName: `Comité de Prevención de Riesgos`
+      },
+      {
+        id: `NORM-04`,
+        title: `Norma Sísmica, Estructural y Certificación de Espacios Seguros`,
+        origin: `Art. 17 y p. 26–27 Estatutos · Estatutos Traducción (Certification Committee Structures) · Tarifa 5.9.1`,
+        originType: `Estatutos y Reglamentos`,
+        sector: `Edificación, Urbanismo, Hospitales, Planteles, Aeropuertos, Hogares y Patrimonio`,
+        provisions: `Exige registro obligatorio de planos estructurales públicos y privados (RD$3,000), inspección de seguridad física y salud ocupacional, y otorga sellos codificados de Hospital, Plantel, Municipio y Empresa Segura.`,
+        orgId: `org-26`,
+        orgName: `Comité de Certificación de Estructuras`
+      },
+      {
+        id: `NORM-05`,
+        title: `Modelos Contractuales FIDIC y Estándar de Licitaciones Internacionales`,
+        origin: `Art. XIII Sec. 23 Estatutos · Manual Diplomado Cap. 19 y 31 · Política Selección Basada en Calidad`,
+        originType: `Resolución / Política`,
+        sector: `Obras de Construcción, Consultoría Internacional y Proyectos con Banca Multilateral`,
+        provisions: `Hace obligatorio el uso de contratos FIDIC y pliegos estándar de bancos multilaterales (BM/BID), habilita la inscripción de licitaciones en ASICDOM y faculta a la entidad como juez u observador transparente.`,
+        orgId: `org-28`,
+        orgName: `Comité de Contratos`
+      },
+      {
+        id: `NORM-06`,
+        title: `Tarifario Unificado de Servicios, Registros y Licencias ASICDOM (2015)`,
+        origin: `Documento Tarifas ASICDOM 2015 (Ítems 5.4.1 al 5.9.1) · Comité de Tarifas (p. 27 ES)`,
+        originType: `Resolución / Política`,
+        sector: `Empresas Constructoras, Consultoras, ONG, Instituciones Públicas y Profesionales`,
+        provisions: `Fija aranceles oficiales en RD$ y US$: Planes y Políticas (RD$1,300 / US$29.55), Registro Nacional de Empresas (RD$5,500 / US$125), Eventos y Planos Estructurales (RD$3,000 / US$68.18) y prohíbe competencia desleal por honorarios.`,
+        orgId: `org-29`,
+        orgName: `Comité de Regulación de Tarifas`
+      },
+      {
+        id: `NORM-07`,
+        title: `Reglamento de Evaluación de Conformidad y Sistemas de Acreditación (EDA)`,
+        origin: `Directiva 2013(XIV) EDA (ISBN 978-1-365-74349-8) · Reglamento EDA 2012 · Sistemas de Acreditación 2015`,
+        originType: `Directiva / Proyecto de Ley`,
+        sector: `Organismos de Certificación, Laboratorios, Sistemas de Gestión, Productos y Personal`,
+        provisions: `Establece criterios de evaluación de conformidad para prevención de riesgos de todo tipo, adscripción de centros científicos bajo estándares IAF y auditoría de programas de certificación profesional.`,
+        orgId: `org-12`,
+        orgName: `Entidad Dominicana de Acreditación (EDA)`
+      },
+      {
+        id: `NORM-08`,
+        title: `Estatuto de los Consultores y Política de Clasificación Económica B1 y B2`,
+        origin: `Resolución IONG-03-2013 · Resolución 1(I) 2014 · Resolución 1(XVII) 2014`,
+        originType: `Resolución / Política`,
+        sector: `Clasificación Multisectorial de Actividades Económicas y Consultoría`,
+        provisions: `Regula el estatuto jurídico del consultor nacional e internacional (ISBN 978-1-365-10345-2) y establece la clasificación oficial de sectores económicos B1 y B2 con alcance supranacional.`,
+        orgId: `org-01`,
+        orgName: `Asamblea General de ASICDOM`
+      },
+      {
+        id: `NORM-09`,
+        title: `Reglamento de Control Migratorio y Licencia Profesional Migratoria`,
+        origin: `ASICDOM Afiliación Consultores (2014) · Reglamento a la Ley de Consultoría (Art. 20)`,
+        originType: `Estatutos y Reglamentos`,
+        sector: `Personal Técnico Extranjero y Empresas Contratantes en República Dominicana`,
+        provisions: `Prohíbe el ejercicio sin consentimiento previo mientras concluye el proceso migratorio; exige evaluación de perfil no disponible localmente, firma avalada solidariamente por 2 profesionales locales ASICDOM y pago anual de carné.`,
+        orgId: `org-30`,
+        orgName: `Comité de Control Migratorio`
+      },
+      {
+        id: `NORM-10`,
+        title: `Norma de Gobernanza, Cuadro de Mando y Planes del Consejo de Administración`,
+        origin: `Directiva 2013(II) CA (Ítems 27–34) · Art. 8.2 y 13.12 Estatutos Sociales`,
+        originType: `Directiva / Proyecto de Ley`,
+        sector: `Gobernanza Corporativa, Control Documental y Gestión Interna ASICDOM`,
+        provisions: `Confiere fuerza reglamentaria a actas, control documental, cuadro de mando, perfiles directivos, cierre fiscal al 31 de diciembre, planes de compras, SST, I+D, RSE y reportes semestrales de propiedad intelectual.`,
+        orgId: `org-04`,
+        orgName: `Consejo de Administración (CA)`
+      },
+      {
+        id: `NORM-11`,
+        title: `Disposiciones de Seguridad, Defensa y Compromisos Obligatorios de Calidad`,
+        origin: `Directiva 2013(VIII) COSEDE · Proyecto de Ley 28102014 (Disposición Transitoria Cuarta)`,
+        originType: `Directiva / Proyecto de Ley`,
+        sector: `Organismos del Estado Dominicano, Empresas Privadas y Seguridad Ciudadana`,
+        provisions: `Impone plazos perentorios (15 días) para MoU gubernamentales publicados en línea y obligación de compromiso de seguridad y calidad en empresas privadas desde el 21 de enero de 2015, más cierre de indicadores de comités.`,
+        orgId: `org-16`,
+        orgName: `Comité de Seguridad y Defensa (COSEDE)`
+      },
+      {
+        id: `NORM-12`,
+        title: `Norma de Métricas Ambientales (ICM/ISM), Análisis de Ciclo de Vida y Ecolabel`,
+        origin: `Plan Estratégico ASICDOM · Manual de Métricas e Indicadores Sustentables (PROESUS)`,
+        originType: `Manual Técnico / Decreto`,
+        sector: `Emprendimientos Sustentables, Empresas Consultoras y Cadena de Suministro`,
+        provisions: `Regula el cumplimiento ambiental ICM/ISM, registro Ecolabel, las 4 etapas del Análisis de Ciclo de Vida (objetivo, inventario, evaluación de impacto e interpretación), Huella Hídrica directa/indirecta y Teoría de Cambio.`,
+        orgId: `org-39`,
+        orgName: `Programa Infraestructura y Sustentabilidad`
+      },
+      {
+        id: `NORM-13`,
+        title: `Régimen de Incorporación, Habilitación y Revocación de ASFL de Asistencia Técnica`,
+        origin: `Decreto 0840 Reglamento Ley 122-05 (Arts. 1, 54–55, 135–139, 177–178) · Decreto 40-08`,
+        originType: `Estatutos y Reglamentos`,
+        sector: `Asociaciones sin Fines de Lucro, Delegaciones Territoriales y Fondos Públicos`,
+        provisions: `Regula inscripción en 15 días hábiles de delegaciones, obligatoriedad de habilitación técnica para recibir fondos estatales o cooperación internacional, garantías de calidad de RRHH y revocación en 48 horas.`,
+        orgId: `org-07`,
+        orgName: `Comité Administrativo y Tesorería`
+      },
+      {
+        id: `NORM-14`,
+        title: `Procedimiento Interno de Publicaciones y Control Documental (SGC)`,
+        origin: `Resolución 1(I) 2013 (ASIC-SGC PR01-12112012) · Resolución 2(I) 2013 (ASIC-RE-IC-03022013)`,
+        originType: `Resolución / Política`,
+        sector: `Publicaciones Normativas, Distribución Controlada y Resguardo Confidencial`,
+        provisions: `Establece la codificación controlada de documentos, distribución restringida (MTS, INTS, EVOS), prohibición de reproducción sin autorización escrita bajo sanciones penales/civiles y seguimiento de prensa digital.`,
+        orgId: `org-06`,
+        orgName: `Secretaría General y Control Documental`
+      }
+    ];
+
+    // =========================================================================
+    // STATE & RENDERING FUNCTIONS (Hoisted function declarations)
+    // =========================================================================
+    let activePhase = `ALL`;
+    let chartInstance = null;
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function selectPhaseCard(phaseId) {
+      activePhase = phaseId;
+      const selectEl = document.getElementById(`org-phase`);
+      if (selectEl) selectEl.value = phaseId;
+
+      const cards = document.querySelectorAll(`.phase-pill-card`);
+      cards.forEach(card => {
+        if (card.dataset.phase === phaseId) {
+          card.classList.add(`active`);
+        } else {
+          card.classList.remove(`active`);
+        }
+      });
+
+      filterOrganisms();
+      scrollToSection(`sec-organismos`);
+    }
+
+    function onPhaseSelectChange(phaseId) {
+      activePhase = phaseId;
+      const cards = document.querySelectorAll(`.phase-pill-card`);
+      cards.forEach(card => {
+        if (card.dataset.phase === phaseId) {
+          card.classList.add(`active`);
+        } else {
+          card.classList.remove(`active`);
+        }
+      });
+      filterOrganisms();
+    }
+
+    function buildPhaseBlockHtml(org, phase) {
+      const rows = org.yearsData.filter(d => d.phaseId === phase.id);
+      if (rows.length === 0) return ``;
+
+      const rowsHtml = rows.map(row => {
+        let badgeClass = `tag-navy`;
+        if (row.status === `Documentado en Acervo`) badgeClass = `tag-positive`;
+        if (row.status === `Vigente (Corte 2026)`) badgeClass = `tag-warning`;
+        return `
+          <tr>
+            <td class="mono-code">${row.year}</td>
+            <td class="mono-code">${row.code}</td>
+            <td>${row.type}</td>
+            <td>${row.title}</td>
+            <td><span class="tag-stamp ${badgeClass}">${row.status}</span></td>
+          </tr>
+        `;
+      }).join(``);
+
+      return `
+        <div class="phase-block">
+          <div class="phase-block-header">
+            <h3 class="phase-block-title">${phase.name}</h3>
+            <span class="phase-block-sub">${rows.length} entregas anuales</span>
+          </div>
+          <div class="table-scroll">
+            <table class="charter-table">
+              <thead>
+                <tr>
+                  <th>Año</th>
+                  <th>Código / Referencia</th>
+                  <th>Tipo de Instrumento</th>
+                  <th>Producción Documental / Entregable</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOrganisms(filteredOrgs, keepOpenIds) {
+      const container = document.getElementById(`org-list`);
+      const countLabel = document.getElementById(`org-count-label`);
+      if (!container) return;
+
+      const visiblePhases = activePhase === `ALL`
+        ? PHASES
+        : PHASES.filter(p => p.id === activePhase);
+
+      if (countLabel) {
+        const docsVisible = filteredOrgs.reduce((acc, o) => {
+          return acc + o.yearsData.filter(y => activePhase === `ALL` || y.phaseId === activePhase).length;
+        }, 0);
+        countLabel.textContent = `Mostrando ${filteredOrgs.length} de ${ORGANISMS.length} organismos · ${docsVisible} registros anuales visibles`;
+      }
+
+      if (filteredOrgs.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p>No se encontraron organismos que coincidan con los criterios de búsqueda actuales.</p>
+            <button type="button" class="btn-secondary" onclick="resetOrgFilters()">Restablecer filtros</button>
+          </div>
+        `;
+        return;
+      }
+
+      const openSet = keepOpenIds || new Set([`org-01`]);
+
+      container.innerHTML = filteredOrgs.map(org => {
+        const isOpen = openSet.has(org.id);
+        const docsInPhase = org.yearsData.filter(y => activePhase === `ALL` || y.phaseId === activePhase).length;
+        const phasesHtml = visiblePhases.map(p => buildPhaseBlockHtml(org, p)).join(``);
+
+        return `
+          <div class="org-item" id="${org.id}">
+            <button
+              type="button"
+              class="org-trigger"
+              aria-expanded="${isOpen ? `true` : `false`}"
+              aria-controls="panel-${org.id}"
+              onclick="toggleOrganism('${org.id}')"
+            >
+              <span class="org-num">${org.num}</span>
+              <span>
+                <span class="org-name">${org.name}</span>
+                <span class="org-mandate-preview">${org.mandate}</span>
+              </span>
+              <span class="col-cat"><span class="tag-stamp">${org.category}</span></span>
+              <span class="col-statute mono-code">${org.statuteRef}</span>
+              <span class="org-docs-total">${docsInPhase} docs</span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="org-panel ${isOpen ? `open` : ``}" id="panel-${org.id}">
+              <div class="org-meta-strip">
+                <span><strong>Categoría:</strong> ${org.category}</span>
+                <span><strong>Base Estatutaria:</strong> ${org.statuteRef}</span>
+                <span><strong>Prefijo Documental:</strong> <span class="mono-code">${org.codePrefix}</span></span>
+              </div>
+              ${phasesHtml}
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function getOpenOrgIds() {
+      const openIds = new Set();
+      document.querySelectorAll(`.org-trigger[aria-expanded="true"]`).forEach(btn => {
+        const parent = btn.closest(`.org-item`);
+        if (parent && parent.id) openIds.add(parent.id);
+      });
+      return openIds;
+    }
+
+    function toggleOrganism(orgId) {
+      const item = document.getElementById(orgId);
+      if (!item) return;
+      const btn = item.querySelector(`.org-trigger`);
+      const panel = document.getElementById(`panel-${orgId}`);
+      if (!btn || !panel) return;
+
+      const isExpanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, isExpanded ? `false` : `true`);
+      if (isExpanded) {
+        panel.classList.remove(`open`);
+      } else {
+        panel.classList.add(`open`);
+      }
+    }
+
+    function toggleAllAccordions(expand) {
+      const items = document.querySelectorAll(`#org-list .org-item`);
+      items.forEach(item => {
+        const btn = item.querySelector(`.org-trigger`);
+        const panel = item.querySelector(`.org-panel`);
+        if (!btn || !panel) return;
+        btn.setAttribute(`aria-expanded`, expand ? `true` : `false`);
+        if (expand) {
+          panel.classList.add(`open`);
+        } else {
+          panel.classList.remove(`open`);
+        }
+      });
+    }
+
+    function filterOrganisms() {
+      const searchEl = document.getElementById(`org-search`);
+      const catEl = document.getElementById(`org-category`);
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const cat = catEl ? catEl.value : `ALL`;
+      const currentOpen = getOpenOrgIds();
+
+      const filtered = ORGANISMS.filter(org => {
+        const matchesCat = cat === `ALL` || org.category === cat;
+        if (!matchesCat) return false;
+        if (!query) return true;
+
+        const inHeader =
+          org.name.toLowerCase().includes(query) ||
+          org.num.includes(query) ||
+          org.statuteRef.toLowerCase().includes(query) ||
+          org.mandate.toLowerCase().includes(query) ||
+          org.codePrefix.toLowerCase().includes(query);
+
+        if (inHeader) return true;
+
+        return org.yearsData.some(y =>
+          (activePhase === `ALL` || y.phaseId === activePhase) &&
+          (y.title.toLowerCase().includes(query) ||
+           y.code.toLowerCase().includes(query) ||
+           String(y.year).includes(query))
+        );
+      });
+
+      // If searching by text, auto-open matching items up to 8 for immediate insight
+      let openIds = currentOpen;
+      if (query && filtered.length > 0 && filtered.length <= 8) {
+        openIds = new Set(filtered.map(o => o.id));
+      }
+
+      renderOrganisms(filtered, openIds);
+    }
+
+    function resetOrgFilters() {
+      const searchEl = document.getElementById(`org-search`);
+      const catEl = document.getElementById(`org-category`);
+      if (searchEl) searchEl.value = ``;
+      if (catEl) catEl.value = `ALL`;
+      selectPhaseCard(`ALL`);
+    }
+
+    function jumpToOrganism(orgId) {
+      resetOrgFilters();
+      const target = document.getElementById(orgId);
+      if (!target) return;
+
+      toggleAllAccordions(false);
+      const btn = target.querySelector(`.org-trigger`);
+      const panel = document.getElementById(`panel-${orgId}`);
+      if (btn) btn.setAttribute(`aria-expanded`, `true`);
+      if (panel) panel.classList.add(`open`);
+
+      target.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    // Section 2 Rendering & Filtering
+    function renderAgreements(list) {
+      const tbody = document.getElementById(`agr-tbody`);
+      const countLabel = document.getElementById(`agr-count-label`);
+      if (!tbody) return;
+
+      if (countLabel) {
+        countLabel.textContent = `Mostrando ${list.length} de ${AGREEMENTS.length} instrumentos`;
+      }
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6">
+              <div class="empty-state">
+                <p>No hay acuerdos que coincidan con el filtro aplicado.</p>
+                <button type="button" class="btn-secondary" onclick="resetAgreementsFilter()">Restablecer filtros</button>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = list.map(item => {
+        const badgeClass = item.scope === `Estado Dominicano` ? `tag-navy` : `tag-positive`;
+        return `
+          <tr>
+            <td class="mono-code">${item.code}</td>
+            <td><strong>${item.counterpart}</strong></td>
+            <td><span class="tag-stamp ${badgeClass}">${item.scope}</span></td>
+            <td>${item.instrument}</td>
+            <td>${item.object}</td>
+            <td>
+              <button type="button" class="org-jump-btn" onclick="jumpToOrganism('${item.asicdomOrgId}')">
+                ${item.asicdomOrgName}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function filterAgreements() {
+      const searchEl = document.getElementById(`agr-search`);
+      const scopeEl = document.getElementById(`agr-scope`);
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const scope = scopeEl ? scopeEl.value : `ALL`;
+
+      const filtered = AGREEMENTS.filter(item => {
+        const okScope = scope === `ALL` || item.scope === scope;
+        if (!okScope) return false;
+        if (!q) return true;
+        return (
+          item.code.toLowerCase().includes(q) ||
+          item.counterpart.toLowerCase().includes(q) ||
+          item.instrument.toLowerCase().includes(q) ||
+          item.object.toLowerCase().includes(q) ||
+          item.asicdomOrgName.toLowerCase().includes(q)
+        );
+      });
+
+      renderAgreements(filtered);
+    }
+
+    function resetAgreementsFilter() {
+      const searchEl = document.getElementById(`agr-search`);
+      const scopeEl = document.getElementById(`agr-scope`);
+      if (searchEl) searchEl.value = ``;
+      if (scopeEl) scopeEl.value = `ALL`;
+      renderAgreements(AGREEMENTS);
+    }
+
+    // Section 3 Rendering & Filtering
+    function renderNorms(list) {
+      const tbody = document.getElementById(`norm-tbody`);
+      const countLabel = document.getElementById(`norm-count-label`);
+      if (!tbody) return;
+
+      if (countLabel) {
+        countLabel.textContent = `Mostrando ${list.length} de ${NORMATIVES.length} normativas sectoriales`;
+      }
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6">
+              <div class="empty-state">
+                <p>No hay normativas sectoriales que coincidan con el filtro aplicado.</p>
+                <button type="button" class="btn-secondary" onclick="resetNormsFilter()">Restablecer filtros</button>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = list.map(item => `
+        <tr>
+          <td class="mono-code">${item.id}</td>
+          <td><strong>${item.title}</strong></td>
+          <td>
+            <span class="tag-stamp tag-warning">${item.originType}</span>
+            <div style="margin-top: var(--space-xs);">${item.origin}</div>
+          </td>
+          <td>${item.sector}</td>
+          <td>${item.provisions}</td>
+          <td>
+            <button type="button" class="org-jump-btn" onclick="jumpToOrganism('${item.orgId}')">
+              ${item.orgName}
+            </button>
+          </td>
+        </tr>
+      `).join(``);
+    }
+
+    function filterNorms() {
+      const searchEl = document.getElementById(`norm-search`);
+      const typeEl = document.getElementById(`norm-type`);
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const oType = typeEl ? typeEl.value : `ALL`;
+
+      const filtered = NORMATIVES.filter(item => {
+        const okType = oType === `ALL` || item.originType === oType;
+        if (!okType) return false;
+        if (!q) return true;
+        return (
+          item.id.toLowerCase().includes(q) ||
+          item.title.toLowerCase().includes(q) ||
+          item.origin.toLowerCase().includes(q) ||
+          item.sector.toLowerCase().includes(q) ||
+          item.provisions.toLowerCase().includes(q) ||
+          item.orgName.toLowerCase().includes(q)
+        );
+      });
+
+      renderNorms(filtered);
+    }
+
+    function resetNormsFilter() {
+      const searchEl = document.getElementById(`norm-search`);
+      const typeEl = document.getElementById(`norm-type`);
+      if (searchEl) searchEl.value = ``;
+      if (typeEl) typeEl.value = `ALL`;
+      renderNorms(NORMATIVES);
+    }
+
+    // Chart.js Quinquennial Production Chart
+    function initPhaseChart() {
+      const canvas = document.getElementById(`phaseChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const data1 = styles.getPropertyValue(`--data-1`).trim();
+      const data2 = styles.getPropertyValue(`--data-2`).trim();
+      const data3 = styles.getPropertyValue(`--data-3`).trim();
+      const data4 = styles.getPropertyValue(`--data-4`).trim();
+      const textMuted = styles.getPropertyValue(`--on-surface-variant`).trim();
+      const gridColor = styles.getPropertyValue(`--outline-variant`).trim();
+
+      const categories = [
+        `Gobierno y Dirección`,
+        `Consejos y Acreditación`,
+        `Comités Sectoriales`,
+        `Centros Científicos y Programas`
+      ];
+      const colors = [data1, data2, data3, data4];
+
+      const datasets = categories.map((cat, idx) => {
+        const catOrgs = ORGANISMS.filter(o => o.category === cat);
+        const counts = PHASES.map(phase =>
+          catOrgs.reduce((sum, o) => sum + o.yearsData.filter(y => y.phaseId === phase.id).length, 0)
+        );
+        return {
+          label: cat,
+          data: counts,
+          backgroundColor: colors[idx],
+          borderRadius: 2
+        };
+      });
+
+      chartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: PHASES.map(p => p.short),
+          datasets: datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: function(evt, elements) {
+            if (elements && elements.length > 0) {
+              const idx = elements[0].index;
+              if (PHASES[idx]) {
+                selectPhaseCard(PHASES[idx].id);
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: {
+                boxWidth: 12,
+                color: textMuted,
+                font: { family: `Inter`, size: 11 }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                footer: function(items) {
+                  const total = items.reduce((s, i) => s + i.parsed.y, 0);
+                  return `Total fase: ${total} documentos`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              grid: { display: false },
+              ticks: { color: textMuted, font: { family: `Inter`, size: 11 } }
+            },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: { color: textMuted, font: { family: `Inter`, size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    // Boot
+    document.addEventListener(`DOMContentLoaded`, function() {
+      const kpiOrgs = document.getElementById(`kpi-orgs`);
+      const kpiDocs = document.getElementById(`kpi-docs`);
+      const kpiAgreements = document.getElementById(`kpi-agreements`);
+      const kpiNorms = document.getElementById(`kpi-norms`);
+
+      const totalDocs = ORGANISMS.reduce((s, o) => s + o.totalDocs, 0);
+      if (kpiOrgs) kpiOrgs.textContent = String(ORGANISMS.length);
+      if (kpiDocs) kpiDocs.textContent = String(totalDocs);
+      if (kpiAgreements) kpiAgreements.textContent = String(AGREEMENTS.length);
+      if (kpiNorms) kpiNorms.textContent = String(NORMATIVES.length);
+
+      renderOrganisms(ORGANISMS, new Set([`org-01`]));
+      renderAgreements(AGREEMENTS);
+      renderNorms(NORMATIVES);
+      initPhaseChart();
+    });
+  </script>
+</body>
+</html>
