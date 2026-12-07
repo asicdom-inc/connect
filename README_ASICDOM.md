@@ -1,4 +1,4 @@
-# ASICDOM Connect
+# ASICDOM 
 
 > **Portal institucional y transaccional de la Asociación de Ingeniería y Consultoría Dominicana (ASICDOM, Inc.)**
 >
@@ -10,7 +10,7 @@
 **Organización:** Asociación de Ingeniería y Consultoría Dominicana (ASICDOM, Inc.)  
 **Plataforma de desarrollo y despliegue:** Vercel  
 **Repositorio:** completar al crear o vincular el repositorio GitHub  
-**Dominio de referencia del proyecto:** https://asicdom-connect.vercel.app
+**Dominio de referencia del proyecto:** https://asicdom.vercel.app
 
 ---
 
@@ -39,7 +39,7 @@
 
 ## 1. Resumen ejecutivo
 
-ASICDOM Connect es el portal digital mediante el cual ASICDOM organiza y conecta a los actores del ecosistema de ingeniería, consultoría y profesiones relacionadas. Su función es facilitar registros, formación, consulta de información institucional, publicación y participación en oportunidades, gestión documental y procesos de licitación.
+ASICDOM es una organizacion sin fines de lucro constituida en el año 2012 este es el portal digital mediante el cual ASICDOM organiza y conecta a los actores del ecosistema de ingeniería, consultoría y profesiones relacionadas. Su función es facilitar registros, formación, consulta de información institucional, publicación y participación en oportunidades, gestión documental y procesos de licitación.
 
 El producto combina dos experiencias:
 
@@ -53,7 +53,7 @@ El portal debe evolucionar desde una experiencia institucional informativa hacia
 
 **Crear oportunidades profesionales mediante la organización del conocimiento y del mercado de consultoría.**
 
-ASICDOM Connect no debe presentarse como una tienda ni como una empresa comercial. Es una infraestructura digital al servicio de los fines institucionales de ASICDOM. Los pagos, cuotas o tarifas que correspondan a registros, formación, publicaciones o gestión de procesos son mecanismos operativos de sostenibilidad y prestación de servicios institucionales.
+El Portal de ASICDOM no debe presentarse como una tienda ni como una empresa comercial. Es una infraestructura digital al servicio de los fines institucionales de ASICDOM. Los pagos, cuotas o tarifas que correspondan a registros, formación, publicaciones o gestión de procesos son mecanismos operativos de sostenibilidad y prestación de servicios institucionales.
 
 ---
 
@@ -208,7 +208,7 @@ Catálogo organizado de servicios institucionales, registros, publicaciones, pro
 - Estado de disponibilidad.
 - Formulario o canal de solicitud.
 
-El catálogo no debe presentar automáticamente todos los servicios documentados como procesos habilitados en línea. Cada servicio tendrá un estado operativo explícito.
+El catálogo debe presentar automáticamente todos los servicios documentados como procesos habilitados en línea. Cada servicio tendrá un estado operativo explícito.
 
 ### 5.6 Formación y ASICDOM Academia
 
@@ -219,7 +219,7 @@ El catálogo no debe presentar automáticamente todos los servicios documentados
 - Registro de participación.
 - Evaluaciones y constancias, de acuerdo con las reglas institucionales aplicables.
 
-Programa identificado en los antecedentes: **Diplomado Internacional de Licitaciones**, dirigido a personas que preparan procesos de licitación en el sector público, departamentos de licitaciones, costos y presupuestos de empresas privadas y consultores que participan en procesos nacionales e internacionales.
+Programa identificado en los antecedentes: **Diplomado Internacional de Licitaciones**, dirigido a personas que preparan procesos de licitación en el sector público, departamentos de licitaciones, costos y presupuestos de empresas privadas y consultores que participan en procesos nacionales e internacionales. Para que los usuarios de las licitaciones tengana acceso deberan presentar una habiliatacion que es el certificado del diplomado.
 
 ### 5.7 Oportunidades y convocatorias
 
@@ -324,7 +324,7 @@ ASICDOM podrá organizar convocatorias dirigidas a profesionales, consultores, e
 
 **B. Procesos de otras instituciones**
 
-El portal podrá difundir oportunidades de terceros, identificando claramente a la entidad convocante y enlazando la fuente oficial. La publicación de una oportunidad externa no significa que ASICDOM sea la entidad contratante.
+El portal podrá difundir oportunidades de terceros, identificando claramente a la entidad convocante y enlazando la fuente oficial. La publicación de una oportunidad externa no significa que ASICDOM sea la entidad contratante siempre y cuando paguen una cuota para su publicación en asicdom y cumplan con las características exigidas por las normas asicdom.
 
 ### 7.2 Ámbitos de participación
 
@@ -516,7 +516,7 @@ Asicpedia será un sistema de consulta de definiciones, conceptos y criterios t�
 
 ### Internacionalización
 
-El portal debe contemplar usuarios y organizaciones de cualquier país. Los formularios deben permitir país, jurisdicción, moneda, idioma y zona horaria según las necesidades del proceso. No asumir que todos los usuarios pertenecen a República Dominicana.
+El portal debe contemplar usuarios y organizaciones de cualquier país. Los formularios deben permitir país, jurisdicción, moneda, idioma y zona horaria según las necesidades del proceso. No asumir que todos los usuarios pertenecen a República Dominicana y presentar características de documentación ISO 9001, seguriad de la informacion, ciberseguridad Y normas para la gobernabilidad de la IA
 
 ---
 
@@ -775,4 +775,4 @@ Los archivos institucionales fuente no deben modificarse al utilizarlos para con
 
 Este documento es el punto de entrada del repositorio. Debe actualizarse cuando se aprueben decisiones de producto, se implementen módulos o cambien los procesos. Las decisiones técnicas deben documentarse en `docs/decisions/` y los cambios relevantes en `CHANGELOG.md`.
 
-**ASICDOM Connect — conocimiento, instituciones y oportunidades conectadas.**
+**ASICDOM  — conocimiento, instituciones y oportunidades conectadas.**
