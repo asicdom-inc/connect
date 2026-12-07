@@ -59,7 +59,7 @@ condición de afiliado asociado consignada en aquella edición.
 
 ASICDOM no debe presentarse principalmente como una empresa comercial de
 servicios. Su orientación institucional es articular y fortalecer el
-ecosistema de ingeniería, consultoría y profesiones relacionadas,
+ecosistema de ingeniería, consultoría y profesiones relacionadas, y participar como defensor de sus derechos
 mediante:
 
 -   Representación y defensa de los intereses profesionales y
@@ -513,6 +513,18 @@ activos o formalmente habilitados.
 41. Programa de Entornos Urbanos, Patrimonio y Empresa Segura.
 42. Programa Turístico, Portuario, Aeroportuario y Eventos Seguros.
 43. Red de Observatorios Estadísticos y de Transparencia ASICDOM.
+
+**«Agencias y Organismos Internacionales» **
+44. Cuerpos Especializados.
+45. Oficina de las Profesiones.
+46. Protección al Emprendedor.
+47. Agencia Internacional de Seguridad Multidisciplinar.
+48. Suprema Corte de Justicia Especializada Internacional.
+49. Agencia Internacional de Control Migratorio.
+50. Agencia Internacional de Controles Comerciales.
+51. Agencia Internacional de Protección de Derechos.
+52. Agencia de Tratados Internacionales.
+53. Agencia de Derecho Internacional.
 
 ### 7.3 Principios para activar la arquitectura
 
@@ -1048,17 +1060,12 @@ formalmente.
 
 ### 15.3 Elementos pendientes señalados en la hoja de ruta
 
--   Publicación del sitio: la URL revisada en aquel momento no pudo
-    abrirse y el proyecto figuraba sin publicar.
 -   Cobro automático: los pagos permanecían pendientes hasta que un
     administrador los marcara.
 -   Verificación de consultores y carga de documentos.
 -   Correos automáticos.
 -   Términos legales y política de privacidad.
 
-La hoja de ruta también indica que no se verificaron todas las páginas
-públicas, los datos reales de la base de datos ni la experiencia visual
-en producción.
 
 ### 15.4 Hoja de ruta de implementación recomendada
 
@@ -1362,9 +1369,7 @@ entre otros, los siguientes asuntos:
 -   Código deontológico.
 
 El documento contiene referencias legales e institucionales propias de
-su fecha de edición. Antes de utilizarlo como marco jurídico vigente
-debe revisarse frente a modificaciones estatutarias, resoluciones
-posteriores y legislación dominicana actual.
+su fecha de edición. El estatuto por ser un documento constitutivo es valido mientras la institución exista la ley no pide actualizacion del estatuto sino que para solicitar fondos publicos si asi lo requiere o lo solicita la isntitucion debe de presentar la ultima asamblea general.
 
 ------------------------------------------------------------------------
 
@@ -1388,8 +1393,7 @@ las definiciones expresadas durante las conversaciones de trabajo:
 6.  **Plan Estratégico Institucional de ASICDOM (Visión
     2012--2030).xlsx** --- matriz de organismos, ODS, objetivos
     técnicos, estrategias regulatorias, resultados e indicadores.
-7.  **roadmap-asicdom-connect-2027.html** --- hoja de ruta de ASICDOM
-    Connect, diciembre de 2026 a diciembre de 2027.
+7.  **Asicdom-Roadmap.html** --- hoja de ruta de ASICDOM diciembre de 2026 a diciembre de 2027.
 8.  **Conversaciones del proyecto ASICDOM** --- aclaraciones sobre el
     propósito institucional, licitaciones propias, programas formativos,
     ASICpedia, servicios, blog y evolución estratégica.
@@ -1401,29 +1405,19 @@ las definiciones expresadas durante las conversaciones de trabajo:
 Para convertir esta compilación en un documento oficial, se recomienda
 una revisión institucional y jurídica de los siguientes puntos:
 
-1.  Vigencia de los Estatutos Sociales y existencia de reformas
-    posteriores.
-2.  Situación legal y registral actual de ASICDOM, sus órganos y sus
-    representantes.
-3.  Estado real de cada organismo de la arquitectura DAEC: creado,
-    aprobado, activo, propuesto o pendiente.
-4.  Validez, vigencia y alcance de las resoluciones, directivas y
-    reglamentos citados.
-5.  Competencias reales para emitir normas, licencias, acreditaciones,
-    certificaciones o sellos.
-6.  Relación con autoridades públicas y organismos nacionales de
+1. Relación con autoridades públicas y organismos nacionales de
     acreditación.
-7.  Vigencia de acuerdos y afiliaciones internacionales.
-8.  Tarifas actuales y autoridad competente para aprobarlas.
-9.  Situación de los servicios de registro y procedimientos web.
-10. Estado real de ASICDOM Connect y sus integraciones.
-11. Viabilidad legal y fiscal de membresías, pagos, licitaciones y
+2.  Vigencia de acuerdos y afiliaciones internacionales.
+3.  Tarifas actuales y autoridad competente para aprobarlas.
+4.  Situación de los servicios de registro y procedimientos web.
+5. Estado real de Portal ASICDOM  y sus integraciones.
+6. Viabilidad legal y fiscal de membresías, pagos, licitaciones y
     servicios.
-12. Protección de datos, propiedad intelectual, confidencialidad y
+7. Protección de datos, propiedad intelectual, confidencialidad y
     archivo.
-13. Recursos humanos, presupuesto y capacidad operativa para cada
+8. Recursos humanos, presupuesto y capacidad operativa para cada
     programa.
-14. Líneas base y metas verificables de los indicadores 2027--2030.
+9. Líneas base y metas verificables de los indicadores 2027--2030.
 
 ------------------------------------------------------------------------
 
@@ -1431,7 +1425,7 @@ una revisión institucional y jurídica de los siguientes puntos:
 
 ASICDOM se proyecta como una plataforma institucional que organiza y
 conecta el ecosistema dominicano de ingeniería y consultoría. Su función
-es fortalecer a profesionales y empresas, ordenar el conocimiento
+es fortalecer y proteger los derechos de los profesionales y empresas que destinan sus servicios al campo de la consultoria, ordenar el conocimiento
 técnico, impulsar la formación, promover la calidad y la ética,
 articular oportunidades de consultoría y empleo, y facilitar procesos de
 licitación transparentes.
