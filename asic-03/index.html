@@ -547,8 +547,7 @@ function renderArea01(){
         <h1>Registro de ONG y fundaciones</h1>
         <p>Registro oficial de organizaciones sin fines de lucro, fundaciones y asociaciones ante ASICDOM, y de sus programas e iniciativas sociales. La organización obtiene un Certificado de Registro ASIC-03 y un código verificable.</p>
       </div>
-      <div class="actions">
-        <button class="btn primary" onclick="openRegistroModal()">＋ Nueva ONG</button>
+      <div class="actions">        <button class="btn primary" onclick="openRegistroModal()">＋ Nueva ONG</button>
         <button class="btn light" onclick="openProgramaModal()">＋ Programa / iniciativa</button>
       </div>
     </div>
@@ -998,3 +997,588 @@ function guardarFondo(){
     opens_at: new Date().toISOString(),
     deadline_at: $('#fc_deadline').value || null,
     status:'open', local_ratio: Number($('#fc_ratio').value)||0
+  });
+  logAudit('crear','asic03_fund_calls', `Convocatoria ${title} registrada`);
+  closeModal(); toast('Convocatoria registrada.'); navigate('area03');
+}
+
+function verFondo(id){
+  const f = DEMO.fund_calls.find(x=>x.id===id);
+  if(!f) return;
+  openModal(f.title, `
+    <div class="kv"><span>Referencia</span><b>${f.reference_code}</b></div>
+    <div class="kv"><span>Entidad</span><b>${f.entity}</b></div>
+    <div class="kv"><span>Tipo</span><b>${f.opportunity_type}</b></div>
+    <div class="kv"><span>País / región</span><b>${f.country}</b></div>
+    <div class="kv"><span>Jurisdicción</span><b>${f.jurisdiction}</b></div>
+    <div class="kv"><span>Monto máximo</span><b>${fmtRD(f.budget_rd)}</b></div>
+    <div class="kv"><span>Apertura</span><b>${fmtDate(f.opens_at)}</b></div>
+    <div class="kv"><span>Cierre</span><b>${fmtDate(f.deadline_at)}</b></div>
+    <div class="kv"><span>Contraparte local</span><b>${f.local_ratio}%</b></div>
+    <div class="kv"><span>Estado</span><b>${f.status}</b></div>
+  `, `<button class="btn light" onclick="closeModal()">Cerrar</button>`);
+}
+
+function postularFondo(id){
+  const f = DEMO.fund_calls.find(x=>x.id===id);
+  if(!f) return;
+  if(f.status!=='open'){ toast('La convocatoria no está abierta.'); return; }
+  openModal('Postular a convocatoria', `
+    <div class="notice"><b>${f.title}</b> — ${f.entity}</div>
+    <div class="form-grid">
+      <div class="field full"><label>Proyecto del banco *</label><select id="post_proj">${DEMO.projects.filter(p=>['formulado','en_busqueda'].includes(p.status)).map(p=>`<option value="${p.id}">${p.title}</option>`).join('')}</select></div>
+      <div class="field"><label>Organización postulante</label><input value="${orgName(DEMO.projects[0]?.organization_id)}" disabled></div>
+      <div class="field"><label>Contraparte local (%)</label><input value="${f.local_ratio}" disabled></div>
+      <div class="field full"><label>Nota de postulación</label><textarea id="post_note" placeholder="Resumen de elegibilidad y pertinencia"></textarea></div>
+    </div>
+  `, `
+    <button class="btn light" onclick="closeModal()">Cancelar</button>
+    <button class="btn primary" onclick="confirmarPostulacion('${f.id}')">Enviar postulación</button>
+  `);
+}
+
+function confirmarPostulacion(fid){
+  const f = DEMO.fund_calls.find(x=>x.id===fid);
+  const pid = $('#post_proj').value;
+  logAudit('postular','asic03_fund_calls', `Postulación de ${projName(pid)} a ${f.reference_code}`);
+  closeModal(); toast('Postulación registrada. Carta de elegibilidad ASIC-03 en 5 días hábiles.');
+}
+
+function runMatch(){
+  const rows = matchRows();
+  logAudit('match','asic03_fund_calls', `Match automático ejecutado — ${rows.length} coincidencias`);
+  toast(`Match ejecutado: ${rows.length} coincidencias proyecto ↔ convocatoria.`);
+  navigate('area03');
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PÁGINA: ÁREA 04 · CONSULTORES Y TdR
+   ═══════════════════════════════════════════════════════════════════════ */
+function renderArea04(){
+  const profs = DEMO.professionals;
+  return `
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Área 04</div>
+        <h1>Búsqueda de consultores y TdR</h1>
+        <p>Identificación de consultores y especialistas del padrón ASICDOM para acompañar proyectos, y preparación de términos de referencia (TdR) con la estructura oficial.</p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" onclick="openTdRModal()">＋ Preparar TdR</button>
+        <button class="btn light" onclick="openBuscarConsultorModal()">♙ Buscar consultor</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat accent"><div class="label">Consultores disponibles</div><div class="value">${profs.length}</div><div class="hint">Padrón ASICDOM</div></div>
+      <div class="stat blue"><div class="label">Verificados</div><div class="value">${profs.filter(p=>p.verification_status==='verified').length}</div><div class="hint">Con licencia vigente</div></div>
+      <div class="stat purple"><div class="label">Matches activos</div><div class="value">${DEMO.consultant_matches.length}</div><div class="hint">Proyecto ↔ consultor</div></div>
+      <div class="stat money"><div class="label">Escalafones</div><div class="value">8</div><div class="hint">Junior I–III → Pleno</div></div>
+    </div>
+
+    <div class="panel">
+      <h3>Consultores del padrón <small>${profs.length} registros</small></h3>
+      <div class="toolbar">
+        <input class="search" id="searchProf" placeholder="Buscar por nombre, especialidad o escalafón..." oninput="filterTable('tblProf','searchProf')">
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="tblProf">
+          <thead><tr><th>Consultor</th><th>Profesión</th><th>Escalafón</th><th>Especialidades</th><th>Experiencia</th><th>Verificación</th><th>Licencia</th><th>Acciones</th></tr></thead>
+          <tbody>
+            ${profs.map(p=>`
+              <tr>
+                <td><div class="primary-cell">${p.full_name}</div><div class="sub-cell">${p.signature_code}</div></td>
+                <td>${p.profession}</td>
+                <td>${badge(p.escalafon,'purple')}</td>
+                <td>${p.specialties.join(', ')}</td>
+                <td class="num">${p.experience_years} años</td>
+                <td>${statusBadge(p.verification_status)}</td>
+                <td>${statusBadge(p.license_status)}</td>
+                <td><button class="icon-btn" onclick="verConsultor('${p.id}')">Ver ficha</button></td>
+              </tr>`).join('')}
+          </tbody>        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Matches proyecto ↔ consultor <small>${DEMO.consultant_matches.length} registros</small></h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Proyecto</th><th>Consultor</th><th>Rol</th><th>Match</th><th>Estado</th></tr></thead>
+          <tbody>
+            ${DEMO.consultant_matches.map(m=>`
+              <tr>
+                <td>${projName(m.project_id)}</td>
+                <td>${profName(m.professional_id)}</td>
+                <td>${m.role}</td>
+                <td>${badge(m.match_score+'%', m.match_score>=85?'green':'gold')}</td>
+                <td>${statusBadge(m.status)}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Estructura mínima del TdR</h3>
+      <div class="specialty-grid">
+        <div class="specialty-card"><h4>1. Objeto y alcance</h4><p>Qué se contratará y hasta dónde llega el servicio.</p><div class="meta">TdR oficial</div></div>
+        <div class="specialty-card"><h4>2. Productos y entregables</h4><p>Lista de productos con formato y plazo.</p><div class="meta">TdR oficial</div></div>
+        <div class="specialty-card"><h4>3. Plazo y cronograma</h4><p>Duración total y hitos principales.</p><div class="meta">TdR oficial</div></div>
+        <div class="specialty-card"><h4>4. Perfil requerido</h4><p>Formación, experiencia y especialidad.</p><div class="meta">TdR oficial</div></div>
+        <div class="specialty-card"><h4>5. Criterios de evaluación</h4><p>Puntaje y método de selección.</p><div class="meta">TdR oficial</div></div>
+        <div class="specialty-card"><h4>6. Presupuesto y pago</h4><p>Monto, forma y condiciones de pago.</p><div class="meta">TdR oficial</div></div>
+      </div>
+    </div>
+  `;
+}
+
+function openBuscarConsultorModal(){
+  openModal('Buscar consultor', `
+    <div class="form-grid">
+      <div class="field"><label>Especialidad</label><input id="bc_esp" placeholder="Hidráulica, ambiental..."></div>
+      <div class="field"><label>Escalafón</label><select id="bc_esc"><option value="">Todos</option><option>Junior I</option><option>Junior II</option><option>Junior III</option><option>Semi Senior</option><option>Senior</option><option>Experto</option><option>Perito</option><option>Pleno</option></select></div>
+      <div class="field"><label>Provincia</label><input id="bc_prov" placeholder="La Vega"></div>
+      <div class="field"><label>Solo verificados</label><select id="bc_ver"><option value="si">Sí</option><option value="">No</option></select></div>
+    </div>
+  `, `
+    <button class="btn light" onclick="closeModal()">Cancelar</button>
+    <button class="btn primary" onclick="buscarConsultor()">Buscar</button>
+  `);
+}
+
+function buscarConsultor(){
+  const esp = $('#bc_esp').value.trim().toLowerCase();
+  const esc = $('#bc_esc').value;
+  const prov = $('#bc_prov').value.trim().toLowerCase();
+  const ver = $('#bc_ver').value;
+  let list = DEMO.professionals.filter(p=>{
+    if(esp && !p.specialties.join(' ').toLowerCase().includes(esp) && !p.profession.toLowerCase().includes(esp)) return false;
+    if(esc && p.escalafon!==esc) return false;
+    if(prov && (p.province||'').toLowerCase().indexOf(prov)<0) return false;
+    if(ver==='si' && p.verification_status!=='verified') return false;
+    return true;
+  });
+  openModal('Resultados de búsqueda', `
+    <div class="notice">${list.length} consultor(es) encontrado(s).</div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Consultor</th><th>Profesión</th><th>Escalafón</th><th>Experiencia</th><th>Estado</th></tr></thead>
+      <tbody>${list.map(p=>`<tr><td>${p.full_name}</td><td>${p.profession}</td><td>${badge(p.escalafon,'purple')}</td><td>${p.experience_years} años</td><td>${statusBadge(p.verification_status)}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">Sin resultados</td></tr>'}</tbody>
+    </table></div>
+  `, `<button class="btn light" onclick="closeModal()">Cerrar</button>`);
+}
+
+function openTdRModal(){
+  openModal('Preparar términos de referencia (TdR)', `
+    <div class="form-grid">
+      <div class="field full"><label>Proyecto asociado *</label><select id="tdr_proj">${DEMO.projects.map(p=>`<option value="${p.id}">${p.title}</option>`).join('')}</select></div>
+      <div class="field full"><label>Objeto y alcance *</label><textarea id="tdr_obj" placeholder="Objeto del servicio y alcance"></textarea></div>
+      <div class="field full"><label>Productos y entregables</label><textarea id="tdr_prod" placeholder="Lista de productos"></textarea></div>
+      <div class="field"><label>Plazo (días)</label><input id="tdr_plazo" type="number" placeholder="90"></div>
+      <div class="field"><label>Presupuesto (RD$)</label><input id="tdr_budget" type="number" placeholder="2500000"></div>
+      <div class="field full"><label>Perfil requerido</label><textarea id="tdr_perfil" placeholder="Formación, experiencia y especialidad"></textarea></div>
+    </div>
+  `, `
+    <button class="btn light" onclick="closeModal()">Cancelar</button>
+    <button class="btn primary" onclick="guardarTdR()">Generar TdR</button>
+  `);
+}
+
+function guardarTdR(){
+  const obj = $('#tdr_obj').value.trim();
+  if(!obj){ toast('Indique el objeto del TdR'); return; }
+  const pid = $('#tdr_proj').value;
+  logAudit('crear','asic03_consultants', `TdR preparado — ${projName(pid)}`);
+  closeModal();
+  toast('TdR generado. Revisión por Comité de Licitaciones en 10 días hábiles.');
+}
+
+function verConsultor(id){
+  const p = DEMO.professionals.find(x=>x.id===id);
+  if(!p) return;
+  openModal('Ficha de consultor', `
+    <div class="kv"><span>Nombre</span><b>${p.full_name}</b></div>
+    <div class="kv"><span>Profesión</span><b>${p.profession}</b></div>
+    <div class="kv"><span>Escalafón</span><b>${p.escalafon}</b></div>
+    <div class="kv"><span>Especialidades</span><b>${p.specialties.join(', ')}</b></div>
+    <div class="kv"><span>Experiencia</span><b>${p.experience_years} años</b></div>
+    <div class="kv"><span>Código de firma</span><b>${p.signature_code}</b></div>
+    <div class="kv"><span>Verificación</span><b>${p.verification_status}</b></div>
+    <div class="kv"><span>Licencia</span><b>${p.license_status}</b></div>
+    <div class="kv"><span>Provincia</span><b>${p.province||'—'}</b></div>
+  `, `<button class="btn light" onclick="closeModal()">Cerrar</button>`);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PÁGINA: ÁREA 05 · PROGRAMAS Y ALIANZAS
+   ═══════════════════════════════════════════════════════════════════════ */
+function renderArea05(){
+  return `
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Área 05</div>
+        <h1>Programas y alianzas</h1>
+        <p>Gestión de programas paraguas y de alianzas con otras organizaciones, organismos de cooperación y redes del tercer sector.</p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" onclick="openAlianzaModal()">＋ Nueva alianza</button>
+        <button class="btn light" onclick="openProgramaParaguasModal()">＋ Programa paraguas</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat accent"><div class="label">Alianzas</div><div class="value">${DEMO.alliances.length}</div><div class="hint">Registradas</div></div>
+      <div class="stat blue"><div class="label">Vigentes</div><div class="value">${DEMO.alliances.filter(a=>a.status==='vigente').length}</div><div class="hint">En ejecución</div></div>
+      <div class="stat purple"><div class="label">Programas paraguas</div><div class="value">${DEMO.programs.length}</div><div class="hint">Agrupan proyectos</div></div>
+      <div class="stat money"><div class="label">Presupuesto programas</div><div class="value">${fmtRD(DEMO.programs.reduce((s,p)=>s+(p.budget_rd||0),0))}</div><div class="hint">Suma</div></div>
+    </div>
+
+    <div class="panel">
+      <h3>Alianzas y colaboraciones <small>${DEMO.alliances.length} registros</small></h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Organización A</th><th>Organización B</th><th>Tipo</th><th>Objetivo</th><th>Estado</th><th>Desde</th><th>Acciones</th></tr></thead>
+          <tbody>
+            ${DEMO.alliances.map(a=>`
+              <tr>
+                <td>${orgName(a.org_a)}</td>
+                <td>${a.org_b}</td>
+                <td>${badge(a.type,'blue')}</td>
+                <td>${a.objective}</td>
+                <td>${statusBadge(a.status)}</td>
+                <td>${fmtDate(a.since)}</td>
+                <td><button class="icon-btn" onclick="actaAlianza('${a.id}')">Acta</button></td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Programas paraguas <small>${DEMO.programs.length} registros</small></h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Programa</th><th>Organización</th><th>Descripción</th><th>Presupuesto</th><th>Estado</th><th>Período</th></tr></thead>
+          <tbody>
+            ${DEMO.programs.map(p=>`
+              <tr>
+                <td><div class="primary-cell">${p.name}</div></td>
+                <td>${orgName(p.organization_id)}</td>
+                <td>${p.description}</td>
+                <td class="num">${fmtRD(p.budget_rd)}</td>
+                <td>${statusBadge(p.status)}</td>
+                <td>${p.period}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Tipos de alianza</h3>
+      <div class="specialty-grid">
+        <div class="specialty-card"><h4>Cooperación técnica</h4><p>Asistencia técnica y transferencia de capacidades entre organizaciones.</p><div class="meta">Alianza</div></div>
+        <div class="specialty-card"><h4>Cofinanciamiento</h4><p>Financiamiento conjunto de un proyecto o programa.</p><div class="meta">Alianza</div></div>
+        <div class="specialty-card"><h4>Consorcio para licitación</h4><p>Unión temporal para postular a una convocatoria o licitación.</p><div class="meta">Alianza</div></div>
+        <div class="specialty-card"><h4>Red temática</h4><p>Articulación de organizaciones en torno a un tema común.</p><div class="meta">Alianza</div></div>
+      </div>
+    </div>
+  `;
+}
+
+function openAlianzaModal(){
+  openModal('Registrar alianza', `
+    <div class="form-grid">
+      <div class="field"><label>Organización A *</label><select id="al_a">${DEMO.organizations.filter(o=>o.portal_code==='ASIC-03').map(o=>`<option value="${o.id}">${o.legal_name}</option>`).join('')}</select></div>
+      <div class="field"><label>Organización B / cooperante *</label><input id="al_b" placeholder="BID, AECID, ..."></div>
+      <div class="field"><label>Tipo</label><select id="al_type"><option>cooperación técnica</option><option>cofinanciamiento</option><option>consorcio para licitación</option><option>red temática</option></select></div>
+      <div class="field"><label>Desde</label><input id="al_since" type="date"></div>
+      <div class="field full"><label>Objetivo *</label><textarea id="al_obj" placeholder="Objetivo de la alianza"></textarea></div>
+    </div>
+  `, `
+    <button class="btn light" onclick="closeModal()">Cancelar</button>
+    <button class="btn primary" onclick="guardarAlianza()">Guardar alianza</button>
+  `);
+}
+
+function guardarAlianza(){
+  const b = $('#al_b').value.trim();
+  const obj = $('#al_obj').value.trim();
+  if(!b || !obj){ toast('Complete organización B y objetivo'); return; }
+  DEMO.alliances.push({
+    id: uid('al'), org_a: $('#al_a').value, org_b: b,
+    type: $('#al_type').value, objective: obj,
+    status:'firmada', since: $('#al_since').value || new Date().toISOString()
+  });
+  logAudit('firmar','asic03_alliances', `Alianza con ${b} registrada`);
+  closeModal(); toast('Alianza registrada.'); navigate('area05');
+}
+
+function actaAlianza(id){
+  const a = DEMO.alliances.find(x=>x.id===id);
+  if(!a) return;
+  logAudit('emitir','asic03_alliances', `Acta de alianza ${a.id} emitida`);
+  openModal('Acta de alianza', `
+    <div class="notice ok"><b>Acta oficial ASIC-03</b> — Ficha Única para Documentos</div>
+    <div class="kv"><span>Organización A</span><b>${orgName(a.org_a)}</b></div>
+    <div class="kv"><span>Organización B</span><b>${a.org_b}</b></div>
+    <div class="kv"><span>Tipo</span><b>${a.type}</b></div>
+    <div class="kv"><span>Objetivo</span><b>${a.objective}</b></div>
+    <div class="kv"><span>Estado</span><b>${a.status}</b></div>
+    <div class="kv"><span>Vigencia desde</span><b>${fmtDate(a.since)}</b></div>
+    <div class="kv"><span>Código de verificación</span><b>ASIC03-AL-${a.id.toUpperCase()}</b></div>
+  `, `<button class="btn light" onclick="closeModal()">Cerrar</button>`);
+}
+
+function openProgramaParaguasModal(){
+  openModal('Nuevo programa paraguas', `
+    <div class="form-grid">
+      <div class="field full"><label>Nombre *</label><input id="pg_name" placeholder="Ej. Programa Agua y Vida"></div>
+      <div class="field"><label>Organización *</label><select id="pg_org">${DEMO.organizations.filter(o=>o.portal_code==='ASIC-03').map(o=>`<option value="${o.id}">${o.legal_name}</option>`).join('')}</select></div>
+      <div class="field"><label>Presupuesto (RD$)</label><input id="pg_budget" type="number" placeholder="18000000"></div>
+      <div class="field"><label>Período</label><input id="pg_period" placeholder="2025-2027"></div>
+      <div class="field full"><label>Descripción</label><textarea id="pg_desc" placeholder="Descripción del programa paraguas"></textarea></div>
+    </div>
+  `, `
+    <button class="btn light" onclick="closeModal()">Cancelar</button>
+    <button class="btn primary" onclick="guardarProgramaParaguas()">Guardar programa</button>
+  `);
+}
+
+function guardarProgramaParaguas(){
+  const name = $('#pg_name').value.trim();
+  if(!name){ toast('Indique el nombre del programa'); return; }
+  DEMO.programs.push({
+    id: uid('pg'), name, organization_id: $('#pg_org').value,
+    description: $('#pg_desc').value.trim() || '—',
+    budget_rd: Number($('#pg_budget').value)||0,
+    status:'activo', period: $('#pg_period').value.trim() || '—'
+  });
+  logAudit('crear','asic03_alliances', `Programa paraguas ${name} registrado`);
+  closeModal(); toast('Programa paraguas registrado.'); navigate('area05');
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PÁGINA: ÁREA 06 · SEGUIMIENTO E INFORMES
+   ═══════════════════════════════════════════════════════════════════════ */
+function renderArea06(){
+  const rs = DEMO.project_reports;
+  return `
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Área 06</div>
+        <h1>Seguimiento e informes</h1>
+        <p>Acompañamiento en documentación y reportes de avance técnico y financiero ante donantes, organismos de cooperación y ASICDOM.</p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" onclick="openInformeModal()">＋ Nuevo informe</button>
+        <button class="btn light" onclick="toast('Plantilla de informe descargada (demo).')">▤ Plantilla de informe</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat accent"><div class="label">Informes</div><div class="value">${rs.length}</div><div class="hint">Todos los estados</div></div>
+      <div class="stat blue"><div class="label">Presentados</div><div class="value">${rs.filter(r=>r.status==='presentado').length}</div><div class="hint">En revisión</div></div>
+      <div class="stat money"><div class="label">Aprobados</div><div class="value">${rs.filter(r=>r.status==='aprobado').length}</div><div class="hint">Con sello ASIC-03</div></div>
+      <div class="stat purple"><div class="label">Borradores</div><div class="value">${rs.filter(r=>r.status==='borrador').length}</div><div class="hint">En preparación</div></div>
+    </div>
+
+    <div class="panel">
+      <h3>Informes de seguimiento <small>${rs.length} registros</small></h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Informe</th><th>Proyecto</th><th>Período</th><th>Estado</th><th>Presentado</th><th>Revisor</th><th>Acciones</th></tr></thead>
+          <tbody>
+            ${rs.map(r=>`
+              <tr>
+                <td><div class="primary-cell">${r.type}</div><div class="sub-cell">${r.id.toUpperCase()}</div></td>
+                <td>${projName(r.project_id)}</td>
+                <td>${r.period}</td>
+                <td>${statusBadge(r.status)}</td>
+                <td>${fmtDate(r.submitted_at)}</td>
+                <td>${r.reviewer}</td>
+                <td><div class="row-actions">
+                  <button class="icon-btn" onclick="verInforme('${r.id}')">Ver</button>
+                  <button class="icon-btn" onclick="avanzarInforme('${r.id}')">Avanzar</button>
+                </div></td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Tipos de informe y estados</h3>
+      <div class="grid2">
+        <div>
+          <div class="section-kicker">Tipos</div>
+          <div class="kv"><span>Informe narrativo</span><b>Avance técnico</b></div>
+          <div class="kv"><span>Informe financiero</span><b>Ejecución presupuestaria</b></div>
+          <div class="kv"><span>Matriz de indicadores</span><b>Seguimiento de resultados</b></div>
+          <div class="kv"><span>Informe de beneficiarios</span><b>Población atendida</b></div>
+          <div class="kv"><span>Informe de cierre</span><b>Cierre de proyecto</b></div>
+        </div>
+        <div>
+          <div class="section-kicker">Estados</div>
+          <div class="timeline">
+            <div class="timeline-item"><div class="t">1</div><div class="a">Borrador</div><div class="d">En preparación por la organización.</div></div>
+            <div class="timeline-item"><div class="t">2</div><div class="a">Revisión</div><div class="d">7 días hábiles.</div></div>
+            <div class="timeline-item"><div class="t">3</div><div class="a">Presentado</div><div class="d">Ante donante o ASICDOM.</div></div>
+            <div class="timeline-item"><div class="t">4</div><div class="a">Aprobado</div><div class="d">Con sello y código de verificación.</div></div>
+            <div class="timeline-item"><div class="t">5</div><div class="a">Cerrado</div><div class="d">Fin del ciclo de reporte.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function openInformeModal(){
+  openModal('Nuevo informe de seguimiento', `
+    <div class="form-grid">
+      <div class="field"><label>Proyecto *</label><select id="inf_proj">${DEMO.projects.map(p=>`<option value="${p.id}">${p.title}</option>`).join('')}</select></div>
+      <div class="field"><label>Tipo</label><select id="inf_type"><option>informe narrativo</option><option>informe financiero</option><option>matriz de indicadores</option><option>informe de beneficiarios</option><option>informe de cierre</option></select></div>
+      <div class="field"><label>Período</label><input id="inf_period" placeholder="2025-Q4"></div>
+      <div class="field"><label>Revisor</label><input id="inf_rev" placeholder="Nombre del revisor"></div>
+      <div class="field full"><label>Resumen</label><textarea id="inf_sum" placeholder="Resumen del informe"></textarea></div>
+    </div>
+  `, `
+    <button class="btn light" onclick="closeModal()">Cancelar</button>
+    <button class="btn primary" onclick="guardarInforme()">Guardar informe</button>
+  `);
+}
+
+function guardarInforme(){
+  const pid = $('#inf_proj').value;
+  DEMO.project_reports.push({
+    id: uid('rp'), project_id: pid, type: $('#inf_type').value,
+    period: $('#inf_period').value.trim() || '—',
+    status:'borrador', submitted_at: new Date().toISOString(),
+    reviewer: $('#inf_rev').value.trim() || '—'
+  });
+  logAudit('crear','asic03_reports', `Informe creado — ${projName(pid)}`);
+  closeModal(); toast('Informe guardado como borrador.'); navigate('area06');
+}
+
+function verInforme(id){
+  const r = DEMO.project_reports.find(x=>x.id===id);
+  if(!r) return;
+  openModal('Informe ' + r.id.toUpperCase(), `
+    <div class="kv"><span>Proyecto</span><b>${projName(r.project_id)}</b></div>
+    <div class="kv"><span>Tipo</span><b>${r.type}</b></div>
+    <div class="kv"><span>Período</span><b>${r.period}</b></div>
+    <div class="kv"><span>Estado</span><b>${r.status}</b></div>
+    <div class="kv"><span>Presentado</span><b>${fmtDate(r.submitted_at)}</b></div>
+    <div class="kv"><span>Revisor</span><b>${r.reviewer}</b></div>
+  `, `<button class="btn light" onclick="closeModal()">Cerrar</button>`);
+}
+
+function avanzarInforme(id){
+  const r = DEMO.project_reports.find(x=>x.id===id);
+  if(!r) return;
+  const flow = ['borrador','revisión','presentado','aprobado','cerrado'];
+  const idx = flow.indexOf(r.status);
+  if(idx < 0 || idx >= flow.length-1){ toast('El informe ya está cerrado.'); return; }
+  r.status = flow[idx+1];
+  logAudit('avanzar','asic03_reports', `Informe ${r.id} → ${r.status}`);
+  toast(`Informe avanzado a: ${r.status}`);
+  navigate('area06');
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PÁGINA: TARIFARIO
+   ═══════════════════════════════════════════════════════════════════════ */
+function renderTarifario(){
+  const rows = [
+    ['Registro inicial ONG/fundación', 7500],
+    ['Renovación anual de registro', 3200],
+    ['Registro de programa o iniciativa', 1500],
+    ['Revisión técnica de perfil', 2500],
+    ['Acompañamiento de formulación', 8000],
+    ['Acompañamiento de postulación a fondo', 5000],
+    ['Carta de elegibilidad ASIC-03', 1500],
+    ['Búsqueda y terna de consultores', 3500],
+    ['Preparación de TdR', 6000],
+    ['Registro de alianza', 2000],
+    ['Acta oficial de alianza', 1500],
+    ['Revisión de informe', 3000],
+    ['Emisión con sello y código', 1500],
+    ['Informe de cierre', 4500]
+  ];
+  return `
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Tarifario</div>
+        <h1>Tarifario ASIC-03</h1>
+        <p>Tasas de referencia del portal ASIC-03. Deben validarse contra la Resolución 1(I) 2014 de cuotas y aranceles. Tipo de cambio referencial: RD$ 41.00 / USD.</p>
+      </div>
+    </div>
+    <div class="notice warn"><b>Nota:</b> tarifario referencial. La tasa oficial es la publicada en la Resolución 1(I) 2014 y sus actualizaciones.</div>
+    <div class="panel">
+      <h3>Servicios y tasas <small>${rows.length} conceptos</small></h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Servicio</th><th>Tasa RD$</th><th>Referencial USD</th></tr></thead>
+          <tbody>
+            ${rows.map(([s,v])=>`<tr><td>${s}</td><td class="num">${fmtRD(v)}</td><td class="num">${fmtUSD(v)}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PÁGINA: AUDITORÍA ASIC-03
+   ═══════════════════════════════════════════════════════════════════════ */
+function renderAuditoria(){
+  const rows = DEMO.audit;
+  return `
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Auditoría</div>
+        <h1>Auditoría ASIC-03</h1>
+        <p>Registro cronológico de todas las acciones del portal: registro, proyectos, convocatorias, consultores, alianzas e informes. Cada acción se escribe con entidad específica para trazabilidad.</p>
+      </div>
+      <div class="actions">
+        <button class="btn light" onclick="navigate('auditoria')">↻ Actualizar</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Bitácora <small>${rows.length} eventos</small></h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Fecha</th><th>Actor</th><th>Acción</th><th>Entidad</th><th>Detalle</th></tr></thead>
+          <tbody>
+            ${rows.map(a=>`
+              <tr>
+                <td class="num">${fmtDateTime(a.created_at)}</td>
+                <td>${a.actor}</td>
+                <td>${badge(a.action,'blue')}</td>
+                <td><code>${a.entity}</code></td>
+                <td>${a.detail}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   FILTRO GENÉRICO DE TABLAS
+   ═══════════════════════════════════════════════════════════════════════ */
+function filterTable(tableId, inputId){
+  const q = ($('#'+inputId).value || '').toLowerCase();
+  $$('#'+tableId+' tbody tr').forEach(tr=>{
+    tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════════════════════════════════ */
+navigate('inicio');
+</script>
+</body>
+</html>
