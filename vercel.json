@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/asic-03",
+      "destination": "/asic-03/index.html"
+    },
+    {
+      "source": "/asic-03/",
+      "destination": "/asic-03/index.html"
+    }
+  ]
+}
