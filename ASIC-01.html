@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASICDOM Connect | ASIC-01 · Profesionales y Consultores</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<script src="https://www.paypal.com/sdk/js?client-id=TU_CLIENT_ID&currency=USD"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{asicBlue:'#0B3B8C',asicLight:'#F0F5FF',asicAccent:'#1E88E5',navy:'#071525',teal:'#35d6c4'}}}}
+</script>
+<style>
+  .hidden{display:none!important}
+  .fade{animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .chip{display:inline-flex;align-items:center;gap:.25rem;font-size:.65rem;font-weight:700;padding:.15rem .5rem;border-radius:999px}
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+<!-- HEADER -->
+<header class="bg-white shadow-sm sticky top-0 z-40 border-b">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="text-asicBlue font-extrabold text-xl md:text-2xl flex items-center gap-2 whitespace-nowrap">
+        <i class="fa-solid fa-compass-drafting"></i> ASICDOM <span class="text-asicAccent font-normal">Connect</span>
+      </div>
+      <span class="hidden md:inline bg-blue-100 text-asicBlue text-xs font-bold px-3 py-1 rounded-full">ASIC-01 · Profesionales</span>
+    </div>
+    <div class="flex items-center gap-2 md:gap-4">
+      <button id="notifBtn" class="relative text-gray-500 hover:text-asicBlue" title="Notificaciones">
+        <i class="fa-regular fa-bell text-xl"></i>
+        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full px-1">3</span>
+      </button>
+      <div class="hidden sm:flex items-center gap-2 border-l pl-4">
+        <img src="https://i.pravatar.cc/150?img=11" class="w-9 h-9 rounded-full border-2 border-asicBlue" alt="Perfil">
+        <div class="text-sm leading-tight">
+          <p class="font-bold">Ing. Carlos Méndez</p>
+          <p class="text-xs text-gray-500">Senior · Obras Civiles</p>
+        </div>
+      </div>
+      <button id="logoutBtn" class="flex items-center gap-2 bg-red-50 text-red-600 hover:bg-red-100 border border-red-200 text-xs font-bold px-3 py-2 rounded-lg" title="Cerrar sesión">
+        <i class="fa-solid fa-right-from-bracket"></i> <span class="hidden md:inline">Salir</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-12 gap-6">
+
+  <!-- MENÚ LATERAL -->
+  <aside class="col-span-12 md:col-span-3 space-y-3">
+    <nav class="bg-white rounded-xl shadow-sm p-3 space-y-1" id="menu">
+      <p class="text-[10px] font-bold text-gray-400 uppercase px-3 pt-2">Mi actividad</p>
+      <button data-view="panel" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-chart-pie w-5 text-asicBlue"></i> Mi Panel</button>
+      <button data-view="perfil" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-id-card w-5 text-asicBlue"></i> Mi Perfil y Currículum</button>
+      <button data-view="ruta" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-road w-5 text-asicBlue"></i> Ruta Profesional</button>
+      <button data-view="oportunidades" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-bullseye w-5 text-asicBlue"></i> Licitaciones y Matching</button>
+      <button data-view="freelance" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-laptop-code w-5 text-asicBlue"></i> Bolsa Freelance / Remoto</button>
+      <button data-view="formacion" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-graduation-cap w-5 text-asicBlue"></i> Formación y Certificación</button>
+      <button data-view="equipos" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-users-gear w-5 text-asicBlue"></i> Directivas y Agencias</button>
+      <p class="text-[10px] font-bold text-gray-400 uppercase px-3 pt-3">Trámites institucionales</p>
+      <button data-view="comites" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-paper-plane w-5 text-asicBlue"></i> Solicitudes a Comités</button>
+      <button data-view="pagos" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-credit-card w-5 text-asicBlue"></i> Mis Pagos</button>
+      <button data-view="normativa" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-book w-5 text-asicBlue"></i> Biblioteca Normativa</button>
+    </nav>
+
+    <div class="bg-asicBlue text-white rounded-xl p-4">
+      <h4 class="font-bold text-sm mb-2">Completitud de Perfil</h4>
+      <div class="w-full bg-blue-900 rounded-full h-2 mb-2"><div id="profileBar" class="bg-green-400 h-2 rounded-full transition-all" style="width:55%"></div></div>
+      <p id="profileText" class="text-xs text-blue-200 mb-3">55% · Faltan evidencias y código de colegio.</p>
+      <button onclick="go('perfil')" class="w-full bg-white text-asicBlue font-bold text-xs py-2 rounded-lg">Completar ahora</button>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO -->
+  <main class="col-span-12 md:col-span-9">
+
+    <!-- PANEL -->
+    <section data-view="panel" class="view fade space-y-6">
+      <div class="bg-gradient-to-r from-asicBlue to-asicAccent rounded-xl p-6 text-white flex flex-wrap justify-between items-center gap-4">
+        <div>
+          <h1 class="text-2xl font-bold">¡Bienvenido, Ing. Méndez!</h1>
+          <p class="text-blue-100 text-sm mt-1">4 licitaciones con match · 2 trámites en comités · 6 empleos remotos nuevos.</p>
+        </div>
+        <button onclick="go('oportunidades')" class="bg-white text-asicBlue px-4 py-2 rounded-lg font-bold text-sm">Ver Licitaciones <i class="fa-solid fa-arrow-right ml-1"></i></button>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-asicAccent"><p class="text-xs text-gray-500 font-semibold uppercase">Matching</p><p class="text-2xl font-extrabold text-asicBlue">4</p></div>
+        <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-green-500"><p class="text-xs text-gray-500 font-semibold uppercase">Postulaciones</p><p class="text-2xl font-extrabold">2</p></div>
+        <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-purple-500"><p class="text-xs text-gray-500 font-semibold uppercase">Solicitudes</p><p class="text-2xl font-extrabold">3</p></div>
+        <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-yellow-500"><p class="text-xs text-gray-500 font-semibold uppercase">Nivel</p><p class="text-lg font-extrabold text-asicBlue">Senior</p></div>
+      </div>
+      <div class="bg-white rounded-xl shadow-sm p-5">
+        <h3 class="font-bold text-asicBlue mb-3"><i class="fa-solid fa-road mr-2"></i>Tu Ruta Profesional</h3>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <span class="chip bg-green-100 text-green-700">Profesional ✅</span>
+          <i class="fa-solid fa-chevron-right text-gray-300"></i>
+          <span class="chip bg-blue-100 text-asicBlue">Consultor (en curso)</span>
+          <i class="fa-solid fa-chevron-right text-gray-300"></i>
+          <span class="chip bg-gray-100 text-gray-400">Supervisor</span>
+          <i class="fa-solid fa-chevron-right text-gray-300"></i>
+          <span class="chip bg-gray-100 text-gray-400">Auditor</span>
+        </div>
+        <button onclick="go('ruta')" class="mt-3 text-xs text-asicAccent font-bold">Ver requisitos y avanzar →</button>
+      </div>
+    </section>
+
+    <!-- PERFIL AMPLIADO CON EVIDENCIAS -->
+    <section data-view="perfil" class="view hidden fade space-y-6">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-asicBlue mb-1">Mi Perfil y Currículum</h2>
+        <p class="text-sm text-gray-500 mb-4">Completa tus datos y sube las evidencias que exige el CID y el Comité 28.</p>
+
+        <form id="formPerfil" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div><label class="font-semibold text-gray-600">Nombre completo</label><input class="w-full border rounded-lg p-2 mt-1" value="Ing. Carlos Méndez"></div>
+          <div><label class="font-semibold text-gray-600">Nacionalidad</label>
+            <select class="w-full border rounded-lg p-2 mt-1">
+              <option>Dominicana</option><option>Estadounidense</option><option>Española</option><option>Colombiana</option><option>Otra</option>
+            </select></div>
+          <div><label class="font-semibold text-gray-600">Cédula de identidad</label><input class="w-full border rounded-lg p-2 mt-1" value="001-1234567-8"></div>
+          <div><label class="font-semibold text-gray-600">Pasaporte (si aplica)</label><input class="w-full border rounded-lg p-2 mt-1" placeholder="N.º de pasaporte"></div>
+          <div><label class="font-semibold text-gray-600">Profesión</label><input class="w-full border rounded-lg p-2 mt-1" value="Ingeniero Civil"></div>
+          <div><label class="font-semibold text-gray-600">Código de colegio profesional</label><input class="w-full border rounded-lg p-2 mt-1" placeholder="Ej. CODIA-12345" value="CODIA-88421"></div>
+          <div><label class="font-semibold text-gray-600">Código DU / Exequátur</label><input class="w-full border rounded-lg p-2 mt-1" placeholder="Ej. DU-2020-004512" value="DU-2018-009731"></div>
+          <div><label class="font-semibold text-gray-600">Escalafón</label><select class="w-full border rounded-lg p-2 mt-1"><option>Junior I</option><option>Junior II</option><option>Junior III</option><option>Semi Senior</option><option selected>Senior</option><option>Experto</option><option>Perito</option><option>Pleno</option></select></div>
+          <div><label class="font-semibold text-gray-600">Años de experiencia</label><input type="number" class="w-full border rounded-lg p-2 mt-1" value="14"></div>
+          <div><label class="font-semibold text-gray-600">Código de firma ASIC</label><input class="w-full border rounded-lg p-2 mt-1 bg-gray-100" value="RP-ASIC-00142" readonly></div>
+          <div class="md:col-span-2"><label class="font-semibold text-gray-600">Especialidades (separadas por coma)</label><input class="w-full border rounded-lg p-2 mt-1" value="Estructuras, Geotecnia, Supervisión de Obras"></div>
+          <div class="md:col-span-2"><label class="font-semibold text-gray-600">Resumen profesional</label><textarea class="w-full border rounded-lg p-2 mt-1" rows="3">Ingeniero civil con 14 años en supervisión de obras viales y estructuración de proyectos.</textarea></div>
+          <div class="md:col-span-2"><button type="button" onclick="toast('Perfil guardado (demo)')" class="bg-asicBlue text-white px-5 py-2 rounded-lg font-bold text-sm">Guardar cambios</button></div>
+        </form>
+      </div>
+
+      <!-- EVIDENCIAS DOCUMENTALES -->
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-asicBlue mb-1">Evidencias y Documentos de Soporte</h2>
+        <p class="text-sm text-gray-500 mb-4">Sube los archivos que respaldan tu identidad y habilitación profesional.</p>
+        <div class="grid md:grid-cols-2 gap-3 text-sm" id="evidencias">
+          <!-- Se genera dinámicamente -->
+        </div>
+        <div class="mt-4 bg-asicLight border border-blue-200 rounded-lg p-3 text-xs text-gray-600">
+          <b>Nota:</b> Las evidencias quedan en estado <em>En revisión</em> hasta que el CID o el Comité 28 las validen en el Back Office.
+        </div>
+      </div>
+    </section>
+
+    <!-- RUTA PROFESIONAL -->
+    <section data-view="ruta" class="view hidden fade space-y-6">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-asicBlue mb-2">Ruta Profesional ASICDOM</h2>
+        <p class="text-sm text-gray-500 mb-6">Avanza de Profesional a Consultor, Supervisor y Auditor cumpliendo requisitos verificados por el CID, Comité 28 y CEMID.</p>
+        <div class="space-y-4">
+          <div class="border rounded-lg p-4 flex justify-between items-center">
+            <div><h3 class="font-bold text-asicBlue">1. Profesional</h3><p class="text-xs text-gray-500">Registro, título, cédula, colegiatura.</p></div>
+            <span class="chip bg-green-100 text-green-700">Completado</span>
+          </div>
+          <div class="border-2 border-asicBlue rounded-lg p-4">
+            <div class="flex justify-between items-center mb-2">
+              <div><h3 class="font-bold text-asicBlue">2. Consultor</h3><p class="text-xs text-gray-500">Curso de Licitaciones FIDIC + 2 años de experiencia + licencia vigente.</p></div>
+              <span class="chip bg-blue-100 text-asicBlue">En curso</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2"><div class="bg-asicAccent h-2 rounded-full" style="width:60%"></div></div>
+            <div class="flex gap-2 mt-3">
+              <button onclick="openPayment('Curso Licitaciones FIDIC', 150)" class="bg-asicBlue text-white text-xs font-bold px-3 py-1.5 rounded">Pagar curso (USD 150)</button>
+              <button onclick="go('perfil')" class="border border-asicBlue text-asicBlue text-xs font-bold px-3 py-1.5 rounded">Subir evidencia</button>
+            </div>
+          </div>
+          <div class="border rounded-lg p-4"><div class="flex justify-between items-center"><div><h3 class="font-bold text-gray-500">3. Supervisor</h3><p class="text-xs text-gray-500">Insignia CEMID + 3 proyectos supervisados + examen técnico.</p></div><span class="chip bg-gray-100 text-gray-400">Bloqueado</span></div></div>
+          <div class="border rounded-lg p-4"><div class="flex justify-between items-center"><div><h3 class="font-bold text-gray-500">4. Auditor</h3><p class="text-xs text-gray-500">Certificación EDA + 5 auditorías + aprobación Comité 28.</p></div><span class="chip bg-gray-100 text-gray-400">Bloqueado</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPORTUNIDADES CON FILTROS -->
+    <section data-view="oportunidades" class="view hidden fade space-y-4">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+          <div>
+            <h2 class="text-xl font-bold text-asicBlue">Licitaciones y Matching</h2>
+            <p class="text-xs text-gray-500">Nacionales e internacionales · filtra para encontrar tu oportunidad.</p>
+          </div>
+          <button onclick="openPayment('Tasa de postulación general', 120)" class="bg-asicBlue text-white text-xs font-bold px-3 py-2 rounded-lg">Pagar tasa de postulación</button>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="grid md:grid-cols-5 gap-2 mb-4 text-xs">
+          <input id="fText" oninput="renderOpps()" placeholder="Buscar por título o entidad..." class="md:col-span-2 border rounded-lg p-2">
+          <select id="fScope" onchange="renderOpps()" class="border rounded-lg p-2">
+            <option value="">Todos los ámbitos</option>
+            <option value="Nacional">Nacional</option>
+            <option value="Internacional">Internacional</option>
+          </select>
+          <select id="fType" onchange="renderOpps()" class="border rounded-lg p-2">
+            <option value="">Todos los tipos</option>
+            <option>Licitación</option><option>Concurso</option><option>Consultoría</option><option>Empleo</option>
+          </select>
+          <select id="fSort" onchange="renderOpps()" class="border rounded-lg p-2">
+            <option value="match">Ordenar: Mayor match</option>
+            <option value="deadline">Ordenar: Próximo cierre</option>
+          </select>
+        </div>
+        <div id="oppCount" class="text-xs text-gray-500 mb-2"></div>
+        <div class="space-y-3" id="oppList"></div>
+      </div>
+    </section>
+
+    <!-- BOLSA FREELANCE / REMOTO -->
+    <section data-view="freelance" class="view hidden fade space-y-4">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+          <div>
+            <h2 class="text-xl font-bold text-asicBlue">Bolsa de Trabajos Freelance / Remotos</h2>
+            <p class="text-xs text-gray-500">Proyectos cortos, consultorías remotas y asistencias técnicas internacionales.</p>
+          </div>
+          <button onclick="openPayment('Publicar perfil destacado', 20)" class="bg-asicBlue text-white text-xs font-bold px-3 py-2 rounded-lg">Destacar mi perfil (USD 20)</button>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-2 mb-4 text-xs">
+          <input id="jText" oninput="renderJobs()" placeholder="Buscar por habilidad o proyecto..." class="md:col-span-2 border rounded-lg p-2">
+          <select id="jModality" onchange="renderJobs()" class="border rounded-lg p-2">
+            <option value="">Todas las modalidades</option>
+            <option value="Remoto">Remoto</option>
+            <option value="Híbrido">Híbrido</option>
+            <option value="Presencial">Presencial</option>
+          </select>
+        </div>
+        <div id="jobList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- FORMACIÓN -->
+    <section data-view="formacion" class="view hidden fade">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-asicBlue mb-4">Formación y Certificación</h2>
+        <div class="grid md:grid-cols-2 gap-4" id="courseList"></div>
+      </div>
+    </section>
+
+    <!-- DIRECTIVAS Y AGENCIAS (Equipos multidisciplinarios) -->
+    <section data-view="equipos" class="view hidden fade">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-asicBlue mb-1">Directivas de Comités y Agencias Internacionales</h2>
+        <p class="text-sm text-gray-500 mb-4">Grupos multidisciplinarios oficiales coordinados por cada directiva. Solicita unirte o consultar su mandato.</p>
+        <div class="grid md:grid-cols-2 gap-4" id="teamList"></div>
+      </div>
+    </section>
+
+    <!-- COMITÉS -->
+    <section data-view="comites" class="view hidden fade">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-asicBlue mb-2">Solicitudes a Comités ASICDOM</h2>
+        <p class="text-sm text-gray-500 mb-4">Elige el comité y se desplegará un formulario simplificado.</p>
+        <div class="grid md:grid-cols-2 gap-3 mb-4" id="committeeGrid">
+          <button onclick="selectCommittee('cid')" class="border rounded-lg p-3 text-left hover:border-asicBlue text-sm"><i class="fa-solid fa-id-badge text-purple-600 mr-2"></i> CID — Licencia / Escalafón</button>
+          <button onclick="selectCommittee('eda')" class="border rounded-lg p-3 text-left hover:border-asicBlue text-sm"><i class="fa-solid fa-award text-blue-600 mr-2"></i> EDA — Licencia Comercial</button>
+          <button onclick="selectCommittee('cemid')" class="border rounded-lg p-3 text-left hover:border-asicBlue text-sm"><i class="fa-solid fa-shield-halved text-teal-600 mr-2"></i> CEMID — Insignia Seguro</button>
+          <button onclick="selectCommittee('comite28')" class="border rounded-lg p-3 text-left hover:border-asicBlue text-sm"><i class="fa-solid fa-file-contract text-amber-600 mr-2"></i> Comité 28 — Pliegos / TdR</button>
+          <button onclick="selectCommittee('emprendedor')" class="border rounded-lg p-3 text-left hover:border-asicBlue text-sm"><i class="fa-solid fa-lightbulb text-yellow-600 mr-2"></i> Prot. Emprendedor — Denuncia</button>
+          <button onclick="selectCommittee('tratados')" class="border rounded-lg p-3 text-left hover:border-asicBlue text-sm"><i class="fa-solid fa-globe text-sky-600 mr-2"></i> Tratados MLA — Homologación</button>
+        </div>
+        <form id="committeeForm" class="hidden border rounded-lg p-4 bg-asicLight space-y-3 text-sm">
+          <h3 id="committeeTitle" class="font-bold text-asicBlue"></h3>
+          <div id="committeeFields" class="space-y-3"></div>
+          <button type="button" onclick="submitCommittee()" class="bg-asicBlue text-white px-4 py-2 rounded-lg font-bold text-sm">Enviar solicitud</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAGOS -->
+    <section data-view="pagos" class="view hidden fade">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-asicBlue mb-2">Mis Pagos</h2>
+        <p class="text-sm text-gray-500 mb-4">Pagos procesados vía PayPal a <b>fedorabueno@gmail.com</b>.</p>
+        <div id="paymentList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- NORMATIVA -->
+    <section data-view="normativa" class="view hidden fade">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-asicBlue mb-4">Biblioteca Normativa</h2>
+        <ul class="text-sm space-y-2">
+          <li class="border rounded-lg p-3 flex justify-between"><span>Estatutos Sociales ASICDOM</span><button onclick="toast('Descarga demo')" class="text-asicAccent font-bold">Descargar</button></li>
+          <li class="border rounded-lg p-3 flex justify-between"><span>Directiva 2013/I — Registro obligatorio</span><button onclick="toast('Descarga demo')" class="text-asicAccent font-bold">Descargar</button></li>
+          <li class="border rounded-lg p-3 flex justify-between"><span>Reglamento Técnico de Inspección Estructural</span><button onclick="toast('Descarga demo')" class="text-asicAccent font-bold">Descargar</button></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- MODAL PAGO -->
+<div id="payModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-xl max-w-sm w-full p-6 shadow-xl text-center">
+    <h3 class="font-bold text-asicBlue mb-2">Pago con PayPal</h3>
+    <p id="payDesc" class="text-xs text-gray-500 mb-4"></p>
+    <div id="paypal-button-container"></div>
+    <button onclick="closePay()" class="mt-4 text-xs text-gray-400">Cancelar</button>
+  </div>
+</div>
+
+<!-- ASISTENTE VIRTUAL -->
+<div id="assistantBox" class="hidden fixed bottom-24 right-5 w-80 bg-white rounded-2xl shadow-2xl border z-50 flex flex-col">
+  <div class="bg-asicBlue text-white px-4 py-3 rounded-t-2xl flex justify-between items-center">
+    <div class="flex items-center gap-2 text-sm font-bold"><i class="fa-solid fa-robot"></i> Asistente ASICDOM</div>
+    <button onclick="toggleAssistant()" class="text-white/80 hover:text-white">&times;</button>
+  </div>
+  <div id="chatLog" class="p-3 space-y-2 text-xs h-64 overflow-y-auto bg-gray-50"></div>
+  <div class="p-2 border-t flex gap-2">
+    <input id="chatInput" onkeydown="if(event.key==='Enter')sendChat()" placeholder="Pregunta dónde encontrar algo..." class="flex-1 border rounded-lg px-2 py-1.5 text-xs">
+    <button onclick="sendChat()" class="bg-asicBlue text-white px-3 rounded-lg text-xs"><i class="fa-solid fa-paper-plane"></i></button>
+  </div>
+</div>
+<button id="assistantBtn" onclick="toggleAssistant()" class="fixed bottom-5 right-5 bg-asicBlue text-white w-14 h-14 rounded-full shadow-xl z-50 flex items-center justify-center hover:bg-blue-900" title="Asistente ASICDOM">
+  <i class="fa-solid fa-comments text-xl"></i>
+</button>
+
+<div id="toastRoot" class="fixed bottom-5 left-5 z-50"></div>
+
+<script>
+/* ---------- NAVEGACIÓN ---------- */
+const views=document.querySelectorAll('.view');
+function go(v){
+  views.forEach(s=>s.classList.toggle('hidden',s.dataset.view!==v));
+  document.querySelectorAll('.menu-btn').forEach(b=>{
+    const active=b.dataset.view===v;
+    b.classList.toggle('bg-asicBlue',active);
+    b.classList.toggle('text-white',active);
+    b.classList.toggle('hover:bg-asicLight',!active);
+    b.querySelector('i').classList.toggle('text-white',active);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.menu-btn').forEach(b=>b.onclick=()=>go(b.dataset.view));
+go('panel');
+
+/* ---------- LOGOUT ---------- */
+document.getElementById('logoutBtn').onclick=()=>{
+  if(confirm('¿Deseas cerrar sesión y volver al portal de acceso?')){
+    toast('Sesión cerrada. Redirigiendo a asicdom-acceso...');
+    setTimeout(()=>{ window.location.href='https://asicdom-acceso.vercel.app/'; },800);
+  }
+};
+
+/* ---------- EVIDENCIAS ---------- */
+const EVIDENCIAS=[
+  {id:'ced',label:'Cédula de identidad (frente y reverso)',icon:'fa-id-card',status:'verified'},
+  {id:'pas',label:'Pasaporte (ciudadanos extranjeros)',icon:'fa-passport',status:'pending'},
+  {id:'ciu',label:'Comprobante de ciudadanía / residencia',icon:'fa-flag',status:'pending'},
+  {id:'tit',label:'Título universitario',icon:'fa-graduation-cap',status:'verified'},
+  {id:'du',label:'Código DU / Exequátur',icon:'fa-file-signature',status:'verified'},
+  {id:'col',label:'Certificado de colegio profesional (CODIA)',icon:'fa-user-shield',status:'pending'},
+  {id:'con',label:'Carta de buena conducta',icon:'fa-file-shield',status:'pending'},
+  {id:'cv',label:'Currículum vitae actualizado',icon:'fa-file-lines',status:'verified'}
+];
+document.getElementById('evidencias').innerHTML=EVIDENCIAS.map(e=>`
+  <div class="border rounded-lg p-3 flex justify-between items-center gap-2">
+    <div class="flex items-center gap-2">
+      <i class="fa-solid ${e.icon} text-asicBlue"></i>
+      <div><p class="font-semibold text-xs">${e.label}</p>
+      <span class="chip ${e.status==='verified'?'bg-green-100 text-green-700':'bg-yellow-100 text-yellow-700'}">${e.status==='verified'?'Verificado':'Pendiente'}</span></div>
+    </div>
+    <button onclick="uploadEvidence('${e.label}')" class="bg-asicBlue text-white text-xs font-bold px-3 py-1.5 rounded">Subir</button>
+  </div>`).join('');
+function uploadEvidence(label){
+  toast(`Evidencia "${label}" cargada (demo). Queda en revisión por el comité.`);
+  document.getElementById('profileBar').style.width='80%';
+  document.getElementById('profileText').textContent='80% · Evidencias en revisión por comités.';
+}
+
+/* ---------- OPORTUNIDADES ---------- */
+const OPPORTUNITIES=[
+  {id:'p1',scope:'Nacional',type:'Licitación',match:94,title:'Supervisión técnica Corredor Vial Duarte — Tramo II',entity:'MOPC',deadline:'2025-12-18',budget:'RD$ 184,000,000',pin:25,post:120},
+  {id:'p2',scope:'Nacional',type:'Concurso',match:88,title:'Auditoría estructural de 42 planteles escolares',entity:'MINERD',deadline:'2025-12-05',budget:'RD$ 96,000,000',pin:25,post:120},
+  {id:'p3',scope:'Internacional',type:'Licitación',match:81,title:'Asistencia técnica regional en agua y saneamiento',entity:'BID',deadline:'2025-11-20',budget:'RD$ 210,000,000',pin:50,post:250},
+  {id:'p4',scope:'Nacional',type:'Consultoría',match:76,title:'Estudio de vulnerabilidad costera — Litoral Sur',entity:'Fundación Agua y Vida',deadline:'2025-11-29',budget:'RD$ 34,500,000',pin:25,post:120},
+  {id:'p5',scope:'Internacional',type:'Consultoría',match:72,title:'Evaluación de impacto ambiental — Corredor Bioceánico',entity:'CAF',deadline:'2026-01-15',budget:'USD 480,000',pin:60,post:300},
+  {id:'p6',scope:'Nacional',type:'Empleo',match:85,title:'Especialista en geotecnia — Proyecto Hospitalario',entity:'SNS',deadline:'2025-12-10',budget:'RD$ 8,400,000',pin:0,post:0},
+  {id:'p7',scope:'Internacional',type:'Licitación',match:68,title:'Diseño de planta desalinizadora — Caribe Sur',entity:'Banco Mundial',deadline:'2026-02-01',budget:'USD 1,200,000',pin:80,post:350},
+  {id:'p8',scope:'Nacional',type:'Concurso',match:64,title:'Plan Maestro de Movilidad Urbana — Santiago',entity:'Ayuntamiento Santiago',deadline:'2025-12-22',budget:'RD$ 58,000,000',pin:25,post:120}
+];
+function fmtDate(d){const dt=new Date(d+'T00:00');return dt.toLocaleDateString('es-DO',{day:'2-digit',month:'short',year:'numeric'});}
+function renderOpps(){
+  const q=(document.getElementById('fText').value||'').toLowerCase();
+  const scope=document.getElementById('fScope').value;
+  const type=document.getElementById('fType').value;
+  const sort=document.getElementById('fSort').value;
+  let list=OPPORTUNITIES.filter(o=>
+    (!scope||o.scope===scope)&&
+    (!type||o.type===type)&&
+    (!q||o.title.toLowerCase().includes(q)||o.entity.toLowerCase().includes(q)));
+  list.sort((a,b)=> sort==='match'? b.match-a.match : new Date(a.deadline)-new Date(b.deadline));
+  document.getElementById('oppCount').textContent=`Mostrando ${list.length} de ${OPPORTUNITIES.length} oportunidades`;
+  document.getElementById('oppList').innerHTML=list.length?list.map(o=>`
+    <div class="border rounded-lg p-4 flex flex-col md:flex-row justify-between gap-3">
+      <div>
+        <span class="chip bg-blue-100 text-asicBlue">${o.type}</span>
+        <span class="chip ${o.scope==='Internacional'?'bg-purple-100 text-purple-700':'bg-teal-100 text-teal-700'}">${o.scope}</span>
+        <span class="chip bg-green-100 text-green-800">Match ${o.match}%</span>
+        <h3 class="font-bold mt-1 text-sm">${o.title}</h3>
+        <p class="text-xs text-gray-500">${o.entity} · Cierre ${fmtDate(o.deadline)} · ${o.budget}</p>
+      </div>
+      <div class="flex flex-col gap-2 min-w-[150px]">
+        ${o.post>0?`<button onclick="openPayment('Postulación: ${o.title.replace(/'/g,'')}', ${o.post})" class="bg-asicBlue text-white text-xs font-bold px-3 py-1.5 rounded">Postular (USD ${o.post})</button>`:`<button onclick="toast('Postulación gratuita enviada')" class="bg-green-600 text-white text-xs font-bold px-3 py-1.5 rounded">Postular gratis</button>`}
+        ${o.pin>0?`<button onclick="openPayment('PIN Pliego: ${o.title.replace(/'/g,'')}', ${o.pin})" class="border border-asicBlue text-asicBlue text-xs font-bold px-3 py-1.5 rounded">Comprar PIN (USD ${o.pin})</button>`:''}
+      </div>
+    </div>`).join(''):'<p class="text-sm text-gray-400">No hay oportunidades con esos filtros.</p>';
+}
+renderOpps();
+
+/* ---------- BOLSA FREELANCE ---------- */
+const JOBS=[
+  {id:'j1',title:'Revisión de planos estructurales — Proyecto hotelero',client:'Grupo Turístico Este',modality:'Remoto',rate:'USD 45/h',tags:['Estructuras','AutoCAD']},
+  {id:'j2',title:'Cálculo de presupuesto de obra vial',client:'Consultora Andina',modality:'Remoto',rate:'USD 600 fijo',tags:['Presupuestos','Vial']},
+  {id:'j3',title:'Auditoría ambiental exprés — Planta industrial',client:'Fondo Verde',modality:'Híbrido',rate:'USD 900',tags:['Ambiental','Auditoría']},
+  {id:'j4',title:'Dictado de curso técnico online',client:'ASICDOM Formación',modality:'Remoto',rate:'USD 35/h',tags:['Docencia','Licitaciones']},
+  {id:'j5',title:'Inspección de avance de obra — Zona Norte',client:'Constructora Cibao',modality:'Presencial',rate:'RD$ 6,500/día',tags:['Supervisión','Campo']},
+  {id:'j6',title:'Modelado BIM para hospital regional',client:'Consorcio Salud',modality:'Remoto',rate:'USD 1,200',tags:['BIM','Revit']}
+];
+function renderJobs(){
+  const q=(document.getElementById('jText').value||'').toLowerCase();
+  const mod=document.getElementById('jModality').value;
+  let list=JOBS.filter(j=>
+    (!mod||j.modality===mod)&&
+    (!q||j.title.toLowerCase().includes(q)||j.tags.join(' ').toLowerCase().includes(q)));
+  document.getElementById('jobList').innerHTML=list.length?list.map(j=>`
+    <div class="border rounded-lg p-4 flex flex-col md:flex-row justify-between gap-3">
+      <div>
+        <span class="chip bg-purple-100 text-purple-700">${j.modality}</span>
+        <h3 class="font-bold mt-1 text-sm">${j.title}</h3>
+        <p class="text-xs text-gray-500">${j.client} · ${j.rate}</p>
+        <div class="mt-2 flex gap-1 flex-wrap">${j.tags.map(t=>`<span class="chip bg-gray-100 text-gray-600">${t}</span>`).join('')}</div>
+      </div>
+      <div class="flex items-center"><button onclick="toast('Postulación freelance enviada')" class="bg-asicBlue text-white text-xs font-bold px-3 py-1.5 rounded">Aplicar</button></div>
+    </div>`).join(''):'<p class="text-sm text-gray-400">No hay trabajos con esos filtros.</p>';
+}
+renderJobs();
+
+/* ---------- CURSOS ---------- */
+const COURSES=[
+  {id:'c1',title:'Curso de Licitaciones y Contratación FIDIC',modality:'Híbrido',price:150,target:'Consultor'},
+  {id:'c2',title:'Inspección de Plantel Seguro',modality:'Presencial',price:120,target:'Supervisor'},
+  {id:'c3',title:'Certificación Auditor EDA',modality:'Online',price:200,target:'Auditor'},
+  {id:'c4',title:'Elaboración de Documentos Técnicos',modality:'Online',price:90,target:'Consultor'}
+];
+document.getElementById('courseList').innerHTML=COURSES.map(c=>`
+  <div class="border rounded-lg p-4">
+    <span class="chip bg-purple-100 text-purple-700">${c.target}</span>
+    <h3 class="font-bold mt-2 text-sm">${c.title}</h3>
+    <p class="text-xs text-gray-500 mb-2">${c.modality} · USD ${c.price}</p>
+    <button onclick="openPayment('${c.title}', ${c.price})" class="bg-asicBlue text-white text-xs font-bold px-3 py-1.5 rounded">Inscribirme y pagar</button>
+  </div>`).join('');
+
+/* ---------- DIRECTIVAS Y AGENCIAS ---------- */
+const TEAMS=[
+  {name:'Directiva CID — Consejo Interprofesional',agency:'Nacional',focus:'Licencias, escalafón y padrón profesional',contact:'CID'},
+  {name:'Directiva Comité 28 — Contratos y TdR',agency:'Nacional',focus:'Pliegos, cláusulas FIDIC y revisión contractual',contact:'Comité 28'},
+  {name:'Directiva CEMID — Mitigación de Desastres',agency:'Nacional',focus:'Insignias Seguro y evaluación de vulnerabilidad',contact:'CEMID'},
+  {name:'Directiva EDA — Acreditación',agency:'Nacional',focus:'Licencias comerciales y certificación de calidad',contact:'EDA'},
+  {name:'Misión BID — Agua y Saneamiento',agency:'Internacional',focus:'Asistencia técnica regional, contraparte local',contact:'BID'},
+  {name:'Misión Banco Mundial — Infraestructura',agency:'Internacional',focus:'Licitaciones internacionales y auditorías',contact:'Banco Mundial'},
+  {name:'Misión CAF — Proyectos Bioceánicos',agency:'Internacional',focus:'Impacto ambiental y estudios de factibilidad',contact:'CAF'},
+  {name:'Oficina Tratados MLA — Movilidad',agency:'Internacional',focus:'Homologación de títulos y convenios',contact:'OMCI'}
+];
+document.getElementById('teamList').innerHTML=TEAMS.map(t=>`
+  <div class="border rounded-lg p-4">
+    <div class="flex justify-between items-center mb-2">
+      <span class="chip ${t.agency==='Internacional'?'bg-purple-100 text-purple-700':'bg-blue-100 text-asicBlue'}">${t.agency}</span>
+      <span class="text-xs text-gray-400 font-bold">${t.contact}</span>
+    </div>
+    <h3 class="font-bold text-asicBlue text-sm">${t.name}</h3>
+    <p class="text-xs text-gray-500 mt-1">${t.focus}</p>
+    <button onclick="toast('Solicitud de unión a ${t.name.replace(/'/g,'')} enviada')" class="mt-3 bg-asicBlue text-white text-xs font-bold px-3 py-1.5 rounded">Solicitar unirme</button>
+  </div>`).join('');
+
+/* ---------- COMITÉS ---------- */
+const COMMITTEE_FIELDS={
+  cid:{title:'CID — Licencia de Ejercicio / Escalafón',fields:['Número de cédula','Código de colegio profesional','Título académico','Escalafón solicitado','Años de experiencia']},
+  eda:{title:'EDA — Licencia Comercial / Certificación',fields:['RNC de la empresa','Director técnico','Sector','Tipo de licencia (Inicial/Renovación)']},
+  cemid:{title:'CEMID — Insignia Seguro',fields:['Tipo de insignia (Plantel/Hospital/Playa/Empresa)','Provincia','Nombre de la entidad','Descripción del inmueble']},
+  comite28:{title:'Comité 28 — Revisión de Pliego / TdR',fields:['Proyecto','Entidad convocante','Documento a revisar','Observaciones']},
+  emprendedor:{title:'Protección al Emprendedor — Denuncia',fields:['Proyecto afectado','Descripción de la infracción','Evidencia (enlace)','Denunciado (si aplica)']},
+  tratados:{title:'Tratados MLA — Homologación',fields:['País de origen','Título a homologar','Convenio MLA aplicable','Número de apostilla']}
+};
+function selectCommittee(key){
+  const c=COMMITTEE_FIELDS[key];
+  document.getElementById('committeeTitle').textContent=c.title;
+  document.getElementById('committeeFields').innerHTML=c.fields.map(f=>`
+    <div><label class="block text-xs font-semibold text-gray-600 mb-1">${f}</label>
+    <input class="w-full border rounded-lg p-2" placeholder="${f}"></div>`).join('');
+  document.getElementById('committeeForm').classList.remove('hidden');
+  document.getElementById('committeeForm').dataset.key=key;
+}
+function submitCommittee(){
+  toast('Solicitud enviada al comité (demo). Registrada en Back Office.');
+  document.getElementById('committeeForm').classList.add('hidden');
+}
+
+/* ---------- PAGOS ---------- */
+document.getElementById('paymentList').innerHTML=`
+  <div class="border rounded-lg p-4 flex justify-between items-center text-sm"><span>PIN Pliego — Corredor Vial Duarte</span><span class="font-bold text-green-600">Pagado</span></div>
+  <div class="border rounded-lg p-4 flex justify-between items-center text-sm"><span>Curso Licitaciones FIDIC</span><button onclick="openPayment('Curso Licitaciones FIDIC',150)" class="bg-asicBlue text-white text-xs font-bold px-3 py-1 rounded">Pagar USD 150</button></div>`;
+
+function openPayment(desc,amountUsd){
+  document.getElementById('payDesc').textContent=`${desc} — USD ${amountUsd.toFixed(2)} → fedorabueno@gmail.com`;
+  document.getElementById('payModal').classList.remove('hidden');
+  const container=document.getElementById('paypal-button-container');
+  container.innerHTML='';
+  if(!window.paypal){container.innerHTML='<p class="text-xs text-red-500">PayPal SDK no cargado. Configura TU_CLIENT_ID.</p>';return;}
+  paypal.Buttons({
+    createOrder:(data,actions)=>actions.order.create({purchase_units:[{amount:{value:amountUsd.toFixed(2),currency_code:'USD'},payee:{email_address:'fedorabueno@gmail.com'},description:desc}]}),
+    onApprove:(data,actions)=>actions.order.capture().then(()=>{toast('Pago aprobado ✅');closePay();}),
+    onError:()=>toast('Error en el pago')
+  }).render('#paypal-button-container');
+}
+function closePay(){document.getElementById('payModal').classList.add('hidden')}
+
+/* ---------- ASISTENTE ---------- */
+const KB=[
+  {k:['cedula','cédula','pasaporte','evidencia','documento','subir'],a:'Las evidencias (cédula, pasaporte, título, exequátur, colegiatura, buena conducta) están en <b>Mi Perfil y Currículum → Evidencias y Documentos de Soporte</b>. Ahí puedes subir cada archivo.'},
+  {k:['colegio','codia','colegiatura','código de colegio'],a:'El <b>código de colegio profesional</b> se ingresa en <b>Mi Perfil y Currículum</b>, campo "Código de colegio profesional".'},
+  {k:['exequatur','exequátur','du'],a:'El <b>código DU / Exequátur</b> está en <b>Mi Perfil y Currículum</b>, campo "Código DU / Exequátur".'},
+  {k:['licitacion','licitación','oportunidad','concurso','filtrar','filtro'],a:'Ve a <b>Licitaciones y Matching</b>. Allí puedes filtrar por ámbito (Nacional/Internacional), tipo, texto y ordenar por match o cierre.'},
+  {k:['freelance','remoto','bolsa','trabajo'],a:'Los trabajos freelance/remotos están en <b>Bolsa Freelance / Remoto</b>, con filtros por modalidad y habilidad.'},
+  {k:['equipo','directiva','agencia','comité','comite'],a:'Los grupos de directivas de comités y agencias internacionales están en <b>Directivas y Agencias</b>. Puedes solicitar unirte.'},
+  {k:['pago','paypal','pagar','tasa','pin'],a:'Los pagos se hacen con PayPal a <b>fedorabueno@gmail.com</b>. Usa los botones "Postular" o "Comprar PIN" en Licitaciones, o "Inscribirme" en Formación.'},
+  {k:['ruta','consultor','supervisor','auditor','ascenso'],a:'Tu ruta Profesional → Consultor → Supervisor → Auditor está en <b>Ruta Profesional</b>, con requisitos y progreso.'},
+  {k:['solicitud','comite','comité','tramite','trámite'],a:'Para radicar solicitudes a comités (CID, EDA, CEMID, Comité 28, etc.) ve a <b>Solicitudes a Comités</b>.'},
+  {k:['salir','logout','cerrar'],a:'El botón <b>Salir</b> está arriba a la derecha en el encabezado.'},
+  {k:['normativa','biblioteca','estatuto','directiva'],a:'La <b>Biblioteca Normativa</b> está en el menú lateral izquierdo.'}
+];
+function toggleAssistant(){
+  document.getElementById('assistantBox').classList.toggle('hidden');
+  const log=document.getElementById('chatLog');
+  if(log.children.length===0){addChat('bot','Hola 👋 Soy tu asistente ASICDOM. Pregúntame dónde encontrar documentos, licitaciones, pagos, equipos o tu ruta profesional.');}
+}
+function addChat(who,html){
+  const log=document.getElementById('chatLog');
+  const div=document.createElement('div');
+  div.className=who==='user'?'text-right':'text-left';
+  div.innerHTML=`<span class="inline-block px-3 py-2 rounded-xl ${who==='user'?'bg-asicBlue text-white':'bg-white border text-gray-700'}">${html}</span>`;
+  log.appendChild(div);log.scrollTop=log.scrollHeight;
+}
+function sendChat(){
+  const inp=document.getElementById('chatInput');const q=inp.value.trim();if(!q)return;
+  addChat('user',q);inp.value='';
+  const lower=q.toLowerCase();
+  const hit=KB.find(item=>item.k.some(k=>lower.includes(k)));
+  setTimeout(()=>addChat('bot',hit?hit.a:'No encontré esa respuesta exacta. Prueba con: <b>cédula, colegio, exequátur, licitaciones, freelance, equipos, pagos, ruta, comités, salir</b>.'),300);
+}
+
+/* ---------- TOAST ---------- */
+function toast(msg){
+  const t=document.createElement('div');
+  t.className='bg-asicBlue text-white text-sm px-4 py-2 rounded-lg shadow-lg mb-2 fade max-w-xs';
+  t.innerHTML=msg;
+  document.getElementById('toastRoot').appendChild(t);
+  setTimeout(()=>t.remove(),3800);
+}
+document.getElementById('notifBtn').onclick=()=>toast('3 notificaciones: 2 licitaciones con match y 1 documento pendiente.');
+</script>
+</body>
+</html>

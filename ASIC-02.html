@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASICDOM Connect | ASIC-02 · Instrumental Gubernamental</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<script src="https://www.paypal.com/sdk/js?client-id=TU_CLIENT_ID&currency=USD"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{asicBlue:'#0B3B8C',asicLight:'#F0F5FF',asicAccent:'#1E88E5',navy:'#071525',teal:'#35d6c4'}}}}
+</script>
+<style>
+  .hidden{display:none!important}
+  .fade{animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .chip{display:inline-flex;align-items:center;gap:.25rem;font-size:.65rem;font-weight:700;padding:.15rem .5rem;border-radius:999px}
+  .tab-active{border-bottom:3px solid #0B3B8C;color:#0B3B8C;font-weight:700}
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+<!-- HEADER -->
+<header class="bg-white shadow-sm sticky top-0 z-40 border-b">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="text-asicBlue font-extrabold text-xl md:text-2xl flex items-center gap-2 whitespace-nowrap">
+        <i class="fa-solid fa-compass-drafting"></i> ASICDOM <span class="text-asicAccent font-normal">Connect</span>
+      </div>
+      <span class="hidden md:inline bg-teal-100 text-teal-800 text-xs font-bold px-3 py-1 rounded-full">ASIC-02 · Instrumental Gubernamental</span>
+    </div>
+    <div class="flex items-center gap-2 md:gap-4">
+      <button id="notifBtn" class="relative text-gray-500 hover:text-asicBlue" title="Notificaciones">
+        <i class="fa-regular fa-bell text-xl"></i>
+        <span id="notifCount" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full px-1">0</span>
+      </button>
+      <div class="hidden sm:flex items-center gap-2 border-l pl-4">
+        <img src="https://i.pravatar.cc/150?img=12" class="w-9 h-9 rounded-full border-2 border-asicBlue" alt="Perfil">
+        <div class="text-sm leading-tight">
+          <p class="font-bold">Lic. Ana Torres</p>
+          <p class="text-xs text-gray-500">Directora de Contrataciones · MOPC</p>
+        </div>
+      </div>
+      <button id="logoutBtn" class="flex items-center gap-2 bg-red-50 text-red-600 hover:bg-red-100 border border-red-200 text-xs font-bold px-3 py-2 rounded-lg" title="Cerrar sesión">
+        <i class="fa-solid fa-right-from-bracket"></i> <span class="hidden md:inline">Salir</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-12 gap-6">
+
+  <!-- MENÚ LATERAL -->
+  <aside class="col-span-12 md:col-span-3 space-y-3">
+    <nav class="bg-white rounded-xl shadow-sm p-3 space-y-1" id="menu">
+      <p class="text-[10px] font-bold text-gray-400 uppercase px-3 pt-2">Gestión institucional</p>
+      <button data-view="panel" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-chart-pie w-5 text-asicBlue"></i> Mi Panel</button>
+      <button data-view="institucion" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-building-columns w-5 text-asicBlue"></i> Perfil de la Institución</button>
+      <button data-view="oportunidades" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-bullhorn w-5 text-asicBlue"></i> Publicar Licitaciones</button>
+      <button data-view="postulaciones" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-inbox w-5 text-asicBlue"></i> Postulaciones Recibidas</button>
+      <button data-view="qna" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-circle-question w-5 text-asicBlue"></i> Preguntas Q&A</button>
+      <button data-view="consultores" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-user-tie w-5 text-asicBlue"></i> Buscar Consultores</button>
+      <p class="text-[10px] font-bold text-gray-400 uppercase px-3 pt-3">Servicios ASICDOM</p>
+      <button data-view="comites" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-paper-plane w-5 text-asicBlue"></i> Solicitar a Comités</button>
+      <button data-view="cooperacion" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-globe w-5 text-asicBlue"></i> Cooperación Internacional</button>
+      <button data-view="pagos" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-credit-card w-5 text-asicBlue"></i> Mis Pagos</button>
+      <button data-view="normativa" class="menu-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-left"><i class="fa-solid fa-book w-5 text-asicBlue"></i> Normativa</button>
+    </nav>
+
+    <div class="bg-asicBlue text-white rounded-xl p-4">
+      <h4 class="font-bold text-sm mb-2">Estado de la Institución</h4>
+      <div class="w-full bg-blue-900 rounded-full h-2 mb-2"><div id="profileBar" class="bg-green-400 h-2 rounded-full transition-all" style="width:70%"></div></div>
+      <p id="profileText" class="text-xs text-blue-200 mb-3">70% · Verifica tu RNC y director técnico.</p>
+      <button onclick="go('institucion')" class="w-full bg-white text-asicBlue font-bold text-xs py-2 rounded-lg">Completar ahora</button>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO -->
+  <main class="col-span-12 md:col-span-9">
+
+    <!-- PANEL -->
+    <section data-view="panel" class="view fade space-y-6">
+      <div class="bg-gradient-to-r from-asicBlue to-asicAccent rounded-xl p-6 text-white flex flex-wrap justify-between items-center gap-4">
+        <div>
+          <h1 class="text-2xl font-bold">Panel de Contrataciones — MOPC</h1>
+          <p class="text-blue-100 text-sm mt-1">3 licitaciones activas · 7 postulaciones recibidas · 2 pliegos en revisión Comité 28.</p>
+        </div>
+        <button onclick="go('oportunidades')" class="bg-white text-asicBlue px-4 py-2 rounded-lg font-bold text-sm">Publicar nueva <i class="fa-solid fa-plus ml-1"></i></button>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-asicAccent"><p class="text-xs text-gray-500 font-semibold uppercase">Licitaciones activas</p><p class="text-2xl font-extrabold text-asicBlue">3</p></div>
+        <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-green-500"><p class="text-xs text-gray-500 font-semibold uppercase">Postulaciones</p><p class="text-2xl font-extrabold">7</p></div>
+        <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-purple-500"><p class="text-xs text-gray-500 font-semibold uppercase">Preguntas Q&A</p><p class="text-2xl font-extrabold">4</p></div>
+        <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-yellow-500"><p class="text-xs text-gray-500 font-semibold uppercase">Presupuesto publicado</p><p class="text-lg font-extrabold text-asicBlue">RD$ 360M</p></div>
+      </div>
+      <div class="bg-white rounded-xl shadow-sm p-5">
+        <h3 class="font-bold text-asicBlue mb-3"><i class="fa-solid fa-list-check mr-2"></i>Flujo de contratación pública</h3>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <span class="chip bg-green-100 text-green-700">1. Publicar pliego</span>
+          <i class="fa-solid fa-chevron-right text-gray-300"></i>
+          <span class="chip bg-green-100 text-green-700">2. Revisión Comité 28</span>
+          <i class="fa-solid fa-chevron-right text-gray-300"></i>
+          <span class="chip bg-blue-100 text-asicBlue">3. Recibir postulaciones</span>
+          <i class="fa-solid fa-chevron-right text-gray-300"></i>
+          <span class="chip bg-gray-100 text-gray-400">4. Evaluar y adjudicar</span>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-sm p-5">
+        <h3 class="font-bold text-asicBlue mb-3"><i class="fa-solid fa-bell mr-2"></i>Notificaciones enviadas a otros portales</h3>
+        <div id="notifFeed" class="space-y-2 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- PERFIL INSTITUCIÓN -->
+    <section data-view="institucion" class="view hidden fade space-y-6">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-asicBlue mb-1">Perfil de la Institución</h2>
+        <p class="text-sm text-gray-500 mb-4">Datos que permiten verificar tu entidad y publicar licitaciones.</p>
+        <form class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div><label class="font-semibold text-gray-600">Nombre de la institución</label><input class="w-full border rounded-lg p-2 mt-1" value="Ministerio de Obras Públicas y Comunicaciones (MOPC)"></div>
+          <div><label class="font-semibold text-gray-600">Tipo de entidad</label><select class="w-full border rounded-lg p-2 mt-1"><option>Ministerio</option><option>Ayuntamiento</option><option>Ente descentralizado</option><option>Empresa estatal</option><option>Otro</option></select></div>
+          <div><label class="font-semibold text-gray-600">RNC</label><input class="w-full border rounded-lg p-2 mt-1" value="4-01-50678-9"></div>
+          <div><label class="font-semibold text-gray-600">Director técnico</label><input class="w-full border rounded-lg p-2 mt-1" value="Ing. Rafael Peña"></div>
+          <div><label class="font-semibold text-gray-600">Provincia / Jurisdicción</label><input class="w-full border rounded-lg p-2 mt-1" value="Distrito Nacional"></div>
+          <div><label class="font-semibold text-gray-600">Correo institucional</label><input class="w-full border rounded-lg p-2 mt-1" value="contrataciones@mopc.gob.do"></div>
+          <div><label class="font-semibold text-gray-600">Sitio web</label><input class="w-full border rounded-lg p-2 mt-1" value="https://www.mopc.gob.do"></div>
+          <div><label class="font-semibold text-gray-600">Teléfono</label><input class="w-full border rounded-lg p-2 mt-1" value="809-555-0100"></div>
+          <div class="md:col-span-2"><label class="font-semibold text-gray-600">Descripción institucional</label><textarea class="w-full border rounded-lg p-2 mt-1" rows="3">Entidad rectora de la infraestructura vial y edificaciones públicas de la República Dominicana.</textarea></div>
+          <div class="md:col-span-2"><button type="button" onclick="toast('Perfil institucional guardado')" class="bg-asicBlue text-white px-5 py-2 rounded-lg font-bold text-sm">Guardar cambios</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PUBLICAR LICITACIONES -->
+    <section data-view="oportunidades" class="view hidden fade space-y-4">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+          <div>
+            <h2 class="text-xl font-bold text-asicBlue">Publicar Licitaciones y Consultorías</h2>
+            <p class="text-xs text-gray-500">Crea convocatorias que llegarán a los profesionales de ASIC-01.</p>
+          </div>
+          <button onclick="openForm('newOpp')" class="bg-asicBlue text-white text-xs font-bold px-3 py-2 rounded-lg">+ Nueva licitación</button>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-2 mb-4 text-xs">
+          <input id="oText" oninput="renderOpps()" placeholder="Buscar..." class="md:col-span-2 border rounded-lg p-2">
+          <select id="oStatus" onchange="renderOpps()" class="border rounded-lg p-2">
+            <option value="">Todos los estados</option>
+            <option value="open">Abierta</option>
+            <option value="review">En revisión</option>
+            <option value="closed">Cerrada</option>
+          </select>
+          <select id="oType" onchange="renderOpps()" class="border rounded-lg p-2">
+            <option value="">Todos los tipos</option>
+            <option>Licitación</option><option>Concurso</option><option>Consultoría</option><option>Convocatoria</option>
+          </select>
+        </div>
+        <div id="oppList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- POSTULACIONES RECIBIDAS (lista de licitaciones) -->
+    <section data-view="postulaciones" class="view hidden fade space-y-4">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-asicBlue mb-1">Postulaciones Recibidas</h2>
+        <p class="text-sm text-gray-500 mb-4">Selecciona una licitación para ver sus postulantes, terna y actas.</p>
+        <div id="postOppList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- DETALLE DE LICITACIÓN (pestañas) -->
+    <section data-view="detalle" class="view hidden fade space-y-4">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <button onclick="go('postulaciones')" class="text-xs text-asicAccent font-bold mb-2"><i class="fa-solid fa-arrow-left mr-1"></i> Volver a postulaciones</button>
+        <div id="detalleHeader"></div>
+        <div class="flex gap-4 border-b mt-4 text-sm" id="detalleTabs">
+          <button data-tab="apps" class="tab-btn py-2 px-1 tab-active">Postulaciones</button>
+          <button data-tab="terna" class="tab-btn py-2 px-1 text-gray-500">Terna</button>
+          <button data-tab="qna" class="tab-btn py-2 px-1 text-gray-500">Q&A</button>
+          <button data-tab="actas" class="tab-btn py-2 px-1 text-gray-500">Actas y Auditoría</button>
+        </div>
+        <div id="detalleBody" class="pt-4"></div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS Q&A (bandeja global) -->
+    <section data-view="qna" class="view hidden fade space-y-4">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-asicBlue mb-1">Preguntas Q&A de Participantes</h2>
+        <p class="text-sm text-gray-500 mb-4">Preguntas enviadas desde ASIC-01, ASIC-03, ASIC-04 y ASIC-06. Responde o genera adenda.</p>
+        <div id="qnaGlobal" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- BUSCAR CONSULTORES -->
+    <section data-view="consultores" class="view hidden fade space-y-4">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-asicBlue mb-1">Buscar Consultores y Empresas</h2>
+        <p class="text-sm text-gray-500 mb-4">Consulta el padrón verificado por el CID y la EDA.</p>
+        <div class="grid md:grid-cols-3 gap-2 mb-4 text-xs">
+          <input id="cText" oninput="renderConsultors()" placeholder="Especialidad, nombre..." class="md:col-span-2 border rounded-lg p-2">
+          <select id="cStatus" onchange="renderConsultors()" class="border rounded-lg p-2">
+            <option value="">Todos</option>
+            <option value="verified">Verificados</option>
+            <option value="pending">Pendientes</option>
+          </select>
+        </div>
+        <div id="consultorList" class="grid md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- SOLICITAR A COMITÉS -->
+    <section data-view="comites" class="view hidden fade">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-asicBlue mb-2">Solicitudes a Comités ASICDOM</h2>
+        <p class="text-sm text-gray-500 mb-4">Solicita revisión de pliegos, dictámenes o acompañamiento técnico.</p>
+        <div class="grid md:grid-cols-2 gap-3 mb-4">
+          <button onclick="selectCommittee('comite28')" class="border rounded-lg p-3 text-left hover:border-asicBlue text-sm"><i class="fa-solid fa-file-contract text-amber-600 mr-2"></i> Comité 28 — Revisión de Pliegos / TdR</button>
+          <button onclick="selectCommittee('cemid')" class="border rounded-lg p-3 text-left hover:border-asicBlue text-sm"><i class="fa-solid fa-shield-halved text-teal-600 mr-2"></i> CEMID — Inspección y vulnerabilidad</button>
+          <button onclick="selectCommittee('eda')" class="border rounded-lg p-3 text-left hover:border-asicBlue text-sm"><i class="fa-solid fa-award text-blue-600 mr-2"></i> EDA — Acreditación de empresas</button>
+          <button onclick="selectCommittee('cid')" class="border rounded-lg p-3 text-left hover:border-asicBlue text-sm"><i class="fa-solid fa-id-badge text-purple-600 mr-2"></i> CID — Verificación de consultores</button>
+        </div>
+        <form id="committeeForm" class="hidden border rounded-lg p-4 bg-asicLight space-y-3 text-sm">
+          <h3 id="committeeTitle" class="font-bold text-asicBlue"></h3>
+          <div id="committeeFields" class="space-y-3"></div>
+          <button type="button" onclick="submitCommittee()" class="bg-asicBlue text-white px-4 py-2 rounded-lg font-bold text-sm">Enviar solicitud</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- COOPERACIÓN -->
+    <section data-view="cooperacion" class="view hidden fade">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-asicBlue mb-1">Cooperación Internacional</h2>
+        <p class="text-sm text-gray-500 mb-4">Vincula tus proyectos con misiones BID, Banco Mundial, CAF y tratados MLA.</p>
+        <div class="grid md:grid-cols-2 gap-4" id="coopList"></div>
+      </div>
+    </section>
+
+    <!-- PAGOS -->
+    <section data-view="pagos" class="view hidden fade">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-asicBlue mb-2">Mis Pagos</h2>
+        <p class="text-sm text-gray-500 mb-4">Pagos de tasas y derechos vía PayPal a <b>fedorabueno@gmail.com</b>.</p>
+        <div id="paymentList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- NORMATIVA -->
+    <section data-view="normativa" class="view hidden fade">
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold text-asicBlue mb-4">Biblioteca Normativa</h2>
+        <ul class="text-sm space-y-2">
+          <li class="border rounded-lg p-3 flex justify-between"><span>Ley de Contrataciones Públicas</span><button onclick="toast('Descarga demo')" class="text-asicAccent font-bold">Descargar</button></li>
+          <li class="border rounded-lg p-3 flex justify-between"><span>Directiva ASICDOM 2013/I — Registro</span><button onclick="toast('Descarga demo')" class="text-asicAccent font-bold">Descargar</button></li>
+          <li class="border rounded-lg p-3 flex justify-between"><span>Modelos FIDIC y cláusulas obligatorias</span><button onclick="toast('Descarga demo')" class="text-asicAccent font-bold">Descargar</button></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- MODAL FORMULARIO GENÉRICO -->
+<div id="modalRoot" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+  <div id="modalCard" class="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl">
+    <div class="flex justify-between items-center mb-3"><h3 id="modalTitle" class="font-bold text-asicBlue"></h3><button onclick="closeModal()" class="text-gray-400 text-xl">&times;</button></div>
+    <div id="modalBody" class="text-sm text-gray-600"></div>
+  </div>
+</div>
+
+<!-- MODAL PAGO -->
+<div id="payModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-xl max-w-sm w-full p-6 shadow-xl text-center">
+    <h3 class="font-bold text-asicBlue mb-2">Pago con PayPal</h3>
+    <p id="payDesc" class="text-xs text-gray-500 mb-4"></p>
+    <div id="paypal-button-container"></div>
+    <button onclick="closePay()" class="mt-4 text-xs text-gray-400">Cancelar</button>
+  </div>
+</div>
+
+<!-- ASISTENTE -->
+<div id="assistantBox" class="hidden fixed bottom-24 right-5 w-80 bg-white rounded-2xl shadow-2xl border z-50 flex flex-col">
+  <div class="bg-asicBlue text-white px-4 py-3 rounded-t-2xl flex justify-between items-center">
+    <div class="flex items-center gap-2 text-sm font-bold"><i class="fa-solid fa-robot"></i> Asistente ASIC-02</div>
+    <button onclick="toggleAssistant()" class="text-white/80 hover:text-white">&times;</button>
+  </div>
+  <div id="chatLog" class="p-3 space-y-2 text-xs h-64 overflow-y-auto bg-gray-50"></div>
+  <div class="p-2 border-t flex gap-2">
+    <input id="chatInput" onkeydown="if(event.key==='Enter')sendChat()" placeholder="Pregunta cómo publicar o evaluar..." class="flex-1 border rounded-lg px-2 py-1.5 text-xs">
+    <button onclick="sendChat()" class="bg-asicBlue text-white px-3 rounded-lg text-xs"><i class="fa-solid fa-paper-plane"></i></button>
+  </div>
+</div>
+<button id="assistantBtn" onclick="toggleAssistant()" class="fixed bottom-5 right-5 bg-asicBlue text-white w-14 h-14 rounded-full shadow-xl z-50 flex items-center justify-center hover:bg-blue-900"><i class="fa-solid fa-comments text-xl"></i></button>
+
+<div id="toastRoot" class="fixed bottom-5 left-5 z-50"></div>
+
+<script>
+/* ---------- NAVEGACIÓN ---------- */
+const views=document.querySelectorAll('.view');
+function go(v){
+  views.forEach(s=>s.classList.toggle('hidden',s.dataset.view!==v));
+  document.querySelectorAll('.menu-btn').forEach(b=>{
+    const active=b.dataset.view===v;
+    b.classList.toggle('bg-asicBlue',active);
+    b.classList.toggle('text-white',active);
+    b.classList.toggle('hover:bg-asicLight',!active);
+    b.querySelector('i').classList.toggle('text-white',active);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.menu-btn').forEach(b=>b.onclick=()=>go(b.dataset.view));
+go('panel');
+
+/* ---------- LOGOUT ---------- */
+document.getElementById('logoutBtn').onclick=()=>{
+  if(confirm('¿Cerrar sesión?')){
+    toast('Sesión cerrada. Redirigiendo...');
+    setTimeout(()=>{ window.location.href='https://asicdom-backoffice.vercel.app/'; },800);
+  }
+};
+
+/* ---------- DATA DEMO ---------- */
+const OPPORTUNITIES=[
+  {id:'o1',type:'Licitación',title:'Supervisión técnica Corredor Vial Duarte — Tramo II',entity:'MOPC',status:'open',deadline:'2025-12-18',budget:'RD$ 184,000,000',apps:3},
+  {id:'o2',type:'Concurso',title:'Auditoría estructural de 42 planteles escolares',entity:'MINERD',status:'review',deadline:'2025-12-05',budget:'RD$ 96,000,000',apps:2},
+  {id:'o3',type:'Consultoría',title:'Estudio de vulnerabilidad costera — Litoral Sur',entity:'Fundación Agua y Vida',status:'open',deadline:'2025-11-29',budget:'RD$ 34,500,000',apps:1},
+  {id:'o4',type:'Licitación',title:'Asistencia técnica regional en agua y saneamiento',entity:'BID',status:'closed',deadline:'2025-11-20',budget:'RD$ 210,000,000',apps:0}
+];
+const APPLICATIONS=[
+  {id:'a1',oppId:'o1',name:'Ing. Rafael Peña',type:'Profesional',hab:'green',tech:88,econ:'RD$ 181,500,000',status:'under_review',docs:['Propuesta técnica.pdf','CV.pdf']},
+  {id:'a2',oppId:'o1',name:'Ing. Ana Lora',type:'Profesional',hab:'yellow',tech:74,econ:'RD$ 169,900,000',status:'clarification',docs:['Propuesta técnica.pdf']},
+  {id:'a3',oppId:'o2',name:'Arq. Luis Batista',type:'Profesional',hab:'red',tech:0,econ:'RD$ 91,200,000',status:'submitted',docs:['Propuesta técnica.pdf']},
+  {id:'a4',oppId:'o2',name:'Ing. Rafael Peña',type:'Profesional',hab:'green',tech:93,econ:'RD$ 94,800,000',status:'accepted',docs:['Propuesta técnica.pdf','CV.pdf','Anexos.zip']},
+  {id:'a5',oppId:'o3',name:'Lic. Pedro Gómez',type:'Profesional',hab:'green',tech:0,econ:'RD$ 33,900,000',status:'submitted',docs:['Propuesta técnica.pdf']},
+  {id:'a6',oppId:'o1',name:'Consorcio Vial Caribe',type:'Consorcio',hab:'green',tech:85,econ:'RD$ 179,000,000',status:'under_review',docs:['Propuesta técnica.pdf','Constitución consorcio.pdf']},
+  {id:'a7',oppId:'o2',name:'Proyectos Cibao SA',type:'Empresa',hab:'yellow',tech:70,econ:'RD$ 89,500,000',status:'submitted',docs:['Propuesta técnica.pdf']}
+];
+const QNA=[
+  {id:'q1',oppId:'o1',asker:'Ing. Rafael Peña',portal:'ASIC-01',question:'¿Se aceptan consorcios con empresas extranjeras?',asked:'2025-11-10',status:'pending',answer:'',addendum:false},
+  {id:'q2',oppId:'o1',asker:'Consorcio Vial Caribe',portal:'ASIC-04',question:'¿El presupuesto base incluye ITBIS?',asked:'2025-11-11',status:'pending',answer:'',addendum:false},
+  {id:'q3',oppId:'o2',asker:'Arq. Luis Batista',portal:'ASIC-01',question:'¿Cuál es el plazo mínimo de experiencia para el supervisor?',asked:'2025-11-08',status:'answered',answer:'Mínimo 5 años en supervisión de planteles escolares.',addendum:true},
+  {id:'q4',oppId:'o3',asker:'Lic. Pedro Gómez',portal:'ASIC-03',question:'¿Se requiere estudio batimétrico previo?',asked:'2025-11-05',status:'pending',answer:'',addendum:false}
+];
+const NOTIFICATIONS=[
+  {id:'n1',portal:'ASIC-01',type:'new_tender',title:'Nueva licitación: Corredor Vial Duarte II',body:'Publicada por MOPC · Cierre 18 Dic 2025',created:'2025-11-04'},
+  {id:'n2',portal:'ASIC-04',type:'qa_answered',title:'Respuesta Q&A: Auditoría estructural',body:'Comité técnico respondió tu pregunta.',created:'2025-11-09'}
+];
+const CONSULTORS=[
+  {id:'c1',name:'Ing. Rafael Peña',prof:'Ingeniero Civil',esp:'Estructuras, Geotecnia',status:'verified',exp:14},
+  {id:'c2',name:'Arq. Luis Batista',prof:'Arquitecto',esp:'Diseño arquitectónico',status:'pending',exp:7},
+  {id:'c3',name:'Ing. Ana Lora',prof:'Ingeniera Estructural',esp:'Sismorresistencia',status:'verified',exp:19},
+  {id:'c4',name:'Lic. Pedro Gómez',prof:'Ingeniero de Suelos',esp:'Ensayos de suelos',status:'verified',exp:24},
+  {id:'c5',name:'Ing. Manuel A. Reyes',prof:'Ingeniero Vial',esp:'Pavimentos',status:'verified',exp:22},
+  {id:'c6',name:'Consorcio Vial Caribe',prof:'Empresa consultora',esp:'Infraestructura vial',status:'verified',exp:0}
+];
+const COOP=[
+  {name:'BID — Agua y Saneamiento',focus:'Asistencia técnica regional con contraparte local.',contact:'BID'},
+  {name:'Banco Mundial — Infraestructura',focus:'Licitaciones internacionales y auditorías.',contact:'BM'},
+  {name:'CAF — Proyectos Bioceánicos',focus:'Impacto ambiental y factibilidad.',contact:'CAF'},
+  {name:'OMCI — Tratados MLA',focus:'Homologación de títulos y movilidad.',contact:'OMCI'}
+];
+
+/* ---------- HELPERS ---------- */
+function fmtDate(d){return new Date(d+'T00:00').toLocaleDateString('es-DO',{day:'2-digit',month:'short',year:'numeric'});}
+function habChip(h){return h==='green'?'<span class="chip bg-green-100 text-green-700">● Habilitado</span>':h==='yellow'?'<span class="chip bg-yellow-100 text-yellow-700">● En revisión</span>':'<span class="chip bg-red-100 text-red-700">● Bloqueado</span>';}
+function statusChip(s){const map={submitted:'bg-gray-100 text-gray-500',under_review:'bg-blue-100 text-asicBlue',clarification:'bg-yellow-100 text-yellow-700',accepted:'bg-green-100 text-green-700',rejected:'bg-red-100 text-red-700',awarded:'bg-green-200 text-green-800'};return `<span class="chip ${map[s]||'bg-gray-100'}">${s.replace('_',' ')}</span>`;}
+function pushNotification(portal,type,title,body){
+  NOTIFICATIONS.unshift({id:'n'+Date.now(),portal,type,title,body,created:new Date().toISOString().slice(0,10)});
+  renderNotifFeed();updateNotifCount();
+  // TODO Supabase: insert into notifications (recipient_portal, type, title, body)
+  toast(`Notificación enviada a ${portal}: ${title}`);
+}
+function updateNotifCount(){document.getElementById('notifCount').textContent=NOTIFICATIONS.length;}
+function renderNotifFeed(){
+  const el=document.getElementById('notifFeed');if(!el)return;
+  el.innerHTML=NOTIFICATIONS.slice(0,5).map(n=>`
+    <div class="border rounded-lg p-2 flex justify-between items-center">
+      <div><span class="chip bg-blue-100 text-asicBlue">${n.portal}</span> <b>${n.title}</b><p class="text-gray-500">${n.body}</p></div>
+      <span class="text-gray-400">${n.created}</span>
+    </div>`).join('');
+}
+renderNotifFeed();updateNotifCount();
+
+/* ---------- PUBLICAR LICITACIONES ---------- */
+function renderOpps(){
+  const q=(document.getElementById('oText').value||'').toLowerCase();
+  const st=document.getElementById('oStatus').value;
+  const ty=document.getElementById('oType').value;
+  let list=OPPORTUNITIES.filter(o=>(!st||o.status===st)&&(!ty||o.type===ty)&&(!q||o.title.toLowerCase().includes(q)||o.entity.toLowerCase().includes(q)));
+  document.getElementById('oppList').innerHTML=list.length?list.map(o=>`
+    <div class="border rounded-lg p-4 flex flex-col md:flex-row justify-between gap-3">
+      <div>
+        <span class="chip bg-blue-100 text-asicBlue">${o.type}</span>
+        <span class="chip ${o.status==='open'?'bg-green-100 text-green-700':o.status==='review'?'bg-yellow-100 text-yellow-700':'bg-gray-100 text-gray-500'}">${o.status==='open'?'Abierta':o.status==='review'?'En revisión':'Cerrada'}</span>
+        <h3 class="font-bold mt-1 text-sm">${o.title}</h3>
+        <p class="text-xs text-gray-500">${o.entity} · Cierre ${fmtDate(o.deadline)} · ${o.budget} · ${o.apps} postulaciones</p>
+      </div>
+      <div class="flex flex-col gap-2 min-w-[150px]">
+        <button onclick="openDetalle('${o.id}')" class="bg-asicBlue text-white text-xs font-bold px-3 py-1.5 rounded">Ver postulaciones</button>
+        <button onclick="openPayment('Tasa de publicación de pliego', 50)" class="border border-asicBlue text-asicBlue text-xs font-bold px-3 py-1.5 rounded">Pagar tasa (USD 50)</button>
+      </div>
+    </div>`).join(''):'<p class="text-sm text-gray-400">Sin resultados.</p>';
+}
+renderOpps();
+
+/* ---------- POSTULACIONES (lista) ---------- */
+function renderPostOpps(){
+  document.getElementById('postOppList').innerHTML=OPPORTUNITIES.filter(o=>APPLICATIONS.some(a=>a.oppId===o.id)).map(o=>{
+    const count=APPLICATIONS.filter(a=>a.oppId===o.id).length;
+    return `<div class="border rounded-lg p-4 flex justify-between items-center">
+      <div><h3 class="font-bold text-sm">${o.title}</h3><p class="text-xs text-gray-500">${o.entity} · ${count} postulaciones</p></div>
+      <button onclick="openDetalle('${o.id}')" class="bg-asicBlue text-white text-xs font-bold px-3 py-1.5 rounded">Ver postulaciones</button>
+    </div>`;}).join('')||'<p class="text-sm text-gray-400">No hay postulaciones aún.</p>';
+}
+renderPostOpps();
+
+/* ---------- DETALLE DE LICITACIÓN ---------- */
+let currentOpp=null,currentTab='apps';
+function openDetalle(oppId){
+  currentOpp=OPPORTUNITIES.find(o=>o.id===oppId);
+  go('detalle');
+  document.getElementById('detalleHeader').innerHTML=`
+    <h2 class="text-xl font-bold text-asicBlue">${currentOpp.title}</h2>
+    <p class="text-xs text-gray-500">${currentOpp.entity} · ${currentOpp.type} · Cierre ${fmtDate(currentOpp.deadline)} · ${currentOpp.budget}</p>`;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>{currentTab=b.dataset.tab;document.querySelectorAll('.tab-btn').forEach(x=>{x.classList.remove('tab-active');x.classList.add('text-gray-500');});b.classList.add('tab-active');b.classList.remove('text-gray-500');renderDetalleBody();});
+  renderDetalleBody();
+}
+function renderDetalleBody(){
+  const body=document.getElementById('detalleBody');
+  if(currentTab==='apps'){
+    const apps=APPLICATIONS.filter(a=>a.oppId===currentOpp.id);
+    body.innerHTML=apps.length?`<div class="overflow-auto"><table class="w-full text-xs"><thead class="bg-gray-50 text-gray-500 uppercase"><tr><th class="text-left p-2">Postulante</th><th class="p-2">Habilitación</th><th class="p-2">Técnica</th><th class="p-2">Económica</th><th class="p-2">Estado</th><th class="p-2">Acciones</th></tr></thead><tbody>${apps.map(a=>`<tr class="border-b"><td class="p-2 font-semibold">${a.name}<p class="text-gray-400">${a.type}</p></td><td class="p-2">${habChip(a.hab)}</td><td class="p-2">${a.tech||'—'}</td><td class="p-2">${a.econ}</td><td class="p-2">${statusChip(a.status)}</td><td class="p-2 flex gap-1"><button onclick="openEval('${a.id}')" class="text-asicAccent font-bold">Evaluar</button><button onclick="solicitarClarificacion('${a.id}')" class="text-yellow-600 font-bold">Clarificar</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="text-sm text-gray-400">Sin postulaciones.</p>';
+  } else if(currentTab==='terna'){
+    const apps=APPLICATIONS.filter(a=>a.oppId===currentOpp.id).sort((a,b)=>b.tech-a.tech);
+    body.innerHTML=apps.length?apps.map((a,i)=>`<div class="border rounded-lg p-3 flex justify-between items-center mb-2"><div><span class="chip bg-blue-100 text-asicBlue">#${i+1}</span> <b>${a.name}</b> <span class="text-xs text-gray-500">Técnica ${a.tech||'—'} · ${a.econ}</span></div><button onclick="adjudicar('${a.id}')" class="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded">Adjudicar</button></div>`).join(''):'<p class="text-sm text-gray-400">Sin postulantes para terna.</p>';
+  } else if(currentTab==='qna'){
+    const qs=QNA.filter(q=>q.oppId===currentOpp.id);
+    body.innerHTML=qs.length?qs.map(q=>renderQnaCard(q)).join(''):'<p class="text-sm text-gray-400">Sin preguntas.</p>';
+  } else if(currentTab==='actas'){
+    body.innerHTML=`<ul class="text-xs space-y-2"><li class="border rounded p-2">Acta de apertura — ${currentOpp.id}</li><li class="border rounded p-2">Acta de evaluación técnica — ${currentOpp.id}</li><li class="border rounded p-2">Bitácora de auditoría — ${currentOpp.id}</li></ul>`;
+  }
+}
+function renderQnaCard(q){
+  return `<div class="border rounded-lg p-3 text-xs mb-2">
+    <div class="flex justify-between items-center mb-1"><span class="chip bg-blue-100 text-asicBlue">${q.portal}</span><span class="text-gray-400">${q.asked}</span></div>
+    <p class="font-semibold">${q.asker}</p>
+    <p class="text-gray-600 mb-2">${q.question}</p>
+    ${q.status==='answered'?`<p class="bg-green-50 border border-green-200 rounded p-2"><b>Respuesta:</b> ${q.answer} ${q.addendum?'<span class="chip bg-purple-100 text-purple-700">Adenda generada</span>':''}</p>`:`<div class="flex gap-2"><input id="ans_${q.id}" placeholder="Escribe la respuesta..." class="flex-1 border rounded p-1.5"><label class="flex items-center gap-1"><input type="checkbox" id="add_${q.id}"> Adenda</label><button onclick="responderQna('${q.id}')" class="bg-asicBlue text-white px-3 py-1 rounded font-bold">Responder</button></div>`}
+  </div>`;
+}
+function responderQna(qid){
+  const q=QNA.find(x=>x.id===qid);if(!q)return;
+  const ans=document.getElementById('ans_'+qid).value.trim();if(!ans){toast('Escribe una respuesta');return;}
+  const add=document.getElementById('add_'+qid).checked;
+  q.answer=ans;q.status='answered';q.addendum=add;
+  if(add){
+    const d=DOSSIERS.find(d=>d.oppId===q.oppId);
+    if(d)d.version++;
+    pushNotification('ASIC-01',"addendum",`Enmienda publicada: ${currentOpp.title}`,'Se versionó el pliego por respuesta Q&A.');
+    pushNotification('ASIC-03',"addendum",`Enmienda publicada: ${currentOpp.title}`,'Se versionó el pliego por respuesta Q&A.');
+  }
+  pushNotification(q.portal,'qa_answered',`Respuesta a tu pregunta: ${currentOpp.title}`,ans);
+  renderDetalleBody();renderQnaGlobal();
+  toast('Respuesta publicada y notificada.');
+}
+function solicitarClarificacion(aid){
+  const a=APPLICATIONS.find(x=>x.id===aid);if(!a)return;
+  a.status='clarification';
+  pushNotification('ASIC-01','status_change',`Clarificación solicitada: ${currentOpp.title}`,'Debes subsanar documentación.');
+  renderDetalleBody();toast('Clarificación solicitada al postulante.');
+}
+function adjudicar(aid){
+  const a=APPLICATIONS.find(x=>x.id===aid);if(!a)return;
+  if(a.hab==='red'){toast('No se puede adjudicar: postulante bloqueado por habilitación.');return;}
+  a.status='awarded';
+  pushNotification('ASIC-01','awarded',`Adjudicación: ${currentOpp.title}`,`${a.name} fue adjudicado.`);
+  pushNotification('ASIC-03','status_change',`Resultado de licitación: ${currentOpp.title}`,'Consulta el acta de adjudicación.');
+  renderDetalleBody();toast('Adjudicación registrada y notificada.');
+}
+function openEval(aid){
+  const a=APPLICATIONS.find(x=>x.id===aid);if(!a)return;
+  document.getElementById('modalTitle').textContent='Evaluación técnica — '+a.name;
+  document.getElementById('modalBody').innerHTML=`<div class="space-y-2 text-xs"><label>Puntaje técnico (0–100)</label><input id="evalScore" type="number" min="0" max="100" value="${a.tech||''}" class="w-full border rounded p-2"><label>Comentarios</label><textarea id="evalComment" class="w-full border rounded p-2" rows="2"></textarea><button onclick="saveEval('${aid}')" class="bg-asicBlue text-white px-4 py-2 rounded font-bold">Guardar evaluación</button></div>`;
+  document.getElementById('modalRoot').classList.remove('hidden');
+}
+function saveEval(aid){
+  const a=APPLICATIONS.find(x=>x.id===aid);if(!a)return;
+  a.tech=parseInt(document.getElementById('evalScore').value||'0',10);
+  a.status='under_review';
+  closeModal();renderDetalleBody();toast('Evaluación guardada.');
+}
+
+/* ---------- Q&A GLOBAL ---------- */
+function renderQnaGlobal(){
+  const el=document.getElementById('qnaGlobal');if(!el)return;
+  el.innerHTML=QNA.length?QNA.map(q=>{const opp=OPPORTUNITIES.find(o=>o.id===q.oppId);return `<div class="border rounded-lg p-3 text-xs"><div class="flex justify-between"><b>${opp?opp.title:''}</b><span class="chip bg-blue-100 text-asicBlue">${q.portal}</span></div>${renderQnaCard(q)}</div>`;}).join(''):'<p class="text-sm text-gray-400">Sin preguntas.</p>';
+}
+renderQnaGlobal();
+
+/* ---------- MODAL NUEVA LICITACIÓN ---------- */
+function openForm(type){
+  if(type==='newOpp'){
+    document.getElementById('modalTitle').textContent='Nueva Licitación';
+    document.getElementById('modalBody').innerHTML=`
+      <div class="space-y-2 text-xs">
+        <input id="newTitle" class="w-full border rounded p-2" placeholder="Título de la licitación">
+        <select id="newType" class="w-full border rounded p-2"><option>Licitación</option><option>Concurso</option><option>Consultoría</option><option>Convocatoria</option></select>
+        <input id="newEntity" class="w-full border rounded p-2" placeholder="Entidad convocante" value="MOPC">
+        <input id="newBudget" class="w-full border rounded p-2" placeholder="Presupuesto (RD$)">
+        <input id="newDeadline" type="date" class="w-full border rounded p-2">
+        <textarea id="newDesc" class="w-full border rounded p-2" placeholder="Descripción / TdR"></textarea>
+        <button onclick="saveNewOpp()" class="bg-asicBlue text-white px-4 py-2 rounded font-bold">Publicar</button>
+      </div>`;
+    document.getElementById('modalRoot').classList.remove('hidden');
+  }
+}
+function saveNewOpp(){
+  const title=document.getElementById('newTitle').value.trim();if(!title){toast('Falta el título');return;}
+  const opp={id:'o'+Date.now(),type:document.getElementById('newType').value,title,entity:document.getElementById('newEntity').value||'MOPC',status:'open',deadline:document.getElementById('newDeadline').value||'2026-01-01',budget:document.getElementById('newBudget').value||'RD$ 0',apps:0};
+  OPPORTUNITIES.unshift(opp);
+  pushNotification('ASIC-01','new_tender',`Nueva licitación: ${title}`,`Publicada por ${opp.entity}`);
+  pushNotification('ASIC-04','new_tender',`Nueva licitación: ${title}`,`Publicada por ${opp.entity}`);
+  closeModal();renderOpps();renderPostOpps();toast('Licitación publicada y notificada.');
+}
+function closeModal(){document.getElementById('modalRoot').classList.add('hidden')}
+
+/* ---------- CONSULTORES ---------- */
+function renderConsultors(){
+  const q=(document.getElementById('cText').value||'').toLowerCase();
+  const st=document.getElementById('cStatus').value;
+  let list=CONSULTORS.filter(c=>(!st||c.status===st)&&(!q||c.name.toLowerCase().includes(q)||c.esp.toLowerCase().includes(q)));
+  document.getElementById('consultorList').innerHTML=list.length?list.map(c=>`
+    <div class="border rounded-lg p-4">
+      <div class="flex justify-between items-center mb-2">
+        <span class="chip ${c.status==='verified'?'bg-green-100 text-green-700':'bg-yellow-100 text-yellow-700'}">${c.status==='verified'?'Verificado CID':'Pendiente'}</span>
+        ${c.exp>0?`<span class="text-xs text-gray-400">${c.exp} años exp.</span>`:''}
+      </div>
+      <h3 class="font-bold text-asicBlue text-sm">${c.name}</h3>
+      <p class="text-xs text-gray-500">${c.prof} · ${c.esp}</p>
+      <button onclick="toast('Invitación enviada a ${c.name.replace(/'/g,'')}')" class="mt-3 bg-asicBlue text-white text-xs font-bold px-3 py-1.5 rounded">Invitar a licitación</button>
+    </div>`).join(''):'<p class="text-sm text-gray-400">Sin resultados.</p>';
+}
+renderConsultors();
+
+/* ---------- COOPERACIÓN ---------- */
+document.getElementById('coopList').innerHTML=COOP.map(c=>`
+  <div class="border rounded-lg p-4">
+    <span class="chip bg-purple-100 text-purple-700">Internacional</span>
+    <h3 class="font-bold text-asicBlue text-sm mt-2">${c.name}</h3>
+    <p class="text-xs text-gray-500 mt-1">${c.focus}</p>
+    <button onclick="toast('Solicitud de cooperación enviada a ${c.contact}')" class="mt-3 bg-asicBlue text-white text-xs font-bold px-3 py-1.5 rounded">Solicitar cooperación</button>
+  </div>`).join('');
+
+/* ---------- PAGOS ---------- */
+document.getElementById('paymentList').innerHTML=`
+  <div class="border rounded-lg p-4 flex justify-between items-center text-sm"><span>Tasa de publicación — Corredor Vial Duarte</span><span class="font-bold text-green-600">Pagado</span></div>
+  <div class="border rounded-lg p-4 flex justify-between items-center text-sm"><span>Revisión Comité 28 — Pliego MINERD</span><button onclick="openPayment('Revisión Comité 28', 80)" class="bg-asicBlue text-white text-xs font-bold px-3 py-1 rounded">Pagar USD 80</button></div>`;
+function openPayment(desc,amountUsd){
+  document.getElementById('payDesc').textContent=`${desc} — USD ${amountUsd.toFixed(2)} → fedorabueno@gmail.com`;
+  document.getElementById('payModal').classList.remove('hidden');
+  const container=document.getElementById('paypal-button-container');container.innerHTML='';
+  if(!window.paypal){container.innerHTML='<p class="text-xs text-red-500">PayPal SDK no cargado. Configura TU_CLIENT_ID.</p>';return;}
+  paypal.Buttons({
+    createOrder:(data,actions)=>actions.order.create({purchase_units:[{amount:{value:amountUsd.toFixed(2),currency_code:'USD'},payee:{email_address:'fedorabueno@gmail.com'},description:desc}]}),
+    onApprove:(data,actions)=>actions.order.capture().then(()=>{toast('Pago aprobado ✅');closePay();}),
+    onError:()=>toast('Error en el pago')
+  }).render('#paypal-button-container');
+}
+function closePay(){document.getElementById('payModal').classList.add('hidden')}
+
+/* ---------- COMITÉS ---------- */
+const COMMITTEE_FIELDS={
+  comite28:{title:'Comité 28 — Revisión de Pliego / TdR',fields:['Proyecto','Entidad convocante','Documento a revisar','Observaciones']},
+  cemid:{title:'CEMID — Inspección y vulnerabilidad',fields:['Tipo de inmueble','Provincia','Nombre de la entidad','Descripción']},
+  eda:{title:'EDA — Acreditación de empresas',fields:['RNC de la empresa','Director técnico','Sector','Tipo de licencia']},
+  cid:{title:'CID — Verificación de consultores',fields:['Número de cédula','Código de colegio profesional','Título académico','Escalafón']}
+};
+function selectCommittee(key){
+  const c=COMMITTEE_FIELDS[key];
+  document.getElementById('committeeTitle').textContent=c.title;
+  document.getElementById('committeeFields').innerHTML=c.fields.map(f=>`
+    <div><label class="block text-xs font-semibold text-gray-600 mb-1">${f}</label>
+    <input class="w-full border rounded-lg p-2" placeholder="${f}"></div>`).join('');
+  document.getElementById('committeeForm').classList.remove('hidden');
+}
+function submitCommittee(){toast('Solicitud enviada al comité (demo).');document.getElementById('committeeForm').classList.add('hidden');}
+
+/* ---------- ASISTENTE ---------- */
+const KB=[
+  {k:['publicar','licitacion','licitación','nueva'],a:'Ve a <b>Publicar Licitaciones</b> y pulsa "+ Nueva licitación".'},
+  {k:['postulacion','postulación','recibida','evaluar','ver postulaciones'],a:'En <b>Postulaciones Recibidas</b> eliges la licitación y se abre el detalle con pestañas: Postulaciones, Terna, Q&A y Actas.'},
+  {k:['qna','pregunta','adenda','enmienda'],a:'Las preguntas de los participantes caen en la pestaña <b>Q&A</b> de cada licitación o en <b>Preguntas Q&A</b>. Al responder puedes marcar "Adenda" para versionar el pliego y notificar a los portales.'},
+  {k:['consultor','buscar','padron'],a:'En <b>Buscar Consultores</b> consultas el padrón verificado por CID/EDA.'},
+  {k:['comite','comité','pliego','tdr'],a:'Para revisión de pliegos ve a <b>Solicitar a Comités</b> y elige Comité 28, CEMID, EDA o CID.'},
+  {k:['cooperacion','bid','banco','caf'],a:'En <b>Cooperación Internacional</b> solicitas acompañamiento de BID, BM, CAF u OMCI.'},
+  {k:['pago','paypal','tasa'],a:'Los pagos se hacen con PayPal a <b>fedorabueno@gmail.com</b>.'},
+  {k:['salir','logout'],a:'El botón <b>Salir</b> está arriba a la derecha.'}
+];
+function toggleAssistant(){document.getElementById('assistantBox').classList.toggle('hidden');const log=document.getElementById('chatLog');if(log.children.length===0){addChat('bot','Hola 👋 Soy tu asistente ASIC-02. Pregúntame cómo publicar licitaciones, evaluar postulaciones, responder Q&A o notificar a otros portales.');}}
+function addChat(who,html){const log=document.getElementById('chatLog');const div=document.createElement('div');div.className=who==='user'?'text-right':'text-left';div.innerHTML=`<span class="inline-block px-3 py-2 rounded-xl ${who==='user'?'bg-asicBlue text-white':'bg-white border text-gray-700'}">${html}</span>`;log.appendChild(div);log.scrollTop=log.scrollHeight;}
+function sendChat(){const inp=document.getElementById('chatInput');const q=inp.value.trim();if(!q)return;addChat('user',q);inp.value='';const lower=q.toLowerCase();const hit=KB.find(item=>item.k.some(k=>lower.includes(k)));setTimeout(()=>addChat('bot',hit?hit.a:'No encontré esa respuesta. Prueba con: <b>publicar, postulaciones, Q&A, adenda, consultores, comités, cooperación, pagos, salir</b>.'),300);}
+
+/* ---------- TOAST ---------- */
+function toast(msg){const t=document.createElement('div');t.className='bg-asicBlue text-white text-sm px-4 py-2 rounded-lg shadow-lg mb-2 fade max-w-xs';t.innerHTML=msg;document.getElementById('toastRoot').appendChild(t);setTimeout(()=>t.remove(),3800);}
+document.getElementById('notifBtn').onclick=()=>toast(`${NOTIFICATIONS.length} notificaciones enviadas a otros portales.`);
+</script>
+</body>
+</html>
